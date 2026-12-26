@@ -1,5 +1,6 @@
 const I18n = {
     lang: 'mk',
+    version: globalThis.document?.currentScript?.src?.match(/\?.*$/)?.[0] || '',
 
     translations: {
         en: {
@@ -407,7 +408,7 @@ const I18n = {
         return new Promise(resolve => {
             const script = document.createElement('script');
             const finish = loaded => { script.remove(); resolve(loaded); };
-            script.src = src;
+            script.src = src + this.version;
             script.onload = () => finish(true);
             script.onerror = () => finish(false);
             document.head.append(script);

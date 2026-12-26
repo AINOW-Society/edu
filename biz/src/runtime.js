@@ -3,6 +3,7 @@
     window.AINOW = window.AINOW || {};
 
     var pending = {};
+    var version = ((document.currentScript && document.currentScript.src || '').match(/\?.*$/) || [''])[0];
 
     window.AINOW.loadScript = function (relPath) {
         var key = relPath.replace(/\.js$/, '');
@@ -16,7 +17,7 @@
 
         pending[key] = new Promise(function (resolve, reject) {
             var s = document.createElement('script');
-            s.src = (window.AINOW.basePath || '') + relPath;
+            s.src = (window.AINOW.basePath || '') + relPath + version;
             s.onload = function () {
                 if (window.AINOW[key]) {
                     resolve(window.AINOW[key]);

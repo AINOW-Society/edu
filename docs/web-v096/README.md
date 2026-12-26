@@ -19,7 +19,7 @@ AI editors read all Macedonian and Albanian texts from the first line to the las
 
 ## What was checked
 
-- 786 automated checks in 45 files (`scripts/verify-*.cjs` and `dev/tools/verify-web.cjs`, run with `node --test`). The speed check of the search needs a quiet computer, so it runs alone.
+- 787 automated checks in 45 files (`scripts/verify-*.cjs` and `dev/tools/verify-web.cjs`, run with `node --test`). The speed check of the search needs a quiet computer, so it runs alone.
 - 46 pages in each of the three languages, opened by script at 320 and 1280 pixels: no sideways scroll, one main heading, the right language, no error.
 - Contrast, names of controls, heading order and target size on the new and changed screens, light and dark, with axe-core.
 - The ZIP: unpacked into a folder with Cyrillic letters in its name, 37 pages opened without internet, 406 local links followed.

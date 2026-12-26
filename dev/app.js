@@ -321,7 +321,8 @@
   }
   function References({sources=[],reviewedAt,attribution=''}) {
     const c=useC(),lines=attribution.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
-    const creditLinks=lines.filter(line=>/^https?:\/\/\S+$/.test(line)).map(url=>({url,label:url.includes('creativecommons.org')?c.tr('Content licence','Лиценца на содржината','Licenca e përmbajtjes'):url.includes('github.com')?c.tr('Source repository','Изворен репозиториум','Depoja burimore'):new URL(url).hostname}));
+    const from=(url,site)=>(host=>host===site||host.endsWith('.'+site))(new URL(url).hostname);
+    const creditLinks=lines.filter(line=>/^https?:\/\/\S+$/.test(line)).map(url=>({url,label:from(url,'creativecommons.org')?c.tr('Content licence','Лиценца на содржината','Licenca e përmbajtjes'):from(url,'github.com')?c.tr('Source repository','Изворен репозиториум','Depoja burimore'):new URL(url).hostname}));
     const links=[...sources.map(source=>({...source,lang:'en'})),...creditLinks].filter((source,index,all)=>all.findIndex(item=>item.url===source.url)===index);
     return html`<section className="article-references" aria-label=${c.tr('References','Референци','Referenca')}><div className="reference-heading"><h2>${c.tr('References','Референци','Referenca')}</h2>${reviewedAt&&html`<span className="reference-reviewed">${c.tr('Last checked','Последна проверка','Kontrolli i fundit')}: ${day(reviewedAt,c.lang)}</span>`}</div>${lines.filter(line=>!/^https?:\/\/\S+$/.test(line)).map((line,index)=>html`<p key=${index} lang="en" className="reference-attribution">${line}</p>`)}<ul className="reference-list">${links.map(source=>html`<li key=${source.url}><a href=${source.url} lang=${source.lang} target="_blank" rel="noopener noreferrer">${source.label.split(' · ').join(': ')}</a></li>`)}</ul></section>`;
   }

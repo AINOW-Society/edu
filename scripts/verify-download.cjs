@@ -42,7 +42,7 @@ test('website-only and developer files stay out of the download',()=>{
 });
 
 test('the start page opens the app when the app folder is beside it',()=>{
-  const html=start(),code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]).join('\n');
+  const html=start(),code=[...html.matchAll(/<script>([\s\S]*?)<\/script[^>]*>/gi)].map(match=>match[1]).join('\n');
   const opened=[],probes=[],help={hidden:true};
   class Probe{constructor(){probes.push(this);}}
   const scope={Image:Probe,localStorage:{getItem:()=>null},location:{replace:url=>opened.push(url)},document:{documentElement:{dataset:{}},getElementById:()=>help}};
@@ -54,7 +54,7 @@ test('the start page opens the app when the app folder is beside it',()=>{
 });
 
 test('the start page explains extracting the ZIP when the app folder is missing',()=>{
-  const html=start(),code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]).join('\n');
+  const html=start(),code=[...html.matchAll(/<script>([\s\S]*?)<\/script[^>]*>/gi)].map(match=>match[1]).join('\n');
   const opened=[],probes=[],help={hidden:true};
   class Probe{constructor(){probes.push(this);}}
   const scope={Image:Probe,localStorage:{getItem(){throw Error('blocked');}},location:{replace:url=>opened.push(url)},document:{documentElement:{dataset:{}},getElementById:()=>help}};

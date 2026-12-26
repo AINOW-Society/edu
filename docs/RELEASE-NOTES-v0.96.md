@@ -15,7 +15,7 @@ Your saved work, notes, backup files and older links keep working.
 
 ## What was checked
 
-- 786 automated checks pass.
+- 787 automated checks pass.
 - Every main page was opened by script in the three languages at phone and desktop width.
 - The ZIP was unpacked and its pages were opened without internet: no error, no missing link and no call to the internet.
 
@@ -25,6 +25,6 @@ Your saved work, notes, backup files and older links keep working.
 - A reading by people whose first language is Macedonian or Albanian. So far AI editors have read and corrected the texts. Corrections are welcome as an [issue](https://github.com/AINOW-Society/edu/issues).
 - Adding a finished skill in a real account of Claude, ChatGPT, Gemini or Copilot.
 
-**SHA-256:** `27718ba0f764a44cd6b59d412eca9a9f24bb9b28c21c82768a1d4400a13b0f63`
+**SHA-256:** `0f4f822b8f44bf1e595e819c959184e2ff2ed0cf02cfb1dccbdb45cf5ba7c229`
 
 The app is licensed under GPLv3. Content from other projects keeps its own licence and source. The complete list of changes is in the [changelog](https://github.com/AINOW-Society/edu/blob/v0.96/CHANGELOG.md).

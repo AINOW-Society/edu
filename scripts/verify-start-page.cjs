@@ -11,7 +11,7 @@ const page=run(['assets/platform.js','assets/platform-navigation.js','assets/ui.
 const start=page.AINOWStart;
 const evaluate=(file,name,extra={})=>{const sandbox={...extra};vm.createContext(sandbox);vm.runInContext(read(file)+';this.found='+name+';',sandbox);return sandbox.found;};
 const prompts=lang=>run([`edu/js/lang/${lang}/prompts.js`]).__embeddedPromptsByLang[lang];
-const decode=html=>html.replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+const decode=html=>html.split(/<[^>]+>/).join('').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 
 test('the example is a real Education template in every language, word for word',()=>{
   for(const lang of languages){
@@ -153,7 +153,7 @@ const opening=saved=>{
   const page={classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)},setAttribute(){}};
   const sandbox={document:{documentElement:page},localStorage:{getItem:key=>store.get(key)??null}};
   sandbox.window={addEventListener:(type,handler)=>{listeners[type]=handler;}};
-  vm.createContext(sandbox);vm.runInContext(/<script>([\s\S]*?)<\/script>/.exec(read('index.html'))[1],sandbox);
+  vm.createContext(sandbox);vm.runInContext(/<script>([\s\S]*?)<\/script[^>]*>/i.exec(read('index.html'))[1],sandbox);
   return {classes,listeners};
 };
 

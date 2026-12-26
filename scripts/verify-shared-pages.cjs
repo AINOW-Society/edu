@@ -295,10 +295,21 @@ test('every shared page loads only what it uses, from files that also work offli
   for(const page of shells){
     const list=parts(page),names=list.map(part=>part.name),order=['platform.js','platform-navigation.js','ui.js','quick-search.js'].map(file=>names.indexOf('assets/'+file));
     const code=names.filter(name=>/\.(js|css)$/.test(name));assert.equal(new Set(code).size,code.length,page);assert.ok(order.every((place,index)=>place>=0&&(!index||place>order[index-1])),page+' '+order);
-    for(const {name,version}of list){assert.ok(fs.existsSync(path.join(root,name)),page+': '+name);assert.ok(files.includes(name),page+': '+name+' is missing offline');if(/\.(js|css)$/.test(name))assert.equal(version,'?v=96',page+': '+name);}
+    for(const {name,version}of list){assert.ok(fs.existsSync(path.join(root,name)),page+': '+name);assert.ok(files.includes(name),page+': '+name+' is missing offline');if(/\.(js|css)$/.test(name))assert.equal(version,'?v=961',page+': '+name);}
     assert.ok(!names.some(name=>/tailwind|workspaces\.css|biz\/assets|dev\/data|dev\/assets/.test(name)),page+' loads styles or lists of another page');
     assert.match(read(page),/<noscript>[^<]*contact@ainow\.mk<\/noscript>/);
   }
+});
+test('one version number reaches every script, also the ones that load later and the lists of the offline workers',()=>{
+  const pages=['index.html','help.html','about.html','settings.html','edu/index.html','dev/index.html',...['index','agents','builder','playbooks'].map(name=>'biz/'+name+'.html')];
+  const seen=new Set(pages.flatMap(page=>parts(page).filter(part=>/\.(js|css)$/.test(part.name)).map(part=>part.version)));
+  assert.equal(seen.size,1,[...seen].join(' '));
+  const [version]=seen,added=[],page=src=>{const box={URL,document:{currentScript:{src},createElement:()=>({remove(){}}),head:{append:script=>added.push(script.src),appendChild:script=>added.push(script.src)}}};box.window=box;return vm.createContext(box);};
+  vm.runInContext(read('biz/src/runtime.js')+';AINOW.basePath="../biz/";AINOW.loadScript("data/data-writing.js");',page('https://x.test/biz/src/runtime.js'+version));
+  vm.runInContext(read('edu/js/i18n.js')+';I18n.loadScript("js/lang/mk/docs.js");',page('https://x.test/edu/js/i18n.js'+version));
+  assert.deepEqual(added,['../biz/data/data-writing.js'+version,'js/lang/mk/docs.js'+version]);
+  for(const worker of ['service-worker.js','edu/service-worker.js','biz/sw.js','dev/sw.js'])assert.equal(read(worker).match(/^importScripts\('[^'?]+(\?v=\d+)?'\)/)?.[1],version,worker);
+  assert.ok(read('assets/settings-data.js').includes('catalog.js'+version+"'"));
 });
 test('the shared styles use the common colours and hold nothing that no page needs',()=>{
   const users=['index.html','404.html',...shells,'edu/index.html','assets/platform.js','assets/platform-start.js','assets/platform-pages.js','assets/platform-settings.js','assets/backup-controls.js','assets/ui.js','biz/src/StaticPages.js','biz/src/help.js','biz/src/components/layout/Footer.js'].map(read).join('\n');
@@ -342,7 +353,7 @@ test('the page-not-found page leads to the three workspaces, with and without sc
   const html=read('404.html'),still=html.slice(html.indexOf('<body'),html.lastIndexOf('<script')),places=['/edu/index.html','/biz/index.html','/dev/index.html'];
   for(const href of [...places,'/','/help.html'])assert.ok(still.includes('href="'+href+'"'),href+' is missing without scripts');
   assert.equal(still.split('<h1').length,2);assert.doesNotMatch(html,/<style| style=|#[\da-f]{3,8}\b/i);
-  const own=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]),shared=[...html.matchAll(/<script src="\/([^"?]+)/g)].map(match=>match[1]),titles=new Set();
+  const own=[...html.matchAll(/<script>([\s\S]*?)<\/script[^>]*>/gi)].map(match=>match[1]),shared=[...html.matchAll(/<script src="\/([^"?]+)/g)].map(match=>match[1]),titles=new Set();
   for(const [lang,stored,theme]of [['mk',{},'light'],['en',{language:'en',theme:'dark'},'dark'],['sq',{'ainow-lang':'sq','ainow-theme':'dark',theme:'light'},'dark'],['mk',{ainow_lang:'mk'},'light']]){
     const areas={},looks=new Set(),s={URL,Intl,localStorage:storage(stored),location:{protocol:'https:',pathname:'/biz/nothing/here',hash:''},
       document:{title:'',currentScript:{src:'https://example.test/assets/platform.js'},documentElement:{lang:'en',classList:{add:name=>looks.add(name),contains:name=>looks.has(name),toggle:(name,on)=>on&&looks.add(name)}},getElementById:id=>{assert.ok(still.includes('id="'+id+'"'),id);return areas[id]??={innerHTML:'',run:{},addEventListener(type,handler){this.run[type]=handler;},contains:()=>true,querySelectorAll:()=>[],querySelector:()=>({focus(){}})};}}};
