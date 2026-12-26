@@ -1,4 +1,3 @@
-/* Interaction tests run against the real practice component and bundled content. */
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -17,47 +16,51 @@ function harness(goal,lang='en',saved=null,storageWorks=true){
   const slots=[],patches=[];let cursor=0;
   const check=data.checks.find(x=>x.goalId===goal.id),key=lang+':'+goal.id+':'+check.revision;
   const context={lang,t:value=>typeof value==='string'?value:value?.[lang]||value?.en||'',tr:(...values)=>values[['en','mk','sq'].indexOf(lang)],state:{results:saved?{[key]:{answers:saved.slice()}}:{}},commit:patch=>{patches.push(plain(patch));if(storageWorks)context.state={...context.state,...patch};return storageWorks;}};
-  const sandbox={data,useC:()=>context,href:id=>'#/entry/'+id,I:()=>null,
+  const sandbox={URL,Intl,document:{currentScript:{src:'https://example.test/assets/platform.js'}},location:{protocol:'https:'},navigator:{},localStorage:{getItem:()=>'',setItem(){}},matchMedia:()=>({matches:false}),sessionStorage:{getItem:()=>null,setItem(){}},data,items:data.library.items,kindIcons:{},core:{text:(value,name)=>value?.[name]||value},useC:()=>context,href:id=>'#/entry/'+id,React:{createElement:(type,props,...children)=>({type,props:props||{},children})},
     useState:initial=>{const index=cursor++;if(!(index in slots))slots[index]=typeof initial==='function'?initial():initial;return [slots[index],value=>{slots[index]=typeof value==='function'?value(slots[index]):value;}];},
     useRef:()=>({current:null}),useEffect:()=>{}};
   sandbox.window=sandbox;sandbox.self=sandbox;vm.createContext(sandbox);
-  vm.runInContext(read('biz/libs/htm.js'),sandbox);
-  sandbox.html=sandbox.htm.bind((type,props,...children)=>({type,props:props||{},children}));
-  const source=read('dev/app.js'),start=source.indexOf('  function Knowledge({goal}) {'),end=source.indexOf('  function Tokens() {',start);
-  vm.runInContext(source.slice(start,end)+'\nthis.subject=Knowledge;',sandbox);
+  for(const file of ['biz/libs/htm.js','assets/platform.js','assets/platform-navigation.js','assets/ui.js'])vm.runInContext(read(file),sandbox,{filename:file});
+  context.number=value=>sandbox.AINOWPlatform.number(lang,value);sandbox.useUi=()=>sandbox.AINOWUi.create(sandbox.React.createElement,lang);
+  sandbox.html=sandbox.htm.bind(sandbox.React.createElement);
+  const source=read('dev/app.js'),helpers=source.indexOf('  const unfinished=new Map();'),start=source.indexOf('  function Knowledge({goal}) {'),end=source.indexOf('  function Tokens() {',start);
+  vm.runInContext(source.slice(helpers,source.indexOf('  const useC=',helpers))+source.slice(start,end)+'\nthis.subject=Knowledge;',sandbox);
   return {check,key,patches,context,render:()=>{cursor=0;return sandbox.subject({goal});}};
 }
 function nodes(tree){if(Array.isArray(tree))return tree.flatMap(nodes);if(!tree||typeof tree!=='object')return [];return [tree,...nodes(tree.children)];}
 function text(tree){if(Array.isArray(tree))return tree.map(text).join('');if(tree==null||typeof tree==='boolean')return '';if(typeof tree!=='object')return String(tree);return text(tree.children);}
 function button(tree,label){const found=nodes(tree).find(x=>x.type==='button'&&text(x)===label);assert.ok(found,'Button: '+label);return found;}
-const labels={en:['Check answer','Next question','See my result'],mk:['Провери одговор','Следно прашање','Види го резултатот'],sq:['Kontrollo përgjigjen','Pyetja tjetër','Shih rezultatin tim']};
+const labels={en:['Next question','See my result','2 of 3 correct'],mk:['Следно прашање','Видете го резултатот','Точни 2 од 3'],sq:['Pyetja tjetër','Shihni rezultatin','2 nga 3 të sakta']};
+const options=tree=>nodes(tree).filter(x=>x.type==='button'&&x.props['aria-pressed']!==undefined);
+const feedback=tree=>text(nodes(tree).find(x=>x.type==='p'&&x.props.role==='status'));
 for(const lang of ['en','mk','sq'])test('every practice check works one question at a time in '+lang,()=>{
   for(const goal of data.goals){
     const h=harness(goal,lang),choices=[];let tree=h.render();
     for(let step=0;step<h.check.questions.length;step++){
-      const questions=nodes(tree).filter(x=>x.type==='fieldset');assert.equal(questions.length,1);
-      assert.equal(button(tree,labels[lang][0]).props.disabled,true);
+      assert.equal(nodes(tree).filter(x=>x.type==='section').length,1);assert.equal(feedback(tree),'');
+      assert.ok(options(tree).every(x=>x.props['aria-pressed']===false&&!x.props['aria-disabled']));
+      assert.ok(!nodes(tree).some(x=>x.type==='button'&&text(x)===labels[lang][step<2?0:1]),'The next step waits for an answer');
       const q=h.check.questions[step],selected=step===0?(q.answer+1)%q.options.length:q.answer;choices.push(selected);
-      const radio=nodes(tree).find(x=>x.type==='input'&&x.props.type==='radio'&&x.props.value===selected);assert.ok(radio);radio.props.onChange();tree=h.render();
-      assert.equal(button(tree,labels[lang][0]).props.disabled,false);button(tree,labels[lang][0]).props.onClick();tree=h.render();
-      assert.ok(nodes(tree).some(x=>x.type==='aside'&&x.props.role==='status'));assert.ok(text(tree).includes(h.context.t(q.explanation)));
-      assert.ok(nodes(tree).filter(x=>x.type==='input').every(x=>x.props.disabled));assert.equal(h.patches.length,0,'No result is stored before finishing');
-      button(tree,labels[lang][step<2?1:2]).props.onClick();tree=h.render();
+      assert.deepEqual(options(tree).map(text),plain(q.options.map(h.context.t)));options(tree)[selected].props.onClick({});tree=h.render();
+      assert.ok(feedback(tree).includes(h.context.t(q.explanation)));
+      assert.ok(options(tree).every(x=>x.props['aria-disabled']&&!x.props.onClick));assert.equal(h.patches.length,0,'No result is stored before finishing');
+      button(tree,labels[lang][step<2?0:1]).props.onClick({});tree=h.render();
     }
-    assert.equal(nodes(tree).filter(x=>x.type==='fieldset').length,0);assert.ok(text(tree).includes('2 / 3'));
+    assert.equal(options(tree).length,0);assert.ok(text(tree).includes(labels[lang][2]));
     assert.equal(h.patches.length,1);assert.deepEqual(Object.keys(h.patches[0]),['results']);assert.deepEqual(h.patches[0].results[h.key].answers,choices);
   }
 });
 test('saved results open in review and retry preserves the previous saved result until completion',()=>{
   const goal=data.goals[0],check=data.checks.find(x=>x.goalId===goal.id),saved=check.questions.map(q=>q.answer),h=harness(goal,'en',saved);
-  let tree=h.render();assert.ok(text(tree).includes('3 / 3'));button(tree,'Review').props.onClick();tree=h.render();
-  assert.equal(nodes(tree).filter(x=>x.type==='fieldset').length,1);assert.ok(nodes(tree).filter(x=>x.type==='input').every(x=>x.props.disabled));button(tree,'Back to result').props.onClick();tree=h.render();button(tree,'Try again').props.onClick();tree=h.render();
-  assert.equal(button(tree,'Check answer').props.disabled,true);assert.equal(h.patches.length,0);assert.deepEqual(plain(h.context.state.results[h.key].answers),plain(saved));
+  let tree=h.render();assert.ok(text(tree).includes('3 of 3 correct'));
+  for(const q of check.questions)for(const words of [q.prompt.en,q.options[q.answer].en,q.explanation.en])assert.ok(text(tree).includes(words),words);
+  assert.equal(options(tree).length,0);button(tree,'Try again').props.onClick({});tree=h.render();
+  assert.ok(options(tree).every(x=>x.props['aria-pressed']===false));assert.ok(text(tree).includes(check.questions[0].prompt.en));assert.equal(h.patches.length,0);assert.deepEqual(plain(h.context.state.results[h.key].answers),plain(saved));
 });
 test('unavailable storage does not prevent showing a local practice result',()=>{
   const h=harness(data.goals[0],'en',null,false);let tree=h.render();
-  for(let step=0;step<3;step++){nodes(tree).find(x=>x.type==='input'&&x.props.value===h.check.questions[step].answer).props.onChange();tree=h.render();button(tree,'Check answer').props.onClick();tree=h.render();button(tree,step<2?'Next question':'See my result').props.onClick();tree=h.render();}
-  assert.ok(text(tree).includes('3 / 3'));assert.equal(h.patches.length,1);assert.deepEqual(h.context.state.results,{});
+  for(let step=0;step<3;step++){options(tree)[h.check.questions[step].answer].props.onClick({});tree=h.render();button(tree,step<2?'Next question':'See my result').props.onClick({});tree=h.render();}
+  assert.ok(text(tree).includes('3 of 3 correct'));assert.equal(h.patches.length,1);assert.deepEqual(h.context.state.results,{});
 });
 test('every BIZ icon import used in the changed screens exists in the actual vendor bundle',()=>{
   const vendor={};vendor.window=vendor;vendor.self=vendor;vm.runInNewContext(read('biz/libs/vendor.js'),vendor);
@@ -65,24 +68,26 @@ test('every BIZ icon import used in the changed screens exists in the actual ven
     for(const match of read(file).matchAll(/(?:const|let)\s*\{([^}]+)\}\s*=\s*lucide\s*;/g))for(const name of match[1].split(',').map(x=>x.trim()).filter(Boolean))assert.ok(vendor.lucide[name],file+': missing '+name);
   }
 });
-test('new reader and practice styles are included for offline use',()=>{
-  for(const file of ['assets/home.css','assets/prompt-reader.css']){assert.ok(read('biz/sw.js').includes("'./"+file+"'"));assert.ok(read('biz/index.html').includes(file));}
+test('the practice styles are included for offline use',()=>{
   assert.ok(read('dev/offline-files.js').includes('./practice.css'));assert.ok(read('dev/index.html').includes('practice.css'));
 });
 test('the prompt reader copies filled variables and edited text without rewriting its source',async()=>{
-  const slots=[],copied=[],opened=[];let cursor=0;
-  const sandbox={useLanguage:()=>({lang:'en'}),isPromptFavorite:promptUtils.isPromptFavorite,useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=initial;return [slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value;}];},useEffect:()=>{},useRef:()=>({current:null}),useMemo:fn=>fn(),useCallback:fn=>fn,copyTextToClipboard:async value=>{copied.push(value);return true;},open:url=>opened.push(url)};
-  for(const name of ['X','Edit','Heart','Copy','PromptAiActions'])sandbox[name]=()=>null;
-  sandbox.window=sandbox;sandbox.self=sandbox;vm.createContext(sandbox);vm.runInContext(read('assets/prompt-text.js'),sandbox);vm.runInContext(read('assets/prompt-actions.js'),sandbox);vm.runInContext(read('biz/libs/htm.js'),sandbox);sandbox.html=sandbox.htm.bind((type,props,...children)=>({type,props:props||{},children}));
-  const source=read('biz/src/index.js'),start=source.indexOf('const PromptModal ='),end=source.indexOf('\nconst SidebarNav',start);
-  vm.runInContext(source.slice(start,end)+'\nthis.subject=PromptModal;',sandbox);
-  const prompt={id:'sample',title:'Example',prompt:'Write to [audience].'},props={prompt,onClose:()=>{},showToast:()=>{},favorites:new Set(),toggleFavorite:()=>{},t:key=>key};
+  const slots=[],copied=[],opened=[],messages=[];let cursor=0;
+  const sandbox={URL,Intl,document:{currentScript:{src:'https://example.test/assets/platform.js'}},location:{protocol:'https:'},navigator:{},localStorage:{getItem:()=>'',setItem(){}},matchMedia:()=>({matches:false}),useLanguage:()=>({lang:'en',t:key=>key}),useDialog(){},useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=initial;return [slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value;}];},useEffect:()=>{},useRef:()=>({current:null}),useMemo:fn=>fn(),copyTextToClipboard:async value=>{copied.push(value);return true;},open:url=>opened.push(url),React:{createElement:(type,props,...children)=>({type,props:props||{},children})}};
+  sandbox.window=sandbox;sandbox.self=sandbox;vm.createContext(sandbox);
+  for(const file of ['assets/platform.js','assets/ui.js','assets/prompt-text.js','assets/prompt-actions.js'])vm.runInContext(read(file),sandbox,{filename:file});
+  const source=read('biz/src/components.js'),start=source.indexOf('const sharedParts ='),end=source.indexOf('const Pagination =',start),reader=source.indexOf('const addToNotes ='),stop=source.indexOf('const ShortcutsModal =',reader);
+  vm.runInContext(source.slice(start,end)+source.slice(reader,stop)+'\nthis.subject=PromptReader;',sandbox);
+  const prompt='Write to [audience].',props={text:prompt,title:'Example',onClose(){},showToast:message=>messages.push(message)};
   const render=()=>{cursor=0;return sandbox.subject(props);};
-  let tree=render();nodes(tree).find(x=>x.type==='input'&&x.props.id==='prompt-variable-0').props.onChange({target:{value:'наставниците'}});tree=render();
-  button(tree,'Edit text').props.onClick();tree=render();const editor=nodes(tree).find(x=>x.type==='textarea');assert.equal(editor.props.value,'Write to наставниците.');
-  editor.props.onChange({target:{value:'Три кратки предлози. Tre sugjerime të shkurtra.'}});tree=render();await button(tree,'Copy').props.onClick();
-  assert.equal(copied[0],'Три кратки предлози. Tre sugjerime të shkurtra.');assert.equal(prompt.prompt,'Write to [audience].');
-  nodes(tree).find(node=>node.type===sandbox.PromptAiActions).props.onChoose(sandbox.AINOWPromptActions.tools[0]);await Promise.resolve();assert.equal(copied[1],copied[0]);assert.equal(opened[0],'https://chatgpt.com/');
+  const press=async(tree,action,value)=>nodes(tree).find(node=>node.props?.['data-ui-action']===action&&(value===undefined||node.props['data-ui-value']===value)).props.onClick({});
+  let tree=render();nodes(tree).find(x=>x.props?.id==='prompt-variable-0').props.onChange({target:{value:'наставниците'}});tree=render();
+  await press(tree,'copy');assert.equal(copied[0],'Write to наставниците.');
+  await press(tree,'edit');tree=render();const editor=nodes(tree).find(x=>x.type==='textarea');assert.equal(editor.props.value,'Write to наставниците.');
+  editor.props.onChange({target:{value:'Три кратки предлози. Tre sugjerime të shkurtra.'}});tree=render();await press(tree,'copy');
+  assert.equal(copied[1],'Три кратки предлози. Tre sugjerime të shkurtra.');assert.equal(props.text,'Write to [audience].');
+  await press(tree,'app','chatgpt');assert.equal(copied[2],copied[1]);assert.equal(opened[0],'https://chatgpt.com/');
+  await press(tree,'reset');tree=render();assert.ok(nodes(tree).find(x=>x.props?.id==='prompt-variable-0'),'The details return after a reset');
 });
 test('shared source IDs open the intended category while older prompt links still resolve',()=>{
   const first={id:'prod-13',category:'product',title:'Roadmap'},second={id:'prod-13',category:'productivity',title:'Priority'},unicode={id:'план / 1',category:'punë & mësim'};
@@ -111,26 +116,25 @@ test('favorites distinguish shared IDs and retain legacy saved items without rew
 });
 
 
+function educationPrompts(prompts){
+  const s={URL,Intl,document:{addEventListener(){},currentScript:{src:'https://example.test/assets/platform.js'}},location:{protocol:'https:'},I18n:{lang:'en',translations:{en:{}},t:key=>key},__embeddedPromptsByLang:{en:{teachers:prompts}}};s.window=s;vm.createContext(s);
+  for(const file of ['assets/platform.js','assets/platform-navigation.js','assets/prompt-actions.js','assets/ui.js','assets/search.js','assets/prompt-text.js','edu/js/app.js','edu/views/prompts.js'])vm.runInContext(read(file),s,{filename:file});
+  vm.runInContext('this.app=App',s);return s;
+}
 test('Education prompt views preserve filtering, page records and safe markup',()=>{
-  const elements=Object.fromEntries(['prompts-list','prompts-header','prompts-pagination','prompts-view-controls'].map(id=>[id,{innerHTML:'',className:''}]));
-  const s={window:{},document:{addEventListener(){},getElementById:id=>elements[id]},I18n:{t:key=>key}};
-  vm.runInNewContext(read('edu/js/app.js')+';this.subject=App;',s);
-  const app=s.subject;
-  app._applyViewI18n=()=>{};
-  app._promptsForCategory=()=>[{id:'source-1',title:'A <script> title',prompt:'A full classroom example',subject:'Math',tags:['lesson']},{id:'source-2',title:'Other',prompt:'Another subject',subject:'Science',tags:[]}];
+  const {app,PromptsView}=educationPrompts([{id:'source-1',title:'A <script> title',prompt:'A full classroom example',subject:'Math',subcategory:'primary_lower',tags:['lesson']},{id:'source-2',title:'Other',prompt:'Another subject',subject:'Science',subcategory:'all',tags:[]},{id:'source-3',title:'Third',prompt:'For the director',subject:'Science',subcategory:'director',tags:[]}]);
   for(const mode of ['grid','list','table']){
-    app.currentPromptSearch='classroom';app.setPromptView(mode);
-    assert.equal(app._pagePrompts.length,1);assert.equal(app._pagePrompts[0].id,'source-1');
-    assert.ok(elements['prompts-list'].innerHTML.includes('A &lt;script&gt; title'));
-    assert.ok(elements['prompts-list'].innerHTML.includes('A full classroom example'));
-    assert.ok(elements['prompts-list'].innerHTML.includes('App.copyPromptCard(0,this)'));
-    assert.ok(elements['prompts-view-controls'].innerHTML.includes('aria-pressed="true"'));
+    Object.assign(PromptsView.state,{query:'classroom',view:mode});
+    const found=PromptsView.find().items,html=String(app.ui().library(PromptsView.parts()));
+    assert.equal(found.length,1);assert.equal(found[0].id,'en-source-1');
+    assert.ok(html.includes('A &lt;script&gt; title'));assert.ok(!html.includes('A <script> title'));
+    assert.ok(html.includes('A full classroom example'));assert.ok(html.includes('href="#/prompt/en-source-1"'));
+    assert.ok(html.includes('data-ui-action="copy" data-ui-value="en-source-1"'));
+    assert.ok(html.includes('aria-pressed="true" data-ui-action="view" data-ui-value="'+mode+'"'));
   }
-  let opened = null; app.openPromptDetail=index=>{opened=index;};
-  app.openPromptCard({target:{closest:()=>null}},0);assert.equal(opened,0);
-  opened=null;app.openPromptCard({target:{closest:()=>({})}},0);assert.equal(opened,null);
-  app.setPromptView('unknown');assert.equal(app.currentPromptView,'table');
-  assert.equal(app._promptsForSubcategory('primary','primary_lower',[{subcategory:'primary_lower'},{subcategory:'all'},{subcategory:'director'}]).length,2);
+  const copied=[];app.copy=text=>copied.push(text);PromptsView.actions.copy('en-source-1');assert.deepEqual(copied,['A full classroom example']);
+  Object.assign(PromptsView.state,{query:'',audience:'primary_lower'});assert.deepEqual([...PromptsView.find().items].map(item=>item.id),['en-source-1','en-source-2']);
+  Object.assign(PromptsView.state,{audience:'director'});assert.deepEqual([...PromptsView.find().items].map(item=>item.id),['en-source-3']);
 });
 
 
@@ -152,12 +156,13 @@ test('shared prompt rendering escapes source and placeholder values while retain
  for(const lang of ['en','mk','sq'])for(const value of Object.values(format.ui(lang)))assert.equal(typeof value,'string');
 });
 test('Education copies the current edited text and reset restores only the open source copy',()=>{
- const s={window:{},document:{addEventListener(){}},I18n:{t:key=>key}};
- vm.runInNewContext(read('edu/js/app.js')+';this.subject=App;',s);const app=s.subject;
- app._detailPrompt={prompt:'Original text'};let copied;app._copyPromptText=text=>{copied=text;};app._renderPromptDetail=()=>{};
- app._detailText='Edited text';app.copyDetailPrompt();assert.equal(copied,'Edited text');
- app._detailText='';app.copyDetailPrompt();assert.equal(copied,'');app.resetPromptCopy();app.copyDetailPrompt();assert.equal(copied,'Original text');
- assert.equal(app._detailPrompt.prompt,'Original text');
+ const s=educationPrompts([]),reader=s.PromptReader,listeners=[],button={focus(){}};let copied;
+ s.app.copy=async text=>{copied=text;};reader.draw=()=>{};
+ reader.wire({addEventListener:(type,listener)=>{if(type==='click')listeners.push(listener);},contains:()=>true,querySelector:()=>button});
+ const press=action=>{const target={dataset:{uiAction:action},classList:{contains:()=>false},closest:()=>target};for(const listener of listeners)listener({target});};
+ reader.item={text:'Original text'};reader.state={values:{},draft:'Edited text',editing:false};press('copy');assert.equal(copied,'Edited text');
+ reader.state.draft='';press('copy');assert.equal(copied,'');press('reset');press('copy');assert.equal(copied,'Original text');
+ assert.equal(reader.item.text,'Original text');
 });
 
 

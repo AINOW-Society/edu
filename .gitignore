@@ -10,6 +10,9 @@ scripts/*
 !scripts/verify-*.cjs
 !scripts/serve-web.py
 !scripts/package-web.py
+!scripts/start.html
+!scripts/page-model.cjs
+!scripts/build-search-index.cjs
 dist/
 build/
 # Separate local projects are not part of the web repository or release.

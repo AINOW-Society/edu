@@ -1,40 +1,53 @@
-# AINOW web v0.95
+# AINOW web v0.96
 
-On 2026-10-20 the owner explicitly switched this task to the web project and confirmed that v0.95 is the next release based on this checkout's v0.94. Keep the existing web design and extend it with Education, Business and DEV. This authorizes web source changes; earlier Android-only restrictions describe the previous task.
+v0.96 is the redesign of the web app that the owner asked for in December 2026. It builds on v0.95 (Education, Business and Development in one app). Where an older note in `docs/` disagrees with this file, this file wins.
 
-- Android and mobile-prototype are read-only for this web task. Do not rebuild, edit or replace their source, state or delivered packages. AI Balkans remains read-only too.
-- Keep the existing Education and Business applications, warm design with locally hosted Manrope (explicitly requested on 2026-10-20), accents, local storage, source IDs and content. Add shared polish; the owner removed the extra three-way header row, so workspace switching uses the root chooser through the header home link; do not replace the site with the phone simulator.
-- DEV uses the already-authored app content: 13 ordered guide chapters, seven tool profiles, 1,000 imported skills, 1,000 MCP records, 200 workflows, help and the provider-neutral token/context calculator. Preserve catalogue attribution, source languages, review dates and licenses. Do not imply automatic updates or live integrations.
-- Distribute DEV's own content/assets under dev/. No runtime dependency on android/ or mobile-prototype/. Preserve ordinary static hosting and local-file access; no new framework, build requirement, API, account, telemetry or remote AI execution.
-- Learning concepts precede installation/wiring and advanced practice. Keep all EN/MK/SQ interface labels and authored learning content; imported source text retains its original language. Albanian glossary wording is Glosar.
-- Use an existing local browser preview for checks. The mobile preview at port 4173 is independent. scripts/serve-web.py serves only public web paths on loopback port 4180 and blocks Android/signing/tooling folders. No deployment is authorized by this change.
-- Record review screenshots, meaningful content/state/navigation checks, isolation evidence and remaining gaps under docs/web-v095/. Update README and web/PWA cache versions consistently.
-- BIZ opens on its overview; the prompt library is biz/index.html#/prompts. Keep the desktop sidebar and full-screen mobile template reader. Preserve source IDs and legacy saves; new template links and favorites include the category to distinguish repeated source IDs.
-- The owner explicitly requires platform GitHub links to use https://github.com/AINOW-Society/ consistently, including the BIZ footer. Preserve third-party catalogue attribution/source links to their original projects.
-- Help and About are platform-wide pages at help.html and about.html. Help appears in the shared footer only, not in headers or global sidebar links. Use the shared destinations and EN/MK/SQ labels in assets/platform.js; keep older links redirecting to the canonical pages. The English label is About.
-- Help must explain tasks on the page: practical steps, worked examples and FAQ answers. Links into a workspace are optional next actions after the explanation. Keep the shared menu styles and translated help content in assets/platform.css and assets/platform-help.js; do not restore separate workspace Help/About entry pages.
+## Limits
 
-- Shared UI unification is mandatory. Follow docs/web-v095/design-system/README.md and assets/design-system.css for typography, spacing, action variants, utility controls and reference pills. Reuse existing component classes/adapters; remove verified superseded rules rather than stacking overrides. Keep EN/MK/SQ labels complete.
-- Use the owner-supplied black/white SVG wordmark through AINOWPlatform.logo(). Preserve its original path geometry, proportions and text fills; only the circular symbol follows the workspace accent. EDU/BIZ/DEV labels are separate HTML, visible on desktop only; mobile shows just the original wordmark. Original SVGs and hashes are in assets/brand/; do not retype or redraw the wordmark.
-- EDU and React headers use the same AINOWPlatform.icon shapes, order and 44px targets. DEV category/topic/guide icons come from AINOWDevUi; use them in sidebar, cards and practice. Do not restore the removed local/offline sidebar status or long wrapping MCP label.
-- References stay visible and use the shared compact pill style. Keep licence attribution, publisher language, pinned revisions and original source URLs intact. Shared source does not relicense third-party content. Retired renderer history stays outside active runtime/cache paths.
-- Education, Business and DEV Help guides share the same primary menu and practical task structure. Business detail references are optional secondary links. About/Programme Society facts follow the reviewed official about, join and program pages; do not reintroduce the repeated older Programme block.
-- Mobile QA covers every distinct page/reader template at 320px and 390px, plus the 767/768px navigation boundary. Business prompt and agent readers use the same full-screen mobile layout, clear title and action bar, with one content scroll area. Avoid nested decorative frames, horizontal overflow and cramped header actions. Never claim physical-device proof from viewport emulation.
+- Android and mobile-prototype are read-only for web work. Do not rebuild, edit or replace their source, state or delivered packages. AI Balkans is read-only too.
+- Commit, publish or deploy only when the owner asks for it.
+- No new framework, build step, API, account, telemetry or remote AI. The app must open with a double-click on `index.html`, from a folder, without internet. Ordinary static hosting keeps working with the same addresses.
+- Nothing in the web app depends on android/ or mobile-prototype/ at run time.
+- Preserve source IDs, links, saved work, storage keys (also `ainow_dev_v095`) and both backup formats. Business and Development keep separate notes and saves.
+- Imported Skills, Connectors and workflows keep their text, language, author, licence, revision and source links. Do not describe them as live or automatically updated.
 
-- Services is an AINOW learning and programme page. Lead with AINOW training and contact actions; CTRLab appears only as a small optional technology partner section. Use the original black/white partner SVGs unchanged, with provenance in assets/brand/ctrlab-provenance.json. Do not restore the earlier CTRLab sales-focused hero or repeated commercial links.
-- Shared mobile headers keep a 16px inset and 44px utility targets. About remains available in the menu/footer on mobile. BIZ and DEV share Data & backups controls and keep separate legacy backup formats; EDU has no saved-work backup screen because it stores only display/onboarding preferences.
+## Words
 
-- Programme uses the approved visual overview: an original-wordmark map with transparent labels below its four circles, and all eight reviewed areas visible in editorial panels. Do not restore topic tabs, selectors or FAQ-style accordions on this page. Preserve the shared mobile typography and source link.
+- Write for a person who has never used AI: short sentences, plain words, a concrete example, no jargon and no sales talk.
+- Every label and every AINOW text exists in English, Macedonian and Albanian. Macedonian must be Macedonian, never Bulgarian, Serbian, Russian or Ukrainian.
+- Macedonian: paste is „вметнете“, email is „е-маил“ (masculine), „без регистрација“ (never „без сметка“), workflow is „работен процес“. Albanian: "pa regjistrim", "rrjedhë pune", the glossary is "Glosar".
+- "Skills" and "Connectors" stay in English in all languages. MCP appears only where the technical standard is explained.
+- The parts are called Education, Business and Development; the list of them is Workspaces (Простори, Hapësirat). DEV is only the small label beside the logo.
+- Interface texts are polite. School sheets speak to one pupil; texts written to the AI use the simple form.
 
-- AI Balkans is presented as a Society project in Programme, using the owner-supplied original SVG in assets/brand/ai-balkans.svg. Keep its paths and proportions, provenance hash and a clear project description/website link. The monochrome artwork renders white in dark mode with CSS; do not add a white plaque around it. Its source project remains read-only.
+## Look
 
-- Education and Business prompt libraries share `ainow-template-*`, `ainow-library-*` and `ainow-view-controls` primitives in assets/design-system.css. Keep source content/categories and app-specific actions; do not restore title-only EDU cards, a duplicate framed mobile filter panel or the old reader bottom sheet. EDU mobile filters open the existing sidebar drawer, and its reader uses biz/assets/prompt-reader.css.
+- White page, near-black text, light grey areas with white panels, Google Sans, black main button (white in dark mode). The colour of a workspace appears only in working elements: Education #F65C23, Business #239B79, Development #9D89DB.
+- No coloured background shapes, circles, gradients, glows, cream or terracotta. No labels above headings, no emoji as icons.
+- Nothing is folded away: no accordions, tabs or "show more" for content.
+- One icon has one meaning. A house is the overview of the current workspace, nine dots are the workspaces.
+- Use the original wordmark through `AINOWPlatform.logo()`; never redraw it. Only the round symbol takes the workspace colour. EDU, BIZ and DEV stand beside it on desktop only.
 
-- Workspace sidebars use `AINOWNavigation` from assets/platform-navigation.js. Keep its primary and common menu model/renderer shared in EDU, BIZ and DEV; app-specific filters stay in the shared context area. Settings/About remain in the fixed sidebar bottom section; Help stays footer-only. Do not restore Education social/AI-tool/tip menus or the Business recent-history menu. Mobile drawers open from the left at 320/390px; desktop sidebars are 240px from 768px.
-- Shared Settings is settings.html with assets/platform-settings.js and settings-data.js. Starting language and appearance use the existing shared preference keys. Business and DEV backups retain their original formats, confirmation and workspace isolation. Retire the old DataModal; legacy DEV data links lead to Settings.
-- Prompt prose and editing use assets/prompt-text.js and `ainow-prompt-*` styles. Preserve source words, values, code, IDs and copy behavior. Builder preview uses the same light/dark text surfaces and scrolling content.
-- Business and DEV use the actual shared Scratchpad component in biz/src/components.js. DEV passes its notes through its own commit adapter; do not read/write Business notes from DEV. Legacy #/notes links open the drawer. Keep the editor plain, with no green frame, and preserve copy, focus, Escape and autosave behavior.
+## Structure
 
-- Keep buttons and pagination flat: no decorative coloured shadow/glow. Preserve visible keyboard focus outlines and the existing neutral dialog depth.
+- `assets/ui.js` (`AINOWUi`) holds the shared parts for all pages, `assets/design-system.css` the only base, colour, type, spacing and print rules. Reuse and extend them; replace rules instead of adding a second layer. No Tailwind.
+- One top bar on every page with the same language button, also on the start page. One side menu (`AINOWNavigation`): fixed from 768px, on phones it opens from the right. One prompt window. One search for the whole app (`AINOWQuickSearch`, Ctrl+K).
+- Settings and About stay at the bottom of the side menu. Help is linked in the footer only.
+- Help, About and Settings are `help.html`, `about.html` and `settings.html` for the whole app; older links lead there. Help explains a task on the page before it links to a workspace.
+- Education opens with "Where do you work or study?" and four groups (`edu/views/audience.js`, `#/for/<group>`). A group page shows only what fits that group. Filters of the prompt library belong to its address.
+- The Skill builder (`dev/skill-core.js`, `dev/skill-builder.js`) follows the published rules of each app; check the linked official pages before you change a step or a limit.
+- BIZ opens on its overview; the prompt library is `biz/index.html#/prompts`. Prompt links and saves use the category and the id.
+- About keeps the wordmark map, all eight reviewed areas of the programme and AI Balkans with the unchanged original SVG. Services leads with AINOW training and contact; CTRLab is a small partner section with its original SVGs.
+- Platform GitHub links use https://github.com/AINOW-Society/.
+- No comments in the app code. Licence notices are the only exception.
+- After a content change run `node scripts/build-search-index.cjs`.
 
-- The owner clarified distribution on 2026-10-24: one release titled exactly `v0.95`, with one uploaded app ZIP named `AINOW-Literacy-v0.95.zip`. Users extract the complete folder and open `index.html`. Do not split the release into hosting/web/source packages or add a promotional subtitle. Android remains internal and excluded.
+## Checks
+
+- `node --test scripts/verify-*.cjs dev/tools/verify-web.cjs` must be green.
+- Look at the real pages at 320, 390, 768, 1024 and 1440 pixels, in light and dark, in the three languages, and open the unpacked download from a folder. Never claim a check on a physical device that was only emulated.
+- Record what was checked and what is still open in `docs/web-v096/`. `scripts/serve-web.py` serves only public web paths on port 4180.
+
+## Release
+
+- One release titled exactly `v0.96` with one file, `AINOW-Literacy-v0.96.zip`. It holds one `index.html` and one `app` folder. No separate source or hosting packages, no subtitle. Android stays out.

@@ -12,8 +12,8 @@
           },
           "text": {
             "en": "A plugin bundles capabilities such as skills and connected tools. A marketplace is a catalogue used to discover and distribute plugins. Adding a marketplace does not install every plugin or connect your accounts. Choose the plugin you need, then check its instructions and any required service access.",
-            "mk": "Додаток обединува можности како вештини и поврзани алатки. Marketplace е каталог за откривање и дистрибуција на додатоци. Додавањето каталог не ги инсталира сите додатоци и не ги поврзува вашите сметки. Изберете го потребниот додаток, па проверете ги инструкциите и потребниот пристап до услуги.",
-            "sq": "Një shtojcë bashkon aftësi si udhëzimet dhe mjetet e lidhura. Marketplace është katalog për zbulimin dhe shpërndarjen e shtojcave. Shtimi i katalogut nuk instalon çdo shtojcë dhe nuk lidh llogaritë tuaja. Zgjidhni shtojcën e nevojshme, pastaj kontrolloni udhëzimet dhe qasjen e kërkuar te shërbimet."
+            "mk": "Додаток (plugin) обединува skills и поврзани алатки. Marketplace е каталог за откривање и дистрибуција на додатоци. Додавањето каталог не ги инсталира сите додатоци и не ги поврзува вашите сметки. Изберете го потребниот додаток, па проверете ги инструкциите и потребниот пристап до услуги.",
+            "sq": "Një shtojcë (plugin) bashkon skills dhe mjetet e lidhura. Marketplace është katalog për zbulimin dhe shpërndarjen e shtojcave. Shtimi i katalogut nuk instalon çdo shtojcë dhe nuk lidh llogaritë tuaja. Zgjidhni shtojcën e nevojshme, pastaj kontrolloni udhëzimet dhe qasjen e kërkuar te shërbimet."
           }
         }
       },
@@ -26,7 +26,96 @@
           "label": "ChatGPT & Codex · Plugins",
           "url": "https://learn.chatgpt.com/docs/plugins"
         }
-      ]
+      ],
+      "set": {
+        "title": {
+          "en": "The parts: model, app, tools, skills and connectors",
+          "mk": "Деловите: модел, апликација, алатки, skills и connectors",
+          "sq": "Pjesët: modeli, aplikacioni, mjetet, skills dhe connectors"
+        },
+        "summary": {
+          "en": "Which part does what, so that you know what you need before you add something new.",
+          "mk": "Кој дел што работи, за да знаете што ви треба пред да додадете нешто ново.",
+          "sq": "Cila pjesë çfarë bën, që ta dini çfarë ju duhet para se të shtoni diçka të re."
+        },
+        "body": {
+          "en": "Which part does what, so that you know what you need before you add something new.",
+          "mk": "Кој дел што работи, за да знаете што ви треба пред да додадете нешто ново.",
+          "sq": "Cila pjesë çfarë bën, që ta dini çfarë ju duhet para se të shtoni diçka të re."
+        },
+        "steps": {
+          "en": [
+            "Write the name of the app and the name of the model separately.",
+            "Say which part gives the instructions, which one has access to your data and which one does the work.",
+            "Decide where a person checks the result."
+          ],
+          "mk": [
+            "Одделно запишете ги името на апликацијата и името на моделот.",
+            "Кажете кој дел ги дава упатствата, кој има пристап до вашите податоци и кој ја извршува работата.",
+            "Одлучете на кое место човек го проверува резултатот."
+          ],
+          "sq": [
+            "Shkruani veçmas emrin e aplikacionit dhe emrin e modelit.",
+            "Thoni cila pjesë jep udhëzimet, cila ka qasje te të dhënat tuaja dhe cila e kryen punën.",
+            "Vendosni në cilin vend një person e kontrollon rezultatin."
+          ]
+        },
+        "exercise": {
+          "en": "Draw what you need to turn a design and a task on GitHub into a finished page. Mark which part brings the design, which one gives the instructions, which one changes the files and which one shows that everything works.",
+          "mk": "Нацртајте што ви треба за од дизајн и задача на GitHub да добиете готова страница. Означете кој дел го носи дизајнот, кој ги дава упатствата, кој ги менува датотеките и кој покажува дека сè работи.",
+          "sq": "Vizatoni çfarë ju duhet për ta kthyer një dizajn dhe një detyrë në GitHub në një faqe të gatshme. Shënoni cila pjesë e sjell dizajnin, cila jep udhëzimet, cila i ndryshon skedarët dhe cila tregon se gjithçka punon."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "The model and the app",
+            "mk": "Моделот и апликацијата",
+            "sq": "Modeli dhe aplikacioni"
+          },
+          "text": {
+            "en": "The model writes the answers. The app around it holds the conversation and your files, gives the model tools and decides what it may do. An agent is an app that works in several steps: it uses a tool, looks at the result and decides what to do next. So the same model can do more in one app than in another.",
+            "mk": "Моделот ги пишува одговорите. Апликацијата околу него ги чува разговорот и датотеките, му дава алатки и одлучува што смее да прави. Агент е апликација што работи во повеќе чекори: користи алатка, го гледа резултатот и одлучува што понатаму. Затоа истиот модел во една апликација може повеќе отколку во друга.",
+            "sq": "Modeli i shkruan përgjigjet. Aplikacioni rreth tij mban bisedën dhe skedarët, i jep mjete dhe vendos çfarë i lejohet të bëjë. Agjent quhet një aplikacion që punon me disa hapa: përdor një mjet, shikon rezultatin dhe vendos çfarë vjen më pas. Prandaj i njëjti model mund të bëjë më shumë në një aplikacion sesa në një tjetër."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "Tools, skills and connectors",
+            "mk": "Алатки, skills и connectors",
+            "sq": "Mjetet, skills dhe connectors"
+          },
+          "text": {
+            "en": "A tool does one thing, for example opens a file or runs a command. A skill is a folder with instructions that tell the app how to do a task well. A connector opens the door to another service, for example your calendar or documents. Many connectors use MCP, short for Model Context Protocol, a common way to connect AI apps with services. A skill can ask for a connector, but instructions alone do not give access to a service.",
+            "mk": "Алатка прави една работа, на пример отвора датотека или извршува команда. Skill е папка со упатства што ѝ кажуваат на апликацијата како добро да заврши задача. Connector отвора врата кон друга услуга, на пример вашиот календар или документи. Многу connectors користат MCP, кратенка за Model Context Protocol, заеднички начин за поврзување ВИ апликации со услуги. Еден skill може да побара connector, но само упатствата не даваат пристап до услуга.",
+            "sq": "Një mjet bën një gjë, për shembull hap një skedar ose ekzekuton një komandë. Skill është një dosje me udhëzime që i tregojnë aplikacionit si ta bëjë mirë një detyrë. Connector hap derën drejt një shërbimi tjetër, për shembull kalendarit ose dokumenteve tuaja. Shumë connectors përdorin MCP, shkurtim për Model Context Protocol, një mënyrë e përbashkët për t’i lidhur aplikacionet IA me shërbime. Një skill mund të kërkojë një connector, por vetëm udhëzimet nuk japin qasje te një shërbim."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Plugins and catalogues",
+            "mk": "Додатоци и каталози",
+            "sq": "Shtojcat dhe katalogët"
+          },
+          "text": {
+            "en": "A plugin is a package with skills and connectors that belong together. A marketplace is a catalogue in which you find plugins. When you add a catalogue, nothing is installed yet and none of your accounts is connected. Choose the plugin you need, read what it does and only then allow access.",
+            "mk": "Додаток (plugin) е пакет со skills и connectors што одат заедно. Marketplace е каталог во кој наоѓате додатоци. Кога додавате каталог, сè уште ништо не е инсталирано и ниту една ваша сметка не е поврзана. Изберете го додатокот што ви треба, прочитајте што прави и дури потоа дозволете пристап.",
+            "sq": "Shtojca (plugin) është një paketë me skills dhe connectors që shkojnë bashkë. Marketplace është një katalog ku gjeni shtojca. Kur shtoni një katalog, ende nuk është instaluar asgjë dhe asnjë llogari juaja nuk është lidhur. Zgjidhni shtojcën që ju duhet, lexoni çfarë bën dhe vetëm atëherë lejoni qasjen."
+          }
+        },
+        "3": {
+          "title": {
+            "en": "One example from start to end",
+            "mk": "Еден пример од почеток до крај",
+            "sq": "Një shembull nga fillimi në fund"
+          },
+          "text": {
+            "en": "Somebody reports a mistake on GitHub. The app reads the report through a connector. A skill says how to repeat the mistake. The tools change the code and run the tests. The model explains what it did, and a person looks at the change and decides. If something fails, first find out which of these parts was the cause.",
+            "mk": "Некој пријавува грешка на GitHub. Апликацијата ја чита пријавата преку connector. Еден skill кажува како да се повтори грешката. Алатките го менуваат кодот и ги извршуваат тестовите. Моделот објаснува што направил, а човек ја гледа промената и одлучува. Ако нешто не успее, прво дознајте кој од овие делови е причината.",
+            "sq": "Dikush raporton një gabim në GitHub. Aplikacioni e lexon raportimin përmes një connector-i. Një skill tregon si përsëritet gabimi. Mjetet e ndryshojnë kodin dhe kryejnë testet. Modeli shpjegon çfarë bëri, ndërsa një person e shikon ndryshimin dhe vendos. Nëse diçka dështon, gjeni së pari cila nga këto pjesë është shkaku."
+          }
+        }
+      }
     },
     {
       "id": "skills-explained",
@@ -34,15 +123,22 @@
         "4. Claude chat: upload and enable a skill": {
           "text": {
             "en": "In the Windows desktop layout shown below, open Customize → Skills → Add → Upload skill. The upload page accepts a .md file with a YAML name and description, or a .zip/.skill package containing SKILL.md. Select the reviewed file and choose Upload. Check the skill in Yours and its enabled state. Name it in a small task and review the result. Available controls depend on your plan and workspace policy.",
-            "mk": "Во прикажаниот Windows изглед отворете Customize → Skills → Add → Upload skill. Страницата прифаќа .md датотека со YAML име и опис или .zip/.skill пакет што содржи SKILL.md. Изберете ја проверената датотека и Upload. Проверете ја вештината во Yours и дали е вклучена. Наведете ја во мала задача и прегледајте го резултатот. Контролите зависат од планот и организациските правила.",
-            "sq": "Në pamjen Windows më poshtë hapni Customize → Skills → Add → Upload skill. Faqja pranon skedar .md me emër dhe përshkrim YAML, ose paketë .zip/.skill me SKILL.md. Zgjidhni skedarin e kontrolluar dhe Upload. Kontrolloni aftësinë te Yours dhe nëse është aktive. Emërtojeni në një detyrë të vogël dhe shqyrtoni rezultatin. Kontrollet varen nga plani dhe politika e hapësirës."
+            "mk": "Во прикажаниот Windows изглед отворете Customize → Skills → Add → Upload skill. Страницата прифаќа .md датотека со YAML име и опис или .zip/.skill пакет што содржи SKILL.md. Изберете ја проверената датотека и Upload. Најдете го skill-от во Yours и проверете дали е вклучен. Наведете го во мала задача и прегледајте го резултатот. Контролите зависат од планот и организациските правила.",
+            "sq": "Në pamjen Windows më poshtë hapni Customize → Skills → Add → Upload skill. Faqja pranon skedar .md me emër dhe përshkrim YAML, ose paketë .zip/.skill me SKILL.md. Zgjidhni skedarin e kontrolluar dhe Upload. Gjejeni skill-in te Yours dhe kontrolloni nëse është aktiv. Emërtojeni në një detyrë të vogël dhe shqyrtoni rezultatin. Kontrollet varen nga plani dhe politika e hapësirës."
           }
         },
         "5. ChatGPT: create or select a reusable skill": {
           "text": {
             "en": "In the supplied Windows desktop layout, Settings → Plugins → Skills lists installed skills and their toggles. Customize → Plugins → Add offers plugin creation, marketplaces and archive upload. ChatGPT and Codex share the plugin directory; the active surface still determines which tools are available. In ChatGPT Work, where offered, use @skill-creator with your reviewed instructions and resources, then review and enable the result. Select a saved skill with @ in a new task.",
-            "mk": "Во доставениот Windows изглед Settings → Plugins → Skills ги прикажува инсталираните вештини и прекинувачите. Customize → Plugins → Add нуди создавање додаток, каталози и прикачување архива. ChatGPT и Codex делат директориум на додатоци; активната средина сепак одредува кои алатки се достапни. Во ChatGPT Work, каде што е понудено, користете @skill-creator со проверени инструкции и ресурси, па прегледајте и вклучете го резултатот. Во нова задача изберете зачувана вештина со @.",
-            "sq": "Në pamjen Windows të dërguar, Settings → Plugins → Skills rendit aftësitë dhe çelësat e tyre. Customize → Plugins → Add ofron krijimin e shtojcave, katalogët dhe ngarkimin e arkivave. ChatGPT dhe Codex ndajnë direktorinë e shtojcave; mjedisi aktiv përcakton ende mjetet e disponueshme. Në ChatGPT Work, kur ofrohet, përdorni @skill-creator me udhëzimet dhe burimet e kontrolluara, pastaj shqyrtoni dhe aktivizoni rezultatin. Në detyrë të re zgjidhni aftësinë e ruajtur me @."
+            "mk": "Во доставениот Windows изглед Settings → Plugins → Skills ги прикажува инсталираните skills и прекинувачите. Customize → Plugins → Add нуди создавање додаток, каталози и прикачување архива. ChatGPT и Codex делат директориум на додатоци; активната средина сепак одредува кои алатки се достапни. Во ChatGPT Work, каде што е понудено, користете @skill-creator со проверени инструкции и ресурси, па прегледајте и вклучете го резултатот. Во нова задача изберете зачуван skill со @.",
+            "sq": "Në pamjen Windows të dërguar, Settings → Plugins → Skills tregon çdo skill të instaluar dhe çelësin e tij. Customize → Plugins → Add ofron krijimin e shtojcave, katalogët dhe ngarkimin e arkivave. ChatGPT dhe Codex ndajnë direktorinë e shtojcave; mjedisi aktiv përcakton ende mjetet e disponueshme. Në ChatGPT Work, kur ofrohet, përdorni @skill-creator me udhëzimet dhe burimet e kontrolluara, pastaj shqyrtoni dhe aktivizoni rezultatin. Në detyrë të re zgjidhni skill-in e ruajtur me @."
+          }
+        },
+        "6. A single chat without skill installation": {
+          "text": {
+            "en": "If your surface has no skill creator or installer, paste the reviewed procedure or attach it and ask the assistant to follow it for this task. Supply the files it needs and specify the expected result. This gives the conversation instructions; it does not install scripts, grant connectors or make a persistent skill. A normal chat can review an attached diff without access to your local repository.",
+            "mk": "Ако средината нема создавач или инсталатор, вметнете ја прегледаната постапка или прикачете ја и побарајте примена за задачата. Доставете ги потребните датотеки и очекуваниот резултат. Ова дава инструкции за разговорот; не инсталира скрипти, не дава connectors и не создава траен skill. Обичен разговор може да прегледа прикачена разлика без пристап до локалниот проект.",
+            "sq": "Nëse mjedisi nuk ka krijues ose instalues, ngjitni procedurën e shqyrtuar ose bashkëngjiteni dhe kërkoni përdorimin për këtë detyrë. Jepni skedarët e nevojshëm dhe rezultatin e pritur. Kjo jep udhëzime për bisedën; nuk instalon skripte, nuk jep connectors dhe nuk krijon skill të përhershëm. Biseda mund të shqyrtojë një diff të bashkëngjitur pa qasje në repon lokale."
           }
         }
       },
@@ -69,7 +165,182 @@
           "label": "ChatGPT & Codex · Plugins",
           "url": "https://learn.chatgpt.com/docs/plugins"
         }
-      ]
+      ],
+      "set": {
+        "title": {
+          "en": "How to use skills in Codex, Claude and ChatGPT",
+          "mk": "Како да користите skills во Codex, Claude и ChatGPT",
+          "sq": "Si t’i përdorni skills në Codex, Claude dhe ChatGPT"
+        },
+        "summary": {
+          "en": "Choose a skill, put it in the right place, start it and check the result.",
+          "mk": "Изберете skill, ставете го на вистинското место, повикајте го и проверете го резултатот.",
+          "sq": "Zgjidhni një skill, vendoseni në vendin e duhur, niseni dhe kontrolloni rezultatin."
+        },
+        "body": {
+          "en": "Choose a skill, put it in the right place, start it and check the result.",
+          "mk": "Изберете skill, ставете го на вистинското место, повикајте го и проверете го резултатот.",
+          "sq": "Zgjidhni një skill, vendoseni në vendin e duhur, niseni dhe kontrolloni rezultatin."
+        },
+        "steps": {
+          "en": [
+            "Read when the skill is used, what you have to give it and what you get.",
+            "Check whether it needs other files or programs.",
+            "Try it with a small task and read the result."
+          ],
+          "mk": [
+            "Прочитајте кога се користи skill-от, што треба да му дадете и што добивате.",
+            "Проверете дали му се потребни други датотеки или програми.",
+            "Пробајте го со мала задача и прочитајте го резултатот."
+          ],
+          "sq": [
+            "Lexoni kur përdoret skill-i, çfarë duhet t’i jepni dhe çfarë merrni.",
+            "Kontrolloni nëse i duhen skedarë ose programe të tjera.",
+            "Provojeni me një detyrë të vogël dhe lexoni rezultatin."
+          ]
+        },
+        "exercise": {
+          "en": "Use the example review-change in one app. Write down where you put the file, how you started the skill and what you got. Then open a new conversation: if the skill is still there, it is installed; if it is not, you gave instructions to one conversation only.",
+          "mk": "Користете го примерот review-change во една апликација. Запишете каде ја ставивте датотеката, како го повикавте skill-от и што добивте. Потоа отворете нов разговор: ако skill-от е сè уште таму, инсталиран е; ако не е, сте дале упатства само за еден разговор.",
+          "sq": "Përdorni shembullin review-change në një aplikacion. Shkruani ku e vendosët skedarin, si e nisët skill-in dhe çfarë morët. Pastaj hapni një bisedë të re: nëse skill-i është ende aty, është i instaluar; nëse jo, keni dhënë udhëzime vetëm për një bisedë."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "What is inside a skill",
+            "mk": "Што има во еден skill",
+            "sq": "Çfarë ka brenda një skill-i"
+          },
+          "text": {
+            "en": "A skill is a folder with a file called SKILL.md. In it are the name, a description and the instructions. Sometimes there are more files: examples, forms or small programs. A skill for checking texts, for example, says what you have to give, in which order the app works and how the result looks. It does not give the app new permissions or a paid account.",
+            "mk": "Skill е папка со датотека што се вика SKILL.md. Во неа се името, описот и упатствата. Понекогаш има и други датотеки: примери, обрасци или мали програми. Еден skill за проверка на текстови, на пример, кажува што треба да дадете, по кој ред работи апликацијата и како изгледа резултатот. Не ѝ дава на апликацијата нови дозволи ниту платена сметка.",
+            "sq": "Skill është një dosje me një skedar që quhet SKILL.md. Në të janë emri, përshkrimi dhe udhëzimet. Ndonjëherë ka edhe skedarë të tjerë: shembuj, formularë ose programe të vogla. Një skill për kontrollin e teksteve, për shembull, tregon çfarë duhet të jepni, me çfarë radhe punon aplikacioni dhe si duket rezultati. Nuk i jep aplikacionit leje të reja apo një llogari me pagesë."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "How the app uses it",
+            "mk": "Како го користи апликацијата",
+            "sq": "Si e përdor aplikacioni"
+          },
+          "text": {
+            "en": "At first the app sees only the name and the description of every skill. When your task fits a description, it reads the full instructions, and the other files only if they are needed. You can also start a skill yourself. If the description is unclear, the skill may start at the wrong moment or not at all.",
+            "mk": "Најпрво апликацијата ги гледа само името и описот на секој skill. Кога вашата задача одговара на некој опис, ги чита целите упатства, а другите датотеки само ако се потребни. Skill можете и сами да повикате. Ако описот не е јасен, може да се вклучи во погрешен момент или воопшто да не се вклучи.",
+            "sq": "Në fillim aplikacioni sheh vetëm emrin dhe përshkrimin e çdo skill-i. Kur detyra juaj i përshtatet një përshkrimi, ai lexon udhëzimet e plota, ndërsa skedarët e tjerë vetëm nëse duhen. Një skill mund ta nisni edhe vetë. Nëse përshkrimi nuk është i qartë, skill-i mund të niset në çastin e gabuar ose të mos niset fare."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Read it before you use it",
+            "mk": "Прочитајте го пред да го користите",
+            "sq": "Lexojeni para se ta përdorni"
+          },
+          "text": {
+            "en": "Read what the skill is for, which commands it runs, what else it needs and who wrote it. AINOW gives you the file SKILL.md of every skill for reading and changing. Some authors keep more files on their own page, so this one file may not be the whole skill.",
+            "mk": "Прочитајте за што служи skill-от, кои команди ги извршува, што друго му треба и кој го напишал. Во AINOW ја имате датотеката SKILL.md на секој skill за читање и прилагодување. Некои автори чуваат и други датотеки на својата страница, па само оваа датотека можеби не е целиот skill.",
+            "sq": "Lexoni për çfarë shërben skill-i, cilat komanda ekzekuton, çfarë i duhet tjetër dhe kush e ka shkruar. Në AINOW keni skedarin SKILL.md të çdo skill-i për ta lexuar dhe përshtatur. Disa autorë mbajnë edhe skedarë të tjerë në faqen e tyre, prandaj vetëm ky skedar mund të mos jetë i gjithë skill-i."
+          }
+        },
+        "3": {
+          "title": {
+            "en": "Prepare the skill",
+            "mk": "Подгответе го skill-от",
+            "sq": "Përgatitni skill-in"
+          },
+          "text": {
+            "en": "Open Skills here in AINOW, choose one and read it to the end. Download its file or copy the text into a new file called SKILL.md. Leave the name and the description at the top. If the skill mentions other files, get them from the author first. For the first try, use the small example review-change below: it needs nothing else.",
+            "mk": "Овде во AINOW отворете Skills, изберете еден и прочитајте го до крај. Преземете ја датотеката или копирајте го текстот во нова датотека со име SKILL.md. Името и описот на почетокот нека останат. Ако skill-от споменува други датотеки, прво земете ги од авторот. За првиот обид користете го малиот пример review-change подолу: не му треба ништо друго.",
+            "sq": "Këtu në AINOW hapni Skills, zgjidhni një dhe lexojeni deri në fund. Shkarkoni skedarin ose kopjoni tekstin në një skedar të ri me emrin SKILL.md. Emrin dhe përshkrimin në fillim lërini. Nëse skill-i përmend skedarë të tjerë, merrini së pari nga autori. Për provën e parë përdorni shembullin e vogël review-change më poshtë: nuk i duhet asgjë tjetër."
+          }
+        },
+        "4": {
+          "title": {
+            "en": "The example: SKILL.md",
+            "mk": "Примерот: SKILL.md",
+            "sq": "Shembulli: SKILL.md"
+          },
+          "text": {
+            "en": "Copy this whole file into a folder called review-change. Then read only the part about the app you use. You do not need the others. To try it, give the app a small change from a project and say what the change should do. How to write a skill of your own is explained in the chapter “Write and test your own skill”.",
+            "mk": "Копирајте ја целата датотека во папка со име review-change. Потоа прочитајте го само делот за апликацијата што ја користите. Другите не ви требаат. За проба, дајте ѝ на апликацијата мала промена од некој проект и кажете што треба да постигне промената. Како се пишува сопствен skill, објаснува поглавјето „Напишете и испробајте свој skill“.",
+            "sq": "Kopjojeni të gjithë skedarin në një dosje me emrin review-change. Pastaj lexoni vetëm pjesën për aplikacionin që përdorni. Të tjerat nuk ju duhen. Për provë, jepini aplikacionit një ndryshim të vogël nga një projekt dhe thoni çfarë duhet të arrijë ndryshimi. Si ta shkruani një skill tuajin e shpjegon kapitulli “Shkruani dhe provoni një skill tuajin”."
+          },
+          "code": "---\nname: review-change\ndescription: Reviews a proposed change to code and reports what is wrong. Use it when a review is asked for, not for writing new code.\n---\n1. Read the task, the instructions of the project and the change.\n2. Look at what else uses the changed part and what could go wrong.\n3. Compare it with what the change should do.\n4. For every problem, give the file, the line and the proof.\n5. If there are no problems, say what you checked and what you did not.",
+          "filename": "SKILL.md"
+        },
+        "5": {
+          "title": {
+            "en": "If you use Codex",
+            "mk": "Ако користите Codex",
+            "sq": "Nëse përdorni Codex"
+          },
+          "text": {
+            "en": "Put the whole folder in .agents/skills/ in your project, as in the example. In a terminal or in an editor, type /skills to see the list, or type $ and choose review-change. In the desktop app, choose the skill by its name. If it is not there, start a new session and check that the right project is open.",
+            "mk": "Ставете ја целата папка во .agents/skills/ во вашиот проект, како во примерот. Во терминал или во уредувач напишете /skills за да го видите списокот, или напишете $ и изберете review-change. Во апликацијата за компјутер изберете го skill-от според името. Ако го нема, започнете нова сесија и проверете дали е отворен вистинскиот проект.",
+            "sq": "Vendoseni të gjithë dosjen te .agents/skills/ në projektin tuaj, si në shembull. Në terminal ose në një redaktues shkruani /skills për të parë listën, ose shkruani $ dhe zgjidhni review-change. Në aplikacionin për kompjuter zgjidheni skill-in sipas emrit. Nëse nuk është aty, filloni një sesion të ri dhe kontrolloni që është hapur projekti i duhur."
+          }
+        },
+        "6": {
+          "title": {
+            "en": "If you use Claude Code",
+            "mk": "Ако користите Claude Code",
+            "sq": "Nëse përdorni Claude Code"
+          },
+          "text": {
+            "en": "Put the whole folder in .claude/skills/ in your project. Open Claude Code there and type /review-change. A skill that comes with a plugin can have a longer name, so choose it from the list. A folder on your computer does not appear by itself in the Claude app; the next part shows how to add it there.",
+            "mk": "Ставете ја целата папка во .claude/skills/ во вашиот проект. Отворете Claude Code таму и напишете /review-change. Skill што доаѓа со додаток може да има подолго име, па изберете го од списокот. Папка на вашиот компјутер не се појавува сама во апликацијата Claude; следниот дел покажува како да го додадете таму.",
+            "sq": "Vendoseni të gjithë dosjen te .claude/skills/ në projektin tuaj. Hapni Claude Code aty dhe shkruani /review-change. Një skill që vjen me një shtojcë mund të ketë emër më të gjatë, prandaj zgjidheni nga lista. Një dosje në kompjuterin tuaj nuk shfaqet vetë në aplikacionin Claude; pjesa tjetër tregon si ta shtoni aty."
+          }
+        },
+        "7": {
+          "title": {
+            "en": "If you use the Claude app",
+            "mk": "Ако ја користите апликацијата Claude",
+            "sq": "Nëse përdorni aplikacionin Claude"
+          },
+          "text": {
+            "en": "Open Customize, then Skills, Add and Upload skill. You can choose the file SKILL.md itself or a .zip file with the whole folder. Afterwards look for it under Yours and check that it is switched on. If you do not see Skills, switch on “Code execution and file creation” in Settings, Capabilities. Then ask for a small task and name the skill. In an organization, the administrator can limit this.",
+            "mk": "Отворете Customize, па Skills, Add и Upload skill. Можете да ја изберете самата датотека SKILL.md или .zip датотека со целата папка. Потоа побарајте го во Yours и проверете дали е вклучен. Ако не гледате Skills, вклучете „Code execution and file creation“ во Settings, Capabilities. Потоа задајте мала задача и наведете го skill-от. Во организација администраторот може да го ограничи ова.",
+            "sq": "Hapni Customize, pastaj Skills, Add dhe Upload skill. Mund të zgjidhni vetë skedarin SKILL.md ose një skedar .zip me të gjithë dosjen. Pastaj kërkojeni te Yours dhe kontrolloni nëse është aktiv. Nëse nuk e shihni Skills, aktivizoni “Code execution and file creation” te Settings, Capabilities. Pastaj kërkoni një detyrë të vogël dhe përmendni skill-in. Në një organizatë administratori mund ta kufizojë këtë."
+          }
+        },
+        "8": {
+          "title": {
+            "en": "If you use ChatGPT",
+            "mk": "Ако користите ChatGPT",
+            "sq": "Nëse përdorni ChatGPT"
+          },
+          "text": {
+            "en": "Open Plugins in the side menu, then the tab Skills and Add, and choose “Upload from your computer”. In the Windows app you see the installed skills in Settings, Plugins, Skills. ChatGPT can also write a skill together with you: in Work, type @skill-creator, where it is offered. In a new conversation, type @ and choose the skill. Skills are not offered in every account; if you do not have them, use the next way.",
+            "mk": "Отворете Plugins во страничното мени, па картичката Skills и Add, и изберете „Upload from your computer“. Во апликацијата за Windows инсталираните skills ги гледате во Settings, Plugins, Skills. ChatGPT може и заедно со вас да напише skill: во Work напишете @skill-creator, таму каде што се нуди. Во нов разговор напишете @ и изберете го skill-от. Skills не се нудат во секоја сметка; ако ги немате, користете го следниот начин.",
+            "sq": "Hapni Plugins në menynë anësore, pastaj skedën Skills dhe Add, dhe zgjidhni “Upload from your computer”. Në aplikacionin për Windows skills e instaluara i shihni te Settings, Plugins, Skills. ChatGPT mund ta shkruajë një skill edhe bashkë me ju: në Work shkruani @skill-creator, aty ku ofrohet. Në një bisedë të re shkruani @ dhe zgjidhni skill-in. Skills nuk ofrohen në çdo llogari; nëse nuk i keni, përdorni mënyrën tjetër."
+          }
+        },
+        "9": {
+          "title": {
+            "en": "If your app has no skills",
+            "mk": "Ако вашата апликација нема skills",
+            "sq": "Nëse aplikacioni juaj nuk ka skills"
+          },
+          "text": {
+            "en": "If your app has no place for skills, add the file to a conversation, or copy its text there, and ask the app to work by it. Give it the material and say which result you expect. This holds only for that conversation: nothing is installed, and the skill does not open any other service.",
+            "mk": "Ако вашата апликација нема место за skills, додајте ја датотеката во разговор, или копирајте го текстот таму, и побарајте апликацијата да работи според неа. Дајте ѝ го материјалот и кажете каков резултат очекувате. Тоа важи само за тој разговор: ништо не се инсталира и skill-от не отвора друга услуга.",
+            "sq": "Nëse aplikacioni juaj nuk ka vend për skills, shtojeni skedarin në një bisedë, ose kopjojeni tekstin aty, dhe kërkoni që aplikacioni të punojë sipas tij. Jepini materialin dhe thoni çfarë rezultati prisni. Kjo vlen vetëm për atë bisedë: asgjë nuk instalohet dhe skill-i nuk hap ndonjë shërbim tjetër."
+          }
+        },
+        "10": {
+          "title": {
+            "en": "Add a catalogue of plugins",
+            "mk": "Додајте каталог на додатоци",
+            "sq": "Shtoni një katalog shtojcash"
+          },
+          "text": {
+            "en": "In Claude, open Customize, Plugins, Add and Add marketplace. Write the address of the catalogue on GitHub, look at who made it and choose Sync. Then install only the plugin you need. ChatGPT for the desktop has “Add a marketplace” in Plugins. The address of a catalogue and the address of a connector are two different things.",
+            "mk": "Во Claude отворете Customize, Plugins, Add и Add marketplace. Напишете ја адресата на каталогот на GitHub, погледнете кој го направил и изберете Sync. Потоа инсталирајте го само додатокот што ви треба. ChatGPT за компјутер има „Add a marketplace“ во Plugins. Адресата на каталог и адресата на connector се две различни работи.",
+            "sq": "Në Claude hapni Customize, Plugins, Add dhe Add marketplace. Shkruani adresën e katalogut në GitHub, shikoni kush e ka bërë dhe zgjidhni Sync. Pastaj instaloni vetëm shtojcën që ju duhet. ChatGPT për kompjuter ka “Add a marketplace” te Plugins. Adresa e një katalogu dhe adresa e një connector-i janë dy gjëra të ndryshme."
+          }
+        }
+      }
     },
     {
       "id": "mcp-remote",
@@ -106,7 +377,144 @@
           "label": "Cloudflare · Connect an MCP client",
           "url": "https://developers.cloudflare.com/agents/model-context-protocol/guides/connect-mcp-client/"
         }
-      ]
+      ],
+      "set": {
+        "title": {
+          "en": "Use online connectors in Codex, Claude and ChatGPT",
+          "mk": "Користете онлајн connectors во Codex, Claude и ChatGPT",
+          "sq": "Përdorni connectors në internet në Codex, Claude dhe ChatGPT"
+        },
+        "summary": {
+          "en": "Connect a service on the internet, sign in if it is needed and check one real answer.",
+          "mk": "Поврзете услуга на интернет, најавете се ако е потребно и проверете еден вистински одговор.",
+          "sq": "Lidhni një shërbim në internet, identifikohuni nëse duhet dhe kontrolloni një përgjigje të vërtetë."
+        },
+        "body": {
+          "en": "Connect a service on the internet, sign in if it is needed and check one real answer.",
+          "mk": "Поврзете услуга на интернет, најавете се ако е потребно и проверете еден вистински одговор.",
+          "sq": "Lidhni një shërbim në internet, identifikohuni nëse duhet dhe kontrolloni një përgjigje të vërtetë."
+        },
+        "steps": {
+          "en": [
+            "Take the address from the official page of the service.",
+            "Sign in only if the service asks for it.",
+            "Ask one question, open the source from the answer and check it."
+          ],
+          "mk": [
+            "Земете ја адресата од официјалната страница на услугата.",
+            "Најавете се само ако услугата го бара тоа.",
+            "Поставете едно прашање, отворете го изворот од одговорот и проверете го."
+          ],
+          "sq": [
+            "Merreni adresën nga faqja zyrtare e shërbimit.",
+            "Identifikohuni vetëm nëse shërbimi e kërkon.",
+            "Bëni një pyetje, hapni burimin nga përgjigjja dhe kontrollojeni."
+          ]
+        },
+        "exercise": {
+          "en": "Look something up in the documentation with the connector from the example. Then think of your own documents: which account would be used, which folders may be read and how would you take the access back?",
+          "mk": "Побарајте нешто во документацијата со connector-от од примерот. Потоа помислете на вашите документи: која сметка би се користела, кои папки смеат да се читаат и како би го одзеле пристапот?",
+          "sq": "Kërkoni diçka në dokumentacion me connector-in nga shembulli. Pastaj mendoni për dokumentet tuaja: cila llogari do të përdorej, cilat dosje lejohet të lexohen dhe si do ta hiqnit qasjen?"
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "Take the address from the publisher",
+            "mk": "Земете ја адресата од издавачот",
+            "sq": "Merreni adresën nga botuesi"
+          },
+          "text": {
+            "en": "A connector on the internet has its own address; the address of an ordinary web page does not work. Copy it from the documentation of the service and read whether you need an account. The example uses OpenAI’s documentation: it is public and needs no account.",
+            "mk": "Connector на интернет има своја адреса; адресата на обична веб-страница не работи. Копирајте ја од документацијата на услугата и прочитајте дали ви треба сметка. Примерот ја користи документацијата на OpenAI: јавна е и не бара сметка.",
+            "sq": "Një connector në internet ka adresën e vet; adresa e një faqeje të zakonshme nuk punon. Kopjojeni nga dokumentacioni i shërbimit dhe lexoni nëse ju duhet llogari. Shembulli përdor dokumentacionin e OpenAI: është publik dhe nuk kërkon llogari."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "Sign in and allow only what is needed",
+            "mk": "Најавете се и дозволете само што е потребно",
+            "sq": "Identifikohuni dhe lejoni vetëm atë që duhet"
+          },
+          "text": {
+            "en": "Other services ask you to sign in. Do that only in the window that your app opens, and read which account and which permission are shown. Never write a password or a key in a request or in a file of the project. You can be signed in and still not see a document, because its owner has not shared it with you.",
+            "mk": "Другите услуги бараат да се најавите. Направете го тоа само во прозорецот што го отвора вашата апликација и прочитајте која сметка и која дозвола се прикажани. Никогаш не пишувајте лозинка или клуч во барање или во датотека на проектот. Може да сте најавени, а сепак да не гледате некој документ, затоа што сопственикот не го споделил со вас.",
+            "sq": "Shërbimet e tjera kërkojnë të identifikoheni. Bëjeni këtë vetëm në dritaren që hap aplikacioni juaj dhe lexoni cila llogari dhe cila leje shfaqen. Mos shkruani kurrë një fjalëkalim ose çelës në një kërkesë apo në një skedar të projektit. Mund të jeni të identifikuar dhe prapë të mos shihni një dokument, sepse pronari nuk e ka ndarë me ju."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Check one small answer",
+            "mk": "Проверете еден мал одговор",
+            "sq": "Kontrolloni një përgjigje të vogël"
+          },
+          "text": {
+            "en": "Ask for something you already know and open the source that the answer names. If nothing comes back, check the account, the filters and whether the document is new. If it takes too long, look whether the service works at all. A connector that stands in a catalogue does not have to work today.",
+            "mk": "Побарајте нешто што веќе го знаете и отворете го изворот што го наведува одговорот. Ако не се врати ништо, проверете ги сметката, филтрите и дали документот е нов. Ако трае предолго, погледнете дали услугата воопшто работи. Connector што стои во каталог не мора да работи денес.",
+            "sq": "Kërkoni diçka që e dini tashmë dhe hapni burimin që përmend përgjigjja. Nëse nuk kthehet asgjë, kontrolloni llogarinë, filtrat dhe nëse dokumenti është i ri. Nëse zgjat shumë, shikoni nëse shërbimi punon fare. Që një connector qëndron në katalog nuk do të thotë se punon sot."
+          }
+        },
+        "3": {
+          "title": {
+            "en": "On a computer: ChatGPT and Codex",
+            "mk": "На компјутер: ChatGPT и Codex",
+            "sq": "Në kompjuter: ChatGPT dhe Codex"
+          },
+          "text": {
+            "en": "In the Windows app, Settings, Plugins, MCPs shows the connectors you have added and their switches. ChatGPT and Codex can share this list and still offer different tools in a conversation, so check in the one you work in. A switch that is on only says that the connector is set up. Ask a small question to see whether it really answers.",
+            "mk": "Во апликацијата за Windows, Settings, Plugins, MCPs ги покажува connectors што сте ги додале и нивните прекинувачи. ChatGPT и Codex може да го делат овој список, а сепак да нудат различни алатки во разговор, па проверете таму каде што работите. Вклучен прекинувач кажува само дека connector-от е поставен. Поставете мало прашање за да видите дали навистина одговара.",
+            "sq": "Në aplikacionin për Windows, Settings, Plugins, MCPs tregon connectors që keni shtuar dhe butonat për t’i aktivizuar. ChatGPT dhe Codex mund ta ndajnë këtë listë e prapë të ofrojnë mjete të ndryshme në një bisedë, prandaj kontrolloni aty ku punoni. Butoni i aktivizuar tregon vetëm se connector-i është përgatitur. Bëni një pyetje të vogël për të parë nëse përgjigjet vërtet."
+          }
+        },
+        "4": {
+          "title": {
+            "en": "In the Claude app",
+            "mk": "Во апликацијата Claude",
+            "sq": "Në aplikacionin Claude"
+          },
+          "text": {
+            "en": "Open Customize, then Connectors, and choose a service from the list. For your own connector, choose Add and Add custom connector, and write a name and the address from the publisher. After signing in, switch it on for the conversation with + and Connectors. In an organization, the owner may have to add it first. These connectors run through Anthropic’s servers, so an address on your own computer does not work here.",
+            "mk": "Отворете Customize, па Connectors, и изберете услуга од списокот. За сопствен connector изберете Add и Add custom connector и напишете име и адреса од издавачот. По најавата, вклучете го за разговорот со + и Connectors. Во организација можеби прво треба да го додаде сопственикот. Овие connectors работат преку серверите на Anthropic, па адреса на вашиот компјутер овде не работи.",
+            "sq": "Hapni Customize, pastaj Connectors, dhe zgjidhni një shërbim nga lista. Për një connector tuajin zgjidhni Add dhe Add custom connector dhe shkruani një emër dhe adresën nga botuesi. Pas identifikimit, aktivizojeni për bisedën me + dhe Connectors. Në një organizatë mund të duhet që pronari ta shtojë së pari. Këta connectors punojnë përmes serverëve të Anthropic, prandaj një adresë në kompjuterin tuaj këtu nuk punon."
+          }
+        },
+        "5": {
+          "title": {
+            "en": "In ChatGPT",
+            "mk": "Во ChatGPT",
+            "sq": "Në ChatGPT"
+          },
+          "text": {
+            "en": "Open Plugins, find the service and read its details. Choose the plus to install it, then Connect, and sign in if it asks you to. Open a new conversation, type @ and choose the plugin. Check which account is used. Some plugins work only in the desktop app, and an organization can limit what you may add.",
+            "mk": "Отворете Plugins, најдете ја услугата и прочитајте ги деталите. Изберете го плусот за да ја инсталирате, па Connect, и најавете се ако тоа се бара. Отворете нов разговор, напишете @ и изберете го додатокот. Проверете која сметка се користи. Некои додатоци работат само во апликацијата за компјутер, а организацијата може да ограничи што смеете да додадете.",
+            "sq": "Hapni Plugins, gjeni shërbimin dhe lexoni hollësitë. Zgjidhni plusin për ta instaluar, pastaj Connect, dhe identifikohuni nëse kërkohet. Hapni një bisedë të re, shkruani @ dhe zgjidhni shtojcën. Kontrolloni cila llogari përdoret. Disa shtojca punojnë vetëm në aplikacionin për kompjuter, dhe një organizatë mund të kufizojë çfarë lejoheni të shtoni."
+          }
+        },
+        "6": {
+          "title": {
+            "en": "In ChatGPT for Windows, with an address",
+            "mk": "Во ChatGPT за Windows, со адреса",
+            "sq": "Në ChatGPT për Windows, me adresë"
+          },
+          "text": {
+            "en": "Open Settings, Plugins, Add and Add MCP server. Write a clear name, choose Streamable HTTP and enter the address from the publisher. The example is Cloudflare’s documentation at https://docs.mcp.cloudflare.com/mcp. Fill in the fields for signing in only if the publisher asks for it, and choose Save. The picture shows a connector that is switched on; whether it answers, you will see only in a conversation. What you can add depends on your account and organization.",
+            "mk": "Отворете Settings, Plugins, Add и Add MCP server. Напишете јасно име, изберете Streamable HTTP и внесете ја адресата од издавачот. Примерот е документацијата на Cloudflare на https://docs.mcp.cloudflare.com/mcp. Полињата за најава пополнете ги само ако ги бара издавачот, па изберете Save. Сликата покажува вклучен connector; дали одговара, ќе видите дури во разговор. Што можете да додадете зависи од вашата сметка и организација.",
+            "sq": "Hapni Settings, Plugins, Add dhe Add MCP server. Shkruani një emër të qartë, zgjidhni Streamable HTTP dhe futni adresën nga botuesi. Shembulli është dokumentacioni i Cloudflare te https://docs.mcp.cloudflare.com/mcp. Fushat për identifikim plotësojini vetëm nëse i kërkon botuesi, pastaj zgjidhni Save. Figura tregon një connector të aktivizuar; nëse përgjigjet, do ta shihni vetëm në një bisedë. Çfarë mund të shtoni varet nga llogaria dhe organizata juaj."
+          }
+        },
+        "7": {
+          "title": {
+            "en": "If it does not work",
+            "mk": "Ако не работи",
+            "sq": "Nëse nuk punon"
+          },
+          "text": {
+            "en": "Try a document or a folder that you know. If the answer names no source, the connector was probably not used. If the result is empty, check the account, the permission and the filters. If the connector is not in the list, check whether it is installed, whether it is switched on for this conversation and what your organization allows. Switch off what you no longer use.",
+            "mk": "Пробајте со документ или папка што ги познавате. Ако одговорот не наведува извор, connector-от веројатно не е користен. Ако резултатот е празен, проверете ги сметката, дозволата и филтрите. Ако connector-от го нема во списокот, проверете дали е инсталиран, дали е вклучен за овој разговор и што дозволува вашата организација. Исклучете го она што веќе не го користите.",
+            "sq": "Provoni me një dokument ose një dosje që i njihni. Nëse përgjigjja nuk përmend burim, connector-i me gjasë nuk është përdorur. Nëse rezultati është bosh, kontrolloni llogarinë, lejen dhe filtrat. Nëse connector-i nuk është në listë, kontrolloni nëse është i instaluar, nëse është aktiv për këtë bisedë dhe çfarë lejon organizata juaj. Çaktivizoni atë që nuk e përdorni më."
+          }
+        }
+      }
     },
     {
       "id": "design-to-code",
@@ -137,7 +545,1586 @@
           "label": "ChatGPT · File previews",
           "url": "https://learn.chatgpt.com/docs/artifacts-viewer?surface=app"
         }
-      ]
+      ],
+      "set": {
+        "title": {
+          "en": "Plan the page before the code",
+          "mk": "Планирајте ја страницата пред кодот",
+          "sq": "Planifikojeni faqen para kodit"
+        },
+        "summary": {
+          "en": "Before the app writes any code, describe what people do, what they see and how you will know that it is good.",
+          "mk": "Пред апликацијата да напише код, опишете што прават луѓето, што гледаат и по што ќе знаете дека е добро.",
+          "sq": "Para se aplikacioni të shkruajë kod, përshkruani çfarë bëjnë njerëzit, çfarë shohin dhe si do ta dini që është mirë."
+        },
+        "body": {
+          "en": "Before the app writes any code, describe what people do, what they see and how you will know that it is good.",
+          "mk": "Пред апликацијата да напише код, опишете што прават луѓето, што гледаат и по што ќе знаете дека е добро.",
+          "sq": "Para se aplikacioni të shkruajë kod, përshkruani çfarë bëjnë njerëzit, çfarë shohin dhe si do ta dini që është mirë."
+        },
+        "steps": {
+          "en": [
+            "Write the steps of a person on the page, also when the list is empty or something fails.",
+            "Write what must stay the same: fonts, colours and spacing.",
+            "Compare the finished page with the design and try every button."
+          ],
+          "mk": [
+            "Запишете ги чекорите на човекот на страницата, и кога списокот е празен или нешто не успее.",
+            "Запишете што мора да остане исто: фонтови, бои и растојанија.",
+            "Споредете ја готовата страница со дизајнот и пробајте го секое копче."
+          ],
+          "sq": [
+            "Shkruani hapat e personit në faqe, edhe kur lista është bosh ose diçka nuk shkon.",
+            "Shkruani çfarë duhet të mbetet njësoj: shkronjat, ngjyrat dhe hapësirat.",
+            "Krahasoni faqen e gatshme me dizajnin dhe provoni çdo buton."
+          ]
+        },
+        "exercise": {
+          "en": "Describe a page with saved items in three cases: nothing is saved, there is one started text, and one title is very long. Say which button leads back to the work and what you want to see before you approve the page.",
+          "mk": "Опишете страница со зачувани ставки во три случаи: ништо не е зачувано, има еден започнат текст и еден наслов е многу долг. Кажете кое копче води назад кон работата и што сакате да видите пред да ја одобрите страницата.",
+          "sq": "Përshkruani një faqe me artikuj të ruajtur në tri raste: asgjë nuk është ruajtur, ka një tekst të filluar dhe një titull është shumë i gjatë. Thoni cili buton kthen te puna dhe çfarë doni të shihni para se ta miratoni faqen."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "Start with the person",
+            "mk": "Почнете со човекот",
+            "sq": "Filloni me njeriun"
+          },
+          "text": {
+            "en": "Write who uses the page, what they want to finish and how they know that they succeeded. Describe every step and the way back. Think of four moments: the page is loading, there is nothing to show, something went wrong and everything is finished. A nice picture does not help if a person cannot find the next step.",
+            "mk": "Напишете кој ја користи страницата, што сака да заврши и по што знае дека успеал. Опишете го секој чекор и патот назад. Помислете на четири моменти: страницата се вчитува, нема што да се прикаже, нешто тргнало наопаку и сè е завршено. Убава слика не помага ако човекот не може да го најде следниот чекор.",
+            "sq": "Shkruani kush e përdor faqen, çfarë do të përfundojë dhe si e di që ia doli. Përshkruani çdo hap dhe rrugën e kthimit. Mendoni për katër çaste: faqja po ngarkohet, nuk ka asgjë për të treguar, diçka shkoi keq dhe gjithçka ka përfunduar. Një figurë e bukur nuk ndihmon nëse njeriu nuk e gjen hapin tjetër."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "Write down the design",
+            "mk": "Запишете го дизајнот",
+            "sq": "Shkruajeni dizajnin"
+          },
+          "text": {
+            "en": "Write the fonts, spacing, colours, icons and what should stand out most. A connector for Figma can hand over the design, but it does not decide whether the steps suit people. Name the exact picture or frame that counts. At the end, compare the finished page with it at the same size.",
+            "mk": "Запишете ги фонтовите, растојанијата, боите, иконите и што треба најмногу да се забележи. Connector за Figma може да го предаде дизајнот, но не одлучува дали чекорите им одговараат на луѓето. Наведете ја точната слика или рамка што важи. На крајот споредете ја готовата страница со неа во иста големина.",
+            "sq": "Shkruani shkronjat, hapësirat, ngjyrat, ikonat dhe çfarë duhet të bjerë më shumë në sy. Një connector për Figma mund ta dorëzojë dizajnin, por nuk vendos nëse hapat u përshtaten njerëzve. Tregoni figurën ose kornizën e saktë që vlen. Në fund krahasoni faqen e gatshme me të në të njëjtën madhësi."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Try it like a visitor",
+            "mk": "Пробајте ја како посетител",
+            "sq": "Provojeni si vizitor"
+          },
+          "text": {
+            "en": "Use real texts, very long ones too. Go through the page with the keyboard only. Close it and open it again. On a phone, everything people tap should be large enough: Android recommends at least 48 dp. Check that the text is easy to read and that every icon has a name for people who use a screen reader. Code without errors can still be hard to use.",
+            "mk": "Користете вистински текстови, и многу долги. Поминете низ страницата само со тастатура. Затворете ја и отворете ја повторно. На телефон сè што се допира треба да биде доволно големо: Android препорачува најмалку 48 dp. Проверете дали текстот лесно се чита и дали секоја икона има име за луѓето што користат читач на екран. И код без грешки може да биде тежок за користење.",
+            "sq": "Përdorni tekste të vërteta, edhe shumë të gjata. Kaloni nëpër faqe vetëm me tastierë. Mbylleni dhe hapeni përsëri. Në telefon, gjithçka që preket duhet të jetë mjaft e madhe: Android rekomandon të paktën 48 dp. Kontrolloni nëse teksti lexohet lehtë dhe nëse çdo ikonë ka një emër për njerëzit që përdorin lexues ekrani. Edhe kodi pa gabime mund të jetë i vështirë për t’u përdorur."
+          }
+        },
+        "3": {
+          "title": {
+            "en": "Finished work beside the conversation",
+            "mk": "Готова работа до разговорот",
+            "sq": "Puna e gatshme pranë bisedës"
+          },
+          "text": {
+            "en": "Some apps put the finished work beside the conversation, so that you can open it later and improve it. Claude calls it an artifact: in the picture below, its desktop app offers Docs, Slides and Design, and Dashboard and Motion marked as Beta. In ChatGPT it can be a page (Pages) in a Space, where that is switched on, or a document with a preview. Say who it is for and which material to use. Before you share it, check the content and who can open it.",
+            "mk": "Некои апликации ја ставаат готовата работа до разговорот, за да можете подоцна да ја отворите и да ја доработите. Claude ја нарекува артефакт: на сликата подолу, неговата апликација за компјутер нуди Docs, Slides и Design, како и Dashboard и Motion означени како Beta. Во ChatGPT тоа може да биде страница (Pages) во Space, каде што е вклучено, или документ со преглед. Кажете за кого е и кој материјал да се користи. Пред да споделите, проверете ја содржината и кој може да ја отвори.",
+            "sq": "Disa aplikacione e vendosin punën e gatshme pranë bisedës, që ta hapni më vonë dhe ta përmirësoni. Claude e quan artefakt: në figurën më poshtë, aplikacioni i tij për kompjuter ofron Docs, Slides dhe Design, si dhe Dashboard dhe Motion të shënuara si Beta. Në ChatGPT kjo mund të jetë një faqe (Pages) në një Space, ku është e aktivizuar, ose një dokument me pamje paraprake. Thoni për kë është dhe cili material duhet përdorur. Para se ta ndani, kontrolloni përmbajtjen dhe kush mund ta hapë."
+          }
+        }
+      }
+    },
+    {
+      "id": "claude",
+      "set": {
+        "example": {
+          "en": "Compare these two documents: [description of the task] and [checklist]. Make a short table of everything that does not match: what the first one says, what the second one says and where you found it. Write “not stated” when something is missing. Do not guess.",
+          "mk": "Спореди ги овие два документа: [опис на задачата] и [список за проверка]. Направи кратка табела со сè што не се совпаѓа: што пишува во првиот, што пишува во вториот и каде си го нашол тоа. Напиши „не е наведено“ кога нешто недостига. Не претпоставувај.",
+          "sq": "Krahasoni këta dy dokumente: [përshkrimi i detyrës] dhe [lista e kontrollit]. Bëni një tabelë të shkurtër me gjithçka që nuk përputhet: çfarë thotë i pari, çfarë thotë i dyti dhe ku e gjetët. Shkruani “nuk thuhet” kur diçka mungon. Mos hamendësoni."
+        },
+        "title": {
+          "en": "Claude · Documents and projects",
+          "mk": "Claude · Документи и проекти",
+          "sq": "Claude · Dokumente dhe projekte"
+        },
+        "summary": {
+          "en": "An app from Anthropic for conversation, long documents and projects. It is good when you have your own materials and want an answer based on them.",
+          "mk": "Апликација на Anthropic за разговор, долги документи и проекти. Добра е кога имате свои материјали и сакате одговор заснован на нив.",
+          "sq": "Një aplikacion i Anthropic për biseda, dokumente të gjata dhe projekte. Është i mirë kur keni materialet tuaja dhe doni një përgjigje të bazuar në to."
+        },
+        "steps": {
+          "en": [
+            "Add the document or an example.",
+            "Say what you want to receive and who will read it.",
+            "Compare the important statements with the original document."
+          ],
+          "mk": [
+            "Додајте го документот или пример.",
+            "Кажете што сакате да добиете и кој ќе го чита.",
+            "Споредете ги важните тврдења со изворниот документ."
+          ],
+          "sq": [
+            "Shtoni dokumentin ose një shembull.",
+            "Thoni çfarë doni të merrni dhe kush do ta lexojë.",
+            "Krahasoni pohimet e rëndësishme me dokumentin origjinal."
+          ]
+        },
+        "exercise": {
+          "en": "Add two short documents and use the request below. Check every finding in the originals.",
+          "mk": "Додајте два кратки документи и користете го барањето подолу. Секој наод проверете го во оригиналите.",
+          "sq": "Shtoni dy dokumente të shkurtra dhe përdorni kërkesën më poshtë. Kontrolloni çdo gjetje në origjinalet."
+        },
+        "sections": [
+          {
+            "title": {
+              "en": "What it is good for",
+              "mk": "За што е добра",
+              "sq": "Për çfarë është i mirë"
+            },
+            "text": {
+              "en": "Claude reads long texts, compares documents and writes drafts. In a project you keep the instructions and files for one piece of work together, so you do not have to add them to every conversation. A finished document or a small app opens beside the conversation, where you can read it and change it.",
+              "mk": "Claude чита долги текстови, споредува документи и пишува нацрти. Во проект ги чувате заедно упатствата и датотеките за една работа, па не мора да ги додавате во секој разговор. Готов документ или мала апликација се отвора до разговорот, каде што можете да читате и да менувате.",
+              "sq": "Claude lexon tekste të gjata, krahason dokumente dhe shkruan drafte. Në një projekt i mbani bashkë udhëzimet dhe skedarët për një punë, kështu që nuk duhet t’i shtoni në çdo bisedë. Dokumenti i gatshëm ose aplikacioni i vogël hapet pranë bisedës, ku mund ta lexoni dhe ta ndryshoni."
+            }
+          },
+          {
+            "title": {
+              "en": "How to start",
+              "mk": "Како да почнете",
+              "sq": "Si të filloni"
+            },
+            "text": {
+              "en": "Create a project and give it a clear name. Add the files that matter and write two or three sentences: who you are, what you need and how the answer should look. Then ask your first question. Claude sees only the files you added, not everything on your computer.",
+              "mk": "Создадете проект и дајте му јасно име. Додајте ги важните датотеки и напишете две-три реченици: кои сте, што ви треба и како да изгледа одговорот. Потоа поставете го првото прашање. Claude ги гледа само датотеките што сте ги додале, а не сè што имате на компјутерот.",
+              "sq": "Krijoni një projekt dhe jepini një emër të qartë. Shtoni skedarët e rëndësishëm dhe shkruani dy-tri fjali: kush jeni, çfarë ju duhet dhe si duhet të duket përgjigjja. Pastaj bëni pyetjen e parë. Claude sheh vetëm skedarët që keni shtuar, jo gjithçka që keni në kompjuter."
+            }
+          },
+          {
+            "title": {
+              "en": "What to check",
+              "mk": "Што да проверите",
+              "sq": "Çfarë të kontrolloni"
+            },
+            "text": {
+              "en": "For every important statement, ask for the place in the document and open it. If something is not in the documents, the answer should say so. To work on a project with code on your computer, use Claude Code.",
+              "mk": "За секое важно тврдење побарајте го местото во документот и отворете го. Ако нешто го нема во документите, одговорот треба да го каже тоа. За работа на проект со код на вашиот компјутер користете Claude Code.",
+              "sq": "Për çdo pohim të rëndësishëm kërkoni vendin në dokument dhe hapeni. Nëse diçka nuk është në dokumente, përgjigjja duhet ta thotë këtë. Për të punuar në një projekt me kod në kompjuterin tuaj, përdorni Claude Code."
+            }
+          }
+        ],
+        "body": {
+          "en": "An app from Anthropic for conversation, long documents and projects. It is good when you have your own materials and want an answer based on them.",
+          "mk": "Апликација на Anthropic за разговор, долги документи и проекти. Добра е кога имате свои материјали и сакате одговор заснован на нив.",
+          "sq": "Një aplikacion i Anthropic për biseda, dokumente të gjata dhe projekte. Është i mirë kur keni materialet tuaja dhe doni një përgjigje të bazuar në to."
+        }
+      }
+    },
+    {
+      "id": "claude-code",
+      "set": {
+        "example": {
+          "en": "In this project, [what goes wrong] happens after these steps: [steps]. Find the cause and explain it in two sentences. Then make the smallest change that fixes it, keep my other changes and run the tests. At the end, list the files you changed and what the tests said.",
+          "mk": "Во овој проект се случува [што не работи] по овие чекори: [чекори]. Најди ја причината и објасни ја во две реченици. Потоа направи ја најмалата промена што го решава проблемот, зачувај ги моите други промени и изврши ги тестовите. На крајот наведи ги датотеките што си ги изменил и што покажале тестовите.",
+          "sq": "Në këtë projekt ndodh [çfarë nuk punon] pas këtyre hapave: [hapat]. Gjeni shkakun dhe shpjegojeni me dy fjali. Pastaj bëni ndryshimin më të vogël që e rregullon, ruani ndryshimet e mia të tjera dhe kryeni testet. Në fund renditni skedarët që keni ndryshuar dhe çfarë treguan testet."
+        },
+        "title": {
+          "en": "Claude Code · Work on a project with code",
+          "mk": "Claude Code · Работа на проект со код",
+          "sq": "Claude Code · Punë në një projekt me kod"
+        },
+        "summary": {
+          "en": "An assistant from Anthropic that works directly in the folder of your project: it reads files, changes them and runs commands.",
+          "mk": "Помошник на Anthropic што работи директно во папката на вашиот проект: чита датотеки, ги менува и извршува команди.",
+          "sq": "Një ndihmës i Anthropic që punon drejtpërdrejt në dosjen e projektit tuaj: lexon skedarë, i ndryshon dhe ekzekuton komanda."
+        },
+        "steps": {
+          "en": [
+            "Open the folder of the project.",
+            "Describe one problem and how it can be seen.",
+            "Look at the changes before you keep them."
+          ],
+          "mk": [
+            "Отворете ја папката на проектот.",
+            "Опишете еден проблем и како може да се види.",
+            "Прегледајте ги промените пред да ги задржите."
+          ],
+          "sq": [
+            "Hapni dosjen e projektit.",
+            "Përshkruani një problem dhe si mund të shihet.",
+            "Shikoni ndryshimet para se t’i mbani."
+          ]
+        },
+        "exercise": {
+          "en": "Choose a small mistake in your project and use the request below. Before you keep the changes, repeat the steps yourself.",
+          "mk": "Изберете мала грешка во вашиот проект и користете го барањето подолу. Пред да ги задржите промените, сами повторете ги чекорите.",
+          "sq": "Zgjidhni një gabim të vogël në projektin tuaj dhe përdorni kërkesën më poshtë. Para se t’i mbani ndryshimet, përsëritni vetë hapat."
+        },
+        "sections": [
+          {
+            "title": {
+              "en": "What it is good for",
+              "mk": "За што е добар",
+              "sq": "Për çfarë është i mirë"
+            },
+            "text": {
+              "en": "Claude Code reads the files in the project, finds the cause of a problem, changes the code and runs the tests. You see every change. It is useful when the work covers several files and you want to check the result at once.",
+              "mk": "Claude Code ги чита датотеките во проектот, ја наоѓа причината за проблемот, го менува кодот и ги извршува тестовите. Ја гледате секоја промена. Корисен е кога работата опфаќа повеќе датотеки и сакате веднаш да го проверите резултатот.",
+              "sq": "Claude Code lexon skedarët e projektit, gjen shkakun e një problemi, ndryshon kodin dhe kryen testet. Ju shihni çdo ndryshim. Është i dobishëm kur puna përfshin disa skedarë dhe doni ta kontrolloni rezultatin menjëherë."
+            }
+          },
+          {
+            "title": {
+              "en": "How to start",
+              "mk": "Како да почнете",
+              "sq": "Si të filloni"
+            },
+            "text": {
+              "en": "Open the right folder and ask for an explanation of the project first. Let it find the instructions of the project, for example CLAUDE.md or AGENTS.md, and the command that runs the tests. Start with a small mistake that you can show in a few steps.",
+              "mk": "Отворете ја вистинската папка и прво побарајте објаснување за проектот. Нека ги најде упатствата на проектот, на пример CLAUDE.md или AGENTS.md, и командата со која се извршуваат тестовите. Почнете со мала грешка што можете да ја покажете во неколку чекори.",
+              "sq": "Hapni dosjen e duhur dhe kërkoni së pari një shpjegim të projektit. Le t’i gjejë udhëzimet e projektit, për shembull CLAUDE.md ose AGENTS.md, dhe komandën që kryen testet. Filloni me një gabim të vogël që mund ta tregoni me pak hapa."
+            }
+          },
+          {
+            "title": {
+              "en": "What to check",
+              "mk": "Што да проверите",
+              "sq": "Çfarë të kontrolloni"
+            },
+            "text": {
+              "en": "Read the list of changed files and what the tests said. “I suggest this command” and “I ran this command” are two different things, so ask what really happened. Keep a copy of the project that you can go back to.",
+              "mk": "Прочитајте го списокот на изменети датотеки и што покажале тестовите. „Ја предлагам оваа команда“ и „ја извршив оваа команда“ се две различни работи, па прашајте што навистина се случило. Чувајте копија од проектот на која можете да се вратите.",
+              "sq": "Lexoni listën e skedarëve të ndryshuar dhe çfarë treguan testet. “E sugjeroj këtë komandë” dhe “e ekzekutova këtë komandë” janë dy gjëra të ndryshme, prandaj pyesni çfarë ka ndodhur vërtet. Mbani një kopje të projektit te e cila mund të ktheheni."
+            }
+          }
+        ],
+        "body": {
+          "en": "An assistant from Anthropic that works directly in the folder of your project: it reads files, changes them and runs commands.",
+          "mk": "Помошник на Anthropic што работи директно во папката на вашиот проект: чита датотеки, ги менува и извршува команди.",
+          "sq": "Një ndihmës i Anthropic që punon drejtpërdrejt në dosjen e projektit tuaj: lexon skedarë, i ndryshon dhe ekzekuton komanda."
+        }
+      }
+    },
+    {
+      "id": "cursor",
+      "set": {
+        "example": {
+          "en": "When a search on [name of the screen] finds nothing, people see an empty page. Show a short message there and a button that clears the filters. Use the buttons and colours the project already has. Check it at phone width too and show me the result.",
+          "mk": "Кога пребарувањето на [име на екранот] нема да најде ништо, луѓето гледаат празна страница. Прикажи таму кратка порака и копче што ги брише филтрите. Користи ги копчињата и боите што веќе ги има проектот. Провери и на ширина на телефон и покажи ми го резултатот.",
+          "sq": "Kur kërkimi në [emri i ekranit] nuk gjen asgjë, njerëzit shohin një faqe bosh. Shfaqni aty një mesazh të shkurtër dhe një buton që i heq filtrat. Përdorni butonat dhe ngjyrat që projekti i ka tashmë. Kontrollojeni edhe në gjerësinë e telefonit dhe ma tregoni rezultatin."
+        },
+        "title": {
+          "en": "Cursor · Code editor with AI",
+          "mk": "Cursor · Уредувач за код со ВИ",
+          "sq": "Cursor · Redaktues kodi me IA"
+        },
+        "summary": {
+          "en": "A code editor in which the assistant sees your files and suggests changes beside them.",
+          "mk": "Уредувач за код во кој помошникот ги гледа вашите датотеки и до нив предлага промени.",
+          "sq": "Një redaktues kodi ku ndihmësi i sheh skedarët tuaj dhe propozon ndryshime pranë tyre."
+        },
+        "steps": {
+          "en": [
+            "Open a small project that you can restore.",
+            "Show the part that you want to change.",
+            "Read the changes and try the app."
+          ],
+          "mk": [
+            "Отворете мал проект што можете да го вратите.",
+            "Покажете го делот што сакате да го промените.",
+            "Прочитајте ги промените и пробајте ја апликацијата."
+          ],
+          "sq": [
+            "Hapni një projekt të vogël që mund ta riktheni.",
+            "Tregoni pjesën që doni të ndryshoni.",
+            "Lexoni ndryshimet dhe provoni aplikacionin."
+          ]
+        },
+        "exercise": {
+          "en": "Find a page in your app that stays empty when there are no results and use the request below. Then clear the filters and see if everything comes back.",
+          "mk": "Најдете страница во вашата апликација што останува празна кога нема резултати и користете го барањето подолу. Потоа избришете ги филтрите и видете дали сè се враќа.",
+          "sq": "Gjeni në aplikacionin tuaj një faqe që mbetet bosh kur nuk ka rezultate dhe përdorni kërkesën më poshtë. Pastaj hiqni filtrat dhe shikoni nëse kthehet gjithçka."
+        },
+        "sections": [
+          {
+            "title": {
+              "en": "What it is good for",
+              "mk": "За што е добар",
+              "sq": "Për çfarë është i mirë"
+            },
+            "text": {
+              "en": "In Cursor you write and read code, and the assistant helps in the same window. You select a part, say what should change and see exactly what is being changed. It suits people who want to follow every line.",
+              "mk": "Во Cursor пишувате и читате код, а помошникот помага во истиот прозорец. Означувате дел, кажувате што да се промени и гледате што точно се менува. Им одговара на луѓе што сакаат да го следат секој ред.",
+              "sq": "Në Cursor shkruani dhe lexoni kod, ndërsa ndihmësi ju ndihmon në të njëjtën dritare. Zgjidhni një pjesë, thoni çfarë duhet të ndryshojë dhe shihni saktësisht çfarë ndryshohet. U përshtatet njerëzve që duan ta ndjekin çdo rresht."
+            }
+          },
+          {
+            "title": {
+              "en": "How to start",
+              "mk": "Како да почнете",
+              "sq": "Si të filloni"
+            },
+            "text": {
+              "en": "Open the main folder of the project, not only one file. Select the part it is about and say what must stay the same, for example the colours or the way of saving. Rules that always apply can be written in the project; the guide has a chapter about it.",
+              "mk": "Отворете ја главната папка на проектот, а не само една датотека. Означете го делот за кој станува збор и кажете што мора да остане исто, на пример боите или начинот на зачувување. Правилата што важат секогаш можат да се запишат во проектот; во водичот има поглавје за тоа.",
+              "sq": "Hapni dosjen kryesore të projektit, jo vetëm një skedar. Zgjidhni pjesën për të cilën bëhet fjalë dhe thoni çfarë duhet të mbetet njësoj, për shembull ngjyrat ose mënyra e ruajtjes. Rregullat që vlejnë gjithmonë mund të shkruhen në projekt; udhëzuesi ka një kapitull për këtë."
+            }
+          },
+          {
+            "title": {
+              "en": "What to check",
+              "mk": "Што да проверите",
+              "sq": "Çfarë të kontrolloni"
+            },
+            "text": {
+              "en": "Look at every changed file and try the app yourself, at phone width too. Cursor can use models from different companies, so the quality, the price and the limits depend on the model you choose.",
+              "mk": "Погледнете ја секоја изменета датотека и сами пробајте ја апликацијата, и на ширина на телефон. Cursor може да користи модели од различни компании, па квалитетот, цената и ограничувањата зависат од моделот што ќе го изберете.",
+              "sq": "Shikoni çdo skedar të ndryshuar dhe provojeni vetë aplikacionin, edhe në gjerësinë e telefonit. Cursor mund të përdorë modele nga kompani të ndryshme, prandaj cilësia, çmimi dhe kufizimet varen nga modeli që zgjidhni."
+            }
+          }
+        ],
+        "body": {
+          "en": "A code editor in which the assistant sees your files and suggests changes beside them.",
+          "mk": "Уредувач за код во кој помошникот ги гледа вашите датотеки и до нив предлага промени.",
+          "sq": "Një redaktues kodi ku ndihmësi i sheh skedarët tuaj dhe propozon ndryshime pranë tyre."
+        }
+      }
+    },
+    {
+      "id": "github-copilot",
+      "set": {
+        "example": {
+          "en": "The number of saved items does not change after I save one. Repeat the problem with one item, find where the number is counted and correct it. Check saving, removing and an empty list. Show me the changes and what you checked.",
+          "mk": "Бројот на зачувани ставки не се менува откако ќе зачувам една. Повтори го проблемот со една ставка, најди каде се пресметува бројот и поправи го. Провери зачувување, отстранување и празен список. Покажи ми ги промените и што си проверил.",
+          "sq": "Numri i artikujve të ruajtur nuk ndryshon pasi ruaj një. Përsëriteni problemin me një artikull, gjeni ku llogaritet numri dhe rregullojeni. Kontrolloni ruajtjen, heqjen dhe listën bosh. Më tregoni ndryshimet dhe çfarë keni kontrolluar."
+        },
+        "title": {
+          "en": "GitHub Copilot · Help in GitHub and in the editor",
+          "mk": "GitHub Copilot · Помош во GitHub и во уредувачот",
+          "sq": "GitHub Copilot · Ndihmë në GitHub dhe në redaktues"
+        },
+        "summary": {
+          "en": "An assistant from GitHub that completes code while you type, answers questions and can take over a described task.",
+          "mk": "Помошник на GitHub што го дополнува кодот додека пишувате, одговара на прашања и може да преземе опишана задача.",
+          "sq": "Një ndihmës i GitHub që e plotëson kodin ndërsa shkruani, u përgjigjet pyetjeve dhe mund të marrë përsipër një detyrë të përshkruar."
+        },
+        "steps": {
+          "en": [
+            "Describe one problem and how you will know that it is solved.",
+            "Limit the task to one part of the project.",
+            "Read the suggested changes and run the tests."
+          ],
+          "mk": [
+            "Опишете еден проблем и како ќе знаете дека е решен.",
+            "Ограничете ја задачата на еден дел од проектот.",
+            "Прочитајте ги предложените промени и извршете ги тестовите."
+          ],
+          "sq": [
+            "Përshkruani një problem dhe si do ta dini që është zgjidhur.",
+            "Kufizojeni detyrën në një pjesë të projektit.",
+            "Lexoni ndryshimet e propozuara dhe kryeni testet."
+          ]
+        },
+        "exercise": {
+          "en": "Use the request below as a task in a trial project. Check that the number is right after saving and after removing.",
+          "mk": "Користете го барањето подолу како задача во пробен проект. Проверете дали бројот е точен по зачувување и по отстранување.",
+          "sq": "Përdorni kërkesën më poshtë si detyrë në një projekt prove. Kontrolloni nëse numri është i saktë pas ruajtjes dhe pas heqjes."
+        },
+        "sections": [
+          {
+            "title": {
+              "en": "What it is good for",
+              "mk": "За што е добар",
+              "sq": "Për çfarë është i mirë"
+            },
+            "text": {
+              "en": "Copilot works in three ways: it completes lines while you type, it answers questions about the code, and it can solve a task on its own and suggest the changes for review. What you can use depends on the editor, the plan and the settings of your organization.",
+              "mk": "Copilot работи на три начини: дополнува редови додека пишувате, одговара на прашања за кодот и може самостојно да реши задача и да ги предложи промените за преглед. Што можете да користите зависи од уредувачот, планот и поставките на вашата организација.",
+              "sq": "Copilot punon në tri mënyra: plotëson rreshta ndërsa shkruani, u përgjigjet pyetjeve për kodin dhe mund ta zgjidhë vetë një detyrë e t’i propozojë ndryshimet për shqyrtim. Çfarë mund të përdorni varet nga redaktuesi, plani dhe cilësimet e organizatës suaj."
+            }
+          },
+          {
+            "title": {
+              "en": "How to start",
+              "mk": "Како да почнете",
+              "sq": "Si të filloni"
+            },
+            "text": {
+              "en": "Write a task (an issue) on GitHub with the steps, the expected result and the files it is about. One clear task gives a better result than “improve everything”. The instructions for the project should be in the project itself.",
+              "mk": "Напишете задача (issue) на GitHub со чекорите, очекуваниот резултат и датотеките за кои станува збор. Една јасна задача дава подобар резултат од „подобрете сè“. Упатствата за проектот треба да бидат во самиот проект.",
+              "sq": "Shkruani një detyrë (issue) në GitHub me hapat, rezultatin e pritur dhe skedarët për të cilët bëhet fjalë. Një detyrë e qartë jep rezultat më të mirë se “përmirësoni gjithçka”. Udhëzimet e projektit duhet të jenë në vetë projektin."
+            }
+          },
+          {
+            "title": {
+              "en": "What to check",
+              "mk": "Што да проверите",
+              "sq": "Çfarë të kontrolloni"
+            },
+            "text": {
+              "en": "Read the suggested changes before you accept them and repeat the problem from the start. Try what is connected to it as well, because a repair in one place can break something in another.",
+              "mk": "Прочитајте ги предложените промени пред да ги прифатите и повторете го проблемот од почеток. Пробајте го и она што е поврзано со него, бидејќи поправка на едно место може да расипе нешто на друго.",
+              "sq": "Lexoni ndryshimet e propozuara para se t’i pranoni dhe përsëriteni problemin nga fillimi. Provoni edhe atë që lidhet me të, sepse një rregullim në një vend mund të prishë diçka në një tjetër."
+            }
+          }
+        ],
+        "body": {
+          "en": "An assistant from GitHub that completes code while you type, answers questions and can take over a described task.",
+          "mk": "Помошник на GitHub што го дополнува кодот додека пишувате, одговара на прашања и може да преземе опишана задача.",
+          "sq": "Një ndihmës i GitHub që e plotëson kodin ndërsa shkruani, u përgjigjet pyetjeve dhe mund të marrë përsipër një detyrë të përshkruar."
+        }
+      }
+    },
+    {
+      "id": "gemini",
+      "set": {
+        "example": {
+          "en": "Make a small page for the books I read: a list, a search field and a “read” mark that I can take back. Show a helpful message when the list is empty. Tell me which parts really work and what is lost when I close the page.",
+          "mk": "Направи мала страница за книгите што ги читам: список, поле за пребарување и ознака „прочитано“ што може да се тргне. Кога списокот е празен, прикажи корисна порака. Кажи ми кои делови навистина работат и што се губи кога ќе ја затворам страницата.",
+          "sq": "Bëni një faqe të vogël për librat që lexoj: një listë, një fushë kërkimi dhe një shenjë “e lexuar” që mund ta heq. Kur lista është bosh, shfaqni një mesazh të dobishëm. Më tregoni cilat pjesë punojnë vërtet dhe çfarë humbet kur e mbyll faqen."
+        },
+        "title": {
+          "en": "Gemini · Documents and small apps in Canvas",
+          "mk": "Gemini · Документи и мали апликации во Canvas",
+          "sq": "Gemini · Dokumente dhe aplikacione të vogla në Canvas"
+        },
+        "summary": {
+          "en": "An app from Google. In Canvas you write a document or try out a small app beside the conversation.",
+          "mk": "Апликација на Google. Во Canvas пишувате документ или пробувате мала апликација до самиот разговор.",
+          "sq": "Një aplikacion i Google. Në Canvas shkruani një dokument ose provoni një aplikacion të vogël pranë bisedës."
+        },
+        "steps": {
+          "en": [
+            "Describe one page and what people do on it.",
+            "Try every button in the preview.",
+            "Write down what does not work yet."
+          ],
+          "mk": [
+            "Опишете една страница и што прават луѓето на неа.",
+            "Пробајте го секое копче во прегледот.",
+            "Запишете што сè уште не работи."
+          ],
+          "sq": [
+            "Përshkruani një faqe dhe çfarë bëjnë njerëzit në të.",
+            "Provoni çdo buton në pamjen paraprake.",
+            "Shënoni çfarë nuk punon ende."
+          ]
+        },
+        "exercise": {
+          "en": "Use the request below and try everything in the preview. Write down what is missing after you close the page and open it again.",
+          "mk": "Користете го барањето подолу и пробајте сè во прегледот. Запишете што недостига откако ќе ја затворите страницата и повторно ќе ја отворите.",
+          "sq": "Përdorni kërkesën më poshtë dhe provoni gjithçka në pamjen paraprake. Shënoni çfarë mungon pasi ta mbyllni faqen dhe ta hapni përsëri."
+        },
+        "sections": [
+          {
+            "title": {
+              "en": "What it is good for",
+              "mk": "За што е добра",
+              "sq": "Për çfarë është i mirë"
+            },
+            "text": {
+              "en": "In Canvas the text or the app stands beside the conversation, and you make changes with a request or directly in the content. It is a quick way to try an idea before you turn it into a real project.",
+              "mk": "Во Canvas текстот или апликацијата стои до разговорот, а промените ги правите со барање или директно во содржината. Тоа е брз начин да пробате идеја пред од неа да направите вистински проект.",
+              "sq": "Në Canvas teksti ose aplikacioni qëndron pranë bisedës, ndërsa ndryshimet i bëni me një kërkesë ose drejtpërdrejt në përmbajtje. Është një mënyrë e shpejtë për të provuar një ide para se ta ktheni në projekt të vërtetë."
+            }
+          },
+          {
+            "title": {
+              "en": "How to start",
+              "mk": "Како да почнете",
+              "sq": "Si të filloni"
+            },
+            "text": {
+              "en": "Choose one thing: a document, a page or a small app. Say who will use it, what that person should be able to do and what the content is. Whether Canvas is offered, and what can be changed on a phone, depends on your account.",
+              "mk": "Изберете една работа: документ, страница или мала апликација. Кажете кој ќе ја користи, што треба да може да прави и која е содржината. Од вашата сметка зависи дали се нуди Canvas и што може да се менува на телефон.",
+              "sq": "Zgjidhni një gjë: një dokument, një faqe ose një aplikacion të vogël. Thoni kush do ta përdorë, çfarë duhet të mund të bëjë dhe cila është përmbajtja. Nga llogaria juaj varet nëse ofrohet Canvas dhe çfarë mund të ndryshohet në telefon."
+            }
+          },
+          {
+            "title": {
+              "en": "What to check",
+              "mk": "Што да проверите",
+              "sq": "Çfarë të kontrolloni"
+            },
+            "text": {
+              "en": "Do not judge by a picture. Search, add, delete and close the page, then open it again and see what was saved. A small app in Canvas does not change the project on your computer; you have to move the code yourself.",
+              "mk": "Не проценувајте според слика. Пребарувајте, додавајте, бришете и затворете ја страницата, па отворете ја повторно и видете што е зачувано. Мала апликација во Canvas не го менува проектот на вашиот компјутер; кодот треба сами да го префрлите.",
+              "sq": "Mos gjykoni sipas një figure. Kërkoni, shtoni, fshini dhe mbyllni faqen, pastaj hapeni përsëri dhe shikoni çfarë është ruajtur. Një aplikacion i vogël në Canvas nuk e ndryshon projektin në kompjuterin tuaj; kodin duhet ta kaloni vetë."
+            }
+          }
+        ],
+        "body": {
+          "en": "An app from Google. In Canvas you write a document or try out a small app beside the conversation.",
+          "mk": "Апликација на Google. Во Canvas пишувате документ или пробувате мала апликација до самиот разговор.",
+          "sq": "Një aplikacion i Google. Në Canvas shkruani një dokument ose provoni një aplikacion të vogël pranë bisedës."
+        }
+      }
+    },
+    {
+      "id": "chatgpt",
+      "set": {
+        "example": {
+          "en": "Read the attached document: [description of the project]. Write a list of 10 points that shows when the work is finished. For every point, name the sentence in the document that it comes from. Mark the points that you assumed yourself.",
+          "mk": "Прочитај го приложениот документ: [опис на проектот]. Напиши список со 10 точки што покажува кога работата е завршена. За секоја точка наведи од која реченица во документот доаѓа. Означи ги точките што си ги претпоставил сам.",
+          "sq": "Lexoni dokumentin e bashkëngjitur: [përshkrimi i projektit]. Shkruani një listë me 10 pika që tregon kur puna ka përfunduar. Për secilën pikë tregoni nga cila fjali e dokumentit vjen. Shënoni pikat që i keni supozuar vetë."
+        },
+        "title": {
+          "en": "ChatGPT · Conversation and finished work",
+          "mk": "ChatGPT · Разговор и готова работа",
+          "sq": "ChatGPT · Bisedë dhe punë e gatshme"
+        },
+        "summary": {
+          "en": "An app from OpenAI. In Chat you ask and try things out; in Work you give a larger task and get a result that you can open, for example a document.",
+          "mk": "Апликација на OpenAI. Во Chat прашувате и пробувате, а во Work давате поголема задача и добивате резултат што можете да го отворите, на пример документ.",
+          "sq": "Një aplikacion i OpenAI. Në Chat pyesni dhe provoni, ndërsa në Work jepni një detyrë më të madhe dhe merrni një rezultat që mund ta hapni, për shembull një dokument."
+        },
+        "steps": {
+          "en": [
+            "Say who it is for and what you want to achieve.",
+            "Ask for an example and for what was assumed.",
+            "Save the useful answer as a list that can be checked."
+          ],
+          "mk": [
+            "Кажете за кого е и што сакате да постигнете.",
+            "Побарајте пример и прашајте што е претпоставено.",
+            "Зачувајте го корисниот одговор како список што може да се провери."
+          ],
+          "sq": [
+            "Thoni për kë është dhe çfarë doni të arrini.",
+            "Kërkoni një shembull dhe pyesni çfarë është supozuar.",
+            "Ruajeni përgjigjen e dobishme si një listë që mund të kontrollohet."
+          ]
+        },
+        "exercise": {
+          "en": "Take a document about something you are planning, for example an event or an app, and use the request below. Check three of the points in the document.",
+          "mk": "Земете документ за нешто што го планирате, на пример настан или апликација, и користете го барањето подолу. Проверете три од точките во документот.",
+          "sq": "Merrni një dokument për diçka që po planifikoni, për shembull një ngjarje ose një aplikacion, dhe përdorni kërkesën më poshtë. Kontrolloni tri nga pikat në dokument."
+        },
+        "sections": [
+          {
+            "title": {
+              "en": "What it is good for",
+              "mk": "За што е добра",
+              "sq": "Për çfarë është i mirë"
+            },
+            "text": {
+              "en": "Chat is for questions, explanations, ideas and short texts. Work is for larger tasks: you describe the result, and the app prepares, for example, a document or a table. Codex is in the same desktop app and shows more to people who write code.",
+              "mk": "Chat е за прашања, објаснувања, идеи и кратки текстови. Work е за поголеми задачи: го опишувате резултатот, а апликацијата подготвува, на пример, документ или табела. Codex е во истата апликација за компјутер и покажува повеќе за луѓе што пишуваат код.",
+              "sq": "Chat është për pyetje, shpjegime, ide dhe tekste të shkurtra. Work është për detyra më të mëdha: ju e përshkruani rezultatin, ndërsa aplikacioni përgatit, për shembull, një dokument ose një tabelë. Codex është në të njëjtin aplikacion për kompjuter dhe tregon më shumë për njerëzit që shkruajnë kod."
+            }
+          },
+          {
+            "title": {
+              "en": "How to start",
+              "mk": "Како да почнете",
+              "sq": "Si të filloni"
+            },
+            "text": {
+              "en": "Write what you need, for whom and how it should look. Add the files that should be used and ask which of them the app was able to read. Skills and connectors can be added later; the guide has a chapter about each of them.",
+              "mk": "Напишете што ви треба, за кого и како да изгледа. Додајте ги датотеките што треба да се користат и прашајте кои од нив апликацијата успеала да ги прочита. Skills и connectors можете да додадете подоцна; во водичот има поглавје за секое од нив.",
+              "sq": "Shkruani çfarë ju duhet, për kë dhe si duhet të duket. Shtoni skedarët që duhen përdorur dhe pyesni cilët prej tyre aplikacioni arriti t’i lexojë. Skills dhe connectors mund t’i shtoni më vonë; udhëzuesi ka një kapitull për secilin."
+            }
+          },
+          {
+            "title": {
+              "en": "What to check",
+              "mk": "Што да проверите",
+              "sq": "Çfarë të kontrolloni"
+            },
+            "text": {
+              "en": "Open the result and compare it with your files. An answer in a conversation does not mean that something changed in your project or document. What you can use depends on your account.",
+              "mk": "Отворете го резултатот и споредете го со вашите датотеки. Одговор во разговор не значи дека нешто е променето во вашиот проект или документ. Што можете да користите зависи од вашата сметка.",
+              "sq": "Hapeni rezultatin dhe krahasojeni me skedarët tuaj. Një përgjigje në bisedë nuk do të thotë se diçka ka ndryshuar në projektin ose dokumentin tuaj. Çfarë mund të përdorni varet nga llogaria juaj."
+            }
+          }
+        ],
+        "body": {
+          "en": "An app from OpenAI. In Chat you ask and try things out; in Work you give a larger task and get a result that you can open, for example a document.",
+          "mk": "Апликација на OpenAI. Во Chat прашувате и пробувате, а во Work давате поголема задача и добивате резултат што можете да го отворите, на пример документ.",
+          "sq": "Një aplikacion i OpenAI. Në Chat pyesni dhe provoni, ndërsa në Work jepni një detyrë më të madhe dhe merrni një rezultat që mund ta hapni, për shembull një dokument."
+        }
+      }
+    },
+    {
+      "id": "codex",
+      "set": {
+        "example": {
+          "en": "Read this project and its instructions first. Then add a “read” mark to the guide page that can also be taken back. Use the parts the project already has and leave saved data as it is. Check that the mark is still there after a reload. Tell me what you changed and what you checked.",
+          "mk": "Прво прочитај ги проектот и неговите упатства. Потоа додај на страницата со водичот ознака „прочитано“ што може и да се тргне. Користи ги деловите што веќе ги има проектот и не менувај ги зачуваните податоци. Провери дали ознаката останува по повторно вчитување. Кажи ми што си изменил и што си проверил.",
+          "sq": "Së pari lexoni projektin dhe udhëzimet e tij. Pastaj shtoni në faqen e udhëzuesit një shenjë “e lexuar” që mund edhe të hiqet. Përdorni pjesët që projekti i ka tashmë dhe mos i ndryshoni të dhënat e ruajtura. Kontrolloni që shenja mbetet pas ringarkimit. Më tregoni çfarë keni ndryshuar dhe çfarë keni kontrolluar."
+        },
+        "title": {
+          "en": "Codex · Code and changes in a project",
+          "mk": "Codex · Код и промени во проект",
+          "sq": "Codex · Kod dhe ndryshime në projekt"
+        },
+        "summary": {
+          "en": "The part of OpenAI’s app for people who write code: it works in your project and shows every change.",
+          "mk": "Дел од апликацијата на OpenAI за луѓе што пишуваат код: работи во вашиот проект и ја покажува секоја промена.",
+          "sq": "Pjesa e aplikacionit të OpenAI për njerëzit që shkruajnë kod: punon në projektin tuaj dhe tregon çdo ndryshim."
+        },
+        "steps": {
+          "en": [
+            "Open a project that you can restore.",
+            "Describe one change and what must stay the same.",
+            "Read the changes and repeat the check yourself."
+          ],
+          "mk": [
+            "Отворете проект што можете да го вратите.",
+            "Опишете една промена и што мора да остане исто.",
+            "Прочитајте ги промените и сами повторете ја проверката."
+          ],
+          "sq": [
+            "Hapni një projekt që mund ta riktheni.",
+            "Përshkruani një ndryshim dhe çfarë duhet të mbetet njësoj.",
+            "Lexoni ndryshimet dhe përsëriteni vetë kontrollin."
+          ]
+        },
+        "exercise": {
+          "en": "Use the request below in a copy of your project. Then reload the page and check that the mark is still there.",
+          "mk": "Користете го барањето подолу во копија од вашиот проект. Потоа повторно вчитајте ја страницата и проверете дали ознаката е таму.",
+          "sq": "Përdorni kërkesën më poshtë në një kopje të projektit tuaj. Pastaj ringarkoni faqen dhe kontrolloni nëse shenja është ende aty."
+        },
+        "sections": [
+          {
+            "title": {
+              "en": "What it is good for",
+              "mk": "За што е добар",
+              "sq": "Për çfarë është i mirë"
+            },
+            "text": {
+              "en": "Codex reads the project, makes changes and runs tests. You see the changes line by line and decide what stays. It can do the same things as Work in ChatGPT, but it shows more of the details that developers need.",
+              "mk": "Codex го чита проектот, прави промени и извршува тестови. Промените ги гледате ред по ред и одлучувате што останува. Може да го прави истото што и Work во ChatGPT, но покажува повеќе детали што им се потребни на програмерите.",
+              "sq": "Codex e lexon projektin, bën ndryshime dhe kryen teste. Ndryshimet i shihni rresht pas rreshti dhe vendosni çfarë mbetet. Mund të bëjë të njëjtat gjëra si Work në ChatGPT, por tregon më shumë hollësi që u duhen programuesve."
+            }
+          },
+          {
+            "title": {
+              "en": "How to start",
+              "mk": "Како да почнете",
+              "sq": "Si të filloni"
+            },
+            "text": {
+              "en": "Codex can be used in the desktop app, in a terminal, in a code editor and in the cloud, and each way has its own setup. First check that the right project is open. Ask it to read README and AGENTS.md and to tell you how the project is started and tested.",
+              "mk": "Codex може да се користи во апликацијата за компјутер, во терминал, во уредувач за код и во облак, а секој начин има свое поставување. Прво проверете дали е отворен вистинскиот проект. Побарајте да ги прочита README и AGENTS.md и да ви каже како се стартува и како се тестира проектот.",
+              "sq": "Codex mund të përdoret në aplikacionin për kompjuter, në terminal, në një redaktues kodi dhe në cloud, dhe çdo mënyrë ka përgatitjen e vet. Kontrolloni së pari që është hapur projekti i duhur. Kërkoni t’i lexojë README dhe AGENTS.md dhe t’ju thotë si niset dhe si testohet projekti."
+            }
+          },
+          {
+            "title": {
+              "en": "What to check",
+              "mk": "Што да проверите",
+              "sq": "Çfarë të kontrolloni"
+            },
+            "text": {
+              "en": "Give it one small change with a result that can be seen. Read the changes, run the test and try the app. That the code was built without an error does not mean that it works on a phone or that it is published.",
+              "mk": "Дајте му една мала промена со резултат што може да се види. Прочитајте ги промените, извршете го тестот и пробајте ја апликацијата. Тоа што кодот е составен без грешка не значи дека работи на телефон или дека е објавен.",
+              "sq": "Jepini një ndryshim të vogël me një rezultat që mund të shihet. Lexoni ndryshimet, kryeni testin dhe provoni aplikacionin. Që kodi u ndërtua pa gabime nuk do të thotë se punon në telefon ose se është publikuar."
+            }
+          }
+        ],
+        "body": {
+          "en": "The part of OpenAI’s app for people who write code: it works in your project and shows every change.",
+          "mk": "Дел од апликацијата на OpenAI за луѓе што пишуваат код: работи во вашиот проект и ја покажува секоја промена.",
+          "sq": "Pjesa e aplikacionit të OpenAI për njerëzit që shkruajnë kod: punon në projektin tuaj dhe tregon çdo ndryshim."
+        }
+      }
+    },
+    {
+      "id": "connector-mcp",
+      "set": {
+        "example": {
+          "en": "My task: [your task]. Make two lists: what the AI app must be told, and which data or actions it needs from another service. Start with reading only. Explain how I can check the result.",
+          "mk": "Мојата задача: [вашата задача]. Направи два списока: што треба да ѝ се каже на ВИ апликацијата и кои податоци или дејства ѝ се потребни од друга услуга. Започни само со читање. Објасни како можам да го проверам резултатот.",
+          "sq": "Detyra ime: [detyra juaj]. Bëni dy lista: çfarë duhet t’i thuhet aplikacionit IA dhe cilat të dhëna ose veprime i duhen nga një shërbim tjetër. Filloni vetëm me lexim. Shpjegoni si mund ta kontrolloj rezultatin."
+        }
+      }
+    },
+    {
+      "id": "connector-github",
+      "set": {
+        "example": {
+          "en": "Read issue [number] in [project on GitHub]. Say in three sentences what should happen and what happens now. List the files that matter and what is still unclear, with links. Do not change anything yet.",
+          "mk": "Прочитај ја пријавата [број] во [проект на GitHub]. Кажи во три реченици што треба да се случи и што се случува сега. Наведи ги важните датотеки и што сè уште не е јасно, со врски. Засега не менувај ништо.",
+          "sq": "Lexoni raportimin [numri] në [projekti në GitHub]. Thoni me tri fjali çfarë duhet të ndodhë dhe çfarë ndodh tani. Renditni skedarët e rëndësishëm dhe çfarë është ende e paqartë, me lidhje. Mos ndryshoni ende asgjë."
+        }
+      }
+    },
+    {
+      "id": "connector-knowledge",
+      "set": {
+        "example": {
+          "en": "Read this document: [document or design]. List what the screen [name of the screen] must do and name the part of the document for every point. Add a second list with the questions that the document does not answer.",
+          "mk": "Прочитај го овој документ: [документ или дизајн]. Наведи што мора да прави екранот [име на екранот] и за секоја точка кажи го делот од документот. Додај втор список со прашањата на кои документот не одговара.",
+          "sq": "Lexoni këtë dokument: [dokumenti ose dizajni]. Renditni çfarë duhet të bëjë ekrani [emri i ekranit] dhe për secilën pikë tregoni pjesën e dokumentit. Shtoni një listë të dytë me pyetjet të cilave dokumenti nuk u përgjigjet."
+        }
+      }
+    },
+    {
+      "id": "workflow-debug",
+      "set": {
+        "example": {
+          "en": "Something goes wrong here: [what happens and how to repeat it]. Find the cause and explain it in plain words. Make one small fix and leave my data and the design as they are. Then repeat the same steps and tell me what you saw and what you did not check.",
+          "mk": "Тука нешто не работи: [што се случува и како да се повтори]. Најди ја причината и објасни ја со едноставни зборови. Направи една мала поправка и не менувај ги моите податоци и дизајнот. Потоа повтори ги истите чекори и кажи ми што си видел и што не си проверил.",
+          "sq": "Këtu diçka nuk punon: [çfarë ndodh dhe si përsëritet]. Gjeni shkakun dhe shpjegojeni me fjalë të thjeshta. Bëni një rregullim të vogël dhe mos i ndryshoni të dhënat e mia dhe dizajnin. Pastaj përsëritni të njëjtët hapa dhe më tregoni çfarë patë dhe çfarë nuk keni kontrolluar."
+        }
+      }
+    },
+    {
+      "id": "workflow-interface",
+      "set": {
+        "example": {
+          "en": "Build this screen: [picture or description]. People use it to [what they want to do]. Include search, a page with details, saving and a helpful message when nothing is found. Use the colours and parts the project already has. Check it at phone width and show me a picture of the result.",
+          "mk": "Изработи го овој екран: [слика или опис]. Луѓето го користат за [што сакаат да направат]. Вклучи пребарување, страница со детали, зачувување и корисна порака кога нема да се најде ништо. Користи ги боите и деловите што веќе ги има проектот. Провери на ширина на телефон и покажи ми слика од резултатот.",
+          "sq": "Ndërtoni këtë ekran: [figurë ose përshkrim]. Njerëzit e përdorin për [çfarë duan të bëjnë]. Përfshini kërkimin, një faqe me hollësi, ruajtjen dhe një mesazh të dobishëm kur nuk gjendet asgjë. Përdorni ngjyrat dhe pjesët që projekti i ka tashmë. Kontrollojeni në gjerësinë e telefonit dhe më tregoni një figurë të rezultatit."
+        }
+      }
+    },
+    {
+      "id": "skill-review",
+      "set": {
+        "example": {
+          "en": "---\nname: review-change\ndescription: Checks a change in the code for mistakes before it is accepted. Use it when someone asks for a review.\n---\n\n1. Read the task and the instructions of the project.\n2. Look at the changed code and at the places that use it.\n3. Check the normal case, an empty case and an error.\n4. List every problem with the file, the line and what the user would notice.\n5. Say what you are not sure about and what you did not check.",
+          "mk": "---\nname: review-change\ndescription: Проверува промена во кодот пред да се прифати. Се користи кога некој бара проверка.\n---\n\n1. Прочитај ги задачата и упатствата на проектот.\n2. Погледни го изменетиот код и местата што го користат.\n3. Провери вообичаен случај, празен случај и грешка.\n4. Наведи го секој проблем со датотеката, редот и што би забележал корисникот.\n5. Кажи во што не си сигурен и што не си проверил.",
+          "sq": "---\nname: review-change\ndescription: Kontrollon një ndryshim në kod para se të pranohet. Përdoret kur dikush kërkon një kontroll.\n---\n\n1. Lexoni detyrën dhe udhëzimet e projektit.\n2. Shikoni kodin e ndryshuar dhe vendet që e përdorin.\n3. Kontrolloni një rast të zakonshëm, një rast bosh dhe një gabim.\n4. Renditni çdo problem me skedarin, rreshtin dhe çfarë do të vinte re përdoruesi.\n5. Thoni për çfarë nuk jeni të sigurt dhe çfarë nuk keni kontrolluar."
+        }
+      }
+    },
+    {
+      "id": "skill-debug",
+      "set": {
+        "example": {
+          "en": "---\nname: debug-evidence\ndescription: Finds the cause of a mistake and checks that it is fixed. Use it when something in the app does not work.\n---\n\n1. Write down what should happen, what happens and the steps to see it.\n2. Read the code and the messages that belong to it.\n3. Name the most likely cause and what points to it.\n4. Make the smallest change that fixes it.\n5. Repeat the steps from the start and run the tests.\n6. Say what you saw and what is still open.",
+          "mk": "---\nname: debug-evidence\ndescription: Ја наоѓа причината за грешка и проверува дали е поправена. Се користи кога нешто во апликацијата не работи.\n---\n\n1. Запиши што треба да се случи, што се случува и чекорите за да се види.\n2. Прочитај ги кодот и пораките што се поврзани со тоа.\n3. Наведи ја најверојатната причина и што упатува на неа.\n4. Направи ја најмалата промена што ја решава грешката.\n5. Повтори ги чекорите од почеток и изврши ги тестовите.\n6. Кажи што си видел и што останува отворено.",
+          "sq": "---\nname: debug-evidence\ndescription: Gjen shkakun e një gabimi dhe kontrollon a është rregulluar. Përdoret kur diçka në aplikacion nuk punon.\n---\n\n1. Shkruani çfarë duhet të ndodhë, çfarë ndodh dhe hapat për ta parë.\n2. Lexoni kodin dhe mesazhet që lidhen me të.\n3. Tregoni shkakun më të mundshëm dhe çfarë të çon tek ai.\n4. Bëni ndryshimin më të vogël që e rregullon gabimin.\n5. Përsëritni hapat nga fillimi dhe kryeni testet.\n6. Tregoni çfarë patë dhe çfarë mbetet e hapur."
+        }
+      }
+    },
+    {
+      "id": "skill-interface",
+      "set": {
+        "example": {
+          "en": "---\nname: implement-interface\ndescription: Builds a screen from an approved picture or design. Use it when a design is ready to be built.\n---\n\n1. Look at the project and at the chosen design.\n2. Keep the fonts, colours and parts that the project already has.\n3. Build every action, the empty list and saving on this device.\n4. Check it at phone width and with the keyboard only.\n5. Show a picture of the result and say what still differs from the design.",
+          "mk": "---\nname: implement-interface\ndescription: Изработува екран според одобрена слика или дизајн. Се користи кога дизајнот е подготвен за изработка.\n---\n\n1. Погледни ги проектот и избраниот дизајн.\n2. Задржи ги фонтовите, боите и деловите што веќе ги има проектот.\n3. Изработи ги сите дејства, празниот список и зачувувањето на овој уред.\n4. Провери на ширина на телефон и само со тастатура.\n5. Покажи слика од резултатот и кажи што сè уште се разликува од дизајнот.",
+          "sq": "---\nname: implement-interface\ndescription: Ndërton një ekran sipas një figure ose dizajni të miratuar. Përdoret kur dizajni është gati për t’u ndërtuar.\n---\n\n1. Shikoni projektin dhe dizajnin e zgjedhur.\n2. Ruani shkronjat, ngjyrat dhe pjesët që projekti i ka tashmë.\n3. Ndërtoni të gjitha veprimet, listën bosh dhe ruajtjen në këtë pajisje.\n4. Kontrollojeni në gjerësinë e telefonit dhe vetëm me tastierë.\n5. Tregoni një figurë të rezultatit dhe thoni çfarë ndryshon ende nga dizajni."
+        }
+      }
+    },
+    {
+      "id": "ai-model",
+      "set": {
+        "title": {
+          "en": "How AI works",
+          "mk": "Како работи ВИ",
+          "sq": "Si punon IA"
+        },
+        "summary": {
+          "en": "What the model learned, what you give it now and why a confident answer can still be wrong.",
+          "mk": "Што научил моделот, што му давате вие сега и зошто и убедлив одговор може да биде погрешен.",
+          "sq": "Çfarë ka mësuar modeli, çfarë i jepni ju tani dhe pse edhe një përgjigje bindëse mund të jetë e gabuar."
+        },
+        "body": {
+          "en": "What the model learned, what you give it now and why a confident answer can still be wrong.",
+          "mk": "Што научил моделот, што му давате вие сега и зошто и убедлив одговор може да биде погрешен.",
+          "sq": "Çfarë ka mësuar modeli, çfarë i jepni ju tani dhe pse edhe një përgjigje bindëse mund të jetë e gabuar."
+        },
+        "steps": {
+          "en": [
+            "Separate what the model learned earlier from what you give it now.",
+            "Write down which information is missing.",
+            "Choose one thing that you will check yourself."
+          ],
+          "mk": [
+            "Одвојте го она што моделот го научил порано од она што сега му го давате.",
+            "Запишете кои информации недостасуваат.",
+            "Изберете една работа што сами ќе ја проверите."
+          ],
+          "sq": [
+            "Ndani atë që modeli ka mësuar më parë nga ajo që i jepni tani.",
+            "Shkruani cilat informacione mungojnë.",
+            "Zgjidhni një gjë që do ta kontrolloni vetë."
+          ]
+        },
+        "exercise": {
+          "en": "Ask an AI app about a program or a subject that you do not know well. Mark in the answer what is a fact, what is an assumption and what may be out of date. Next to each, write how you would check it.",
+          "mk": "Прашајте ВИ апликација за програма или тема што не ја познавате добро. Во одговорот означете што е факт, што е претпоставка и што можеби е застарено. До секое напишете како би го провериле.",
+          "sq": "Pyesni një aplikacion IA për një program ose një temë që nuk e njihni mirë. Shënoni në përgjigje çfarë është fakt, çfarë është supozim dhe çfarë mund të jetë e vjetruar. Pranë secilës shkruani si do ta kontrollonit."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "What the model learned",
+            "mk": "Што научил моделот",
+            "sq": "Çfarë ka mësuar modeli"
+          },
+          "text": {
+            "en": "A language model has read a huge number of texts and learned which words usually follow each other. When you ask something, it writes the answer piece by piece. These pieces are called tokens: a token is a word or a part of a word. The answer can sound certain and still be wrong. So keep two things apart: what the model learned during training and what you give it now, such as documents and messages.",
+            "mk": "Јазичниот модел прочитал огромен број текстови и научил кои зборови обично доаѓаат еден по друг. Кога ќе го прашате нешто, тој го пишува одговорот дел по дел. Тие делови се викаат токени: токен е збор или дел од збор. Одговорот може да звучи сигурно, а сепак да не е точен. Затоа разликувајте две работи: што научил моделот при тренирањето и што му давате вие сега, на пример документи и пораки.",
+            "sq": "Një model gjuhësor ka lexuar një numër shumë të madh tekstesh dhe ka mësuar cilat fjalë vijnë zakonisht njëra pas tjetrës. Kur e pyesni diçka, ai e shkruan përgjigjen pjesë-pjesë. Këto pjesë quhen tokenë: një token është një fjalë ose një pjesë fjale. Përgjigjja mund të tingëllojë e sigurt dhe prapë të jetë e gabuar. Prandaj dalloni dy gjëra: çfarë ka mësuar modeli gjatë trajnimit dhe çfarë i jepni ju tani, për shembull dokumente dhe mesazhe."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "What it can see now",
+            "mk": "Што гледа сега",
+            "sq": "Çfarë sheh tani"
+          },
+          "text": {
+            "en": "The context window is all the text the model can see at one time: your request, the conversation and the files you added. Its size is limited, so put the important things first: what you want, what is not allowed and the latest results. When the app searches, it finds passages elsewhere and adds them to this window; the model does not learn them for good. A large window does not help if something is missing or if two documents say different things.",
+            "mk": "Контекстниот прозорец е целиот текст што моделот може да го гледа одеднаш: вашето барање, разговорот и датотеките што сте ги додале. Неговата големина е ограничена, па прво ставете го важното: што сакате, што не е дозволено и кои се последните резултати. Кога пребарува, апликацијата наоѓа делови од други извори и ги додава во тој прозорец; моделот не ги учи трајно. Голем прозорец не помага ако нешто недостига или ако два документи тврдат различно.",
+            "sq": "Dritarja e kontekstit është i gjithë teksti që modeli mund të shohë njëherësh: kërkesa juaj, biseda dhe skedarët që keni shtuar. Madhësia e saj është e kufizuar, prandaj vendosni të parat gjërat e rëndësishme: çfarë doni, çfarë nuk lejohet dhe cilat janë rezultatet e fundit. Kur kërkon, aplikacioni gjen pjesë në burime të tjera dhe i shton në këtë dritare; modeli nuk i mëson përgjithmonë. Një dritare e madhe nuk ndihmon nëse mungon diçka ose nëse dy dokumente thonë gjëra të ndryshme."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Why you still have to check",
+            "mk": "Зошто сепак треба да проверите",
+            "sq": "Pse duhet të kontrolloni gjithsesi"
+          },
+          "text": {
+            "en": "Some apps think longer before they answer. That helps with a difficult task, but a long explanation is not proof. Ask what was assumed and where the information comes from. If it is code, run it. If it is a document, open it and read that place. Repeating the same answer does not make it true.",
+            "mk": "Некои апликации размислуваат подолго пред да одговорат. Тоа помага кај тешка задача, но долго објаснување не е доказ. Прашајте што е претпоставено и од каде се податоците. Ако е код, извршете го. Ако е документ, отворете го и прочитајте го тоа место. Еден одговор не станува точен затоа што е повторен.",
+            "sq": "Disa aplikacione mendojnë më gjatë para se të përgjigjen. Kjo ndihmon te një detyrë e vështirë, por një shpjegim i gjatë nuk është provë. Pyesni çfarë është supozuar dhe nga vijnë të dhënat. Nëse është kod, ekzekutojeni. Nëse është dokument, hapeni dhe lexoni atë vend. Një përgjigje nuk bëhet e saktë sepse është përsëritur."
+          }
+        }
+      }
+    },
+    {
+      "id": "choose-your-tool",
+      "set": {
+        "title": {
+          "en": "Choose your AI app",
+          "mk": "Изберете ВИ апликација",
+          "sq": "Zgjidhni aplikacionin tuaj IA"
+        },
+        "summary": {
+          "en": "ChatGPT, Claude, Codex, Cursor and the others are not the same. Choose by the work you want to do.",
+          "mk": "ChatGPT, Claude, Codex, Cursor и другите не се исти. Изберете според работата што сакате да ја завршите.",
+          "sq": "ChatGPT, Claude, Codex, Cursor dhe të tjerët nuk janë njësoj. Zgjidhni sipas punës që doni të bëni."
+        },
+        "body": {
+          "en": "ChatGPT, Claude, Codex, Cursor and the others are not the same. Choose by the work you want to do.",
+          "mk": "ChatGPT, Claude, Codex, Cursor и другите не се исти. Изберете според работата што сакате да ја завршите.",
+          "sq": "ChatGPT, Claude, Codex, Cursor dhe të tjerët nuk janë njësoj. Zgjidhni sipas punës që doni të bëni."
+        },
+        "steps": {
+          "en": [
+            "Write the task and what the app must be able to open.",
+            "Try the same small task in two apps.",
+            "Compare the results and the time you needed for corrections."
+          ],
+          "mk": [
+            "Запишете ја задачата и што мора да може да отвори апликацијата.",
+            "Пробајте иста мала задача во две апликации.",
+            "Споредете ги резултатите и времето што ви требаше за поправки."
+          ],
+          "sq": [
+            "Shkruani detyrën dhe çfarë duhet të mund të hapë aplikacioni.",
+            "Provoni të njëjtën detyrë të vogël në dy aplikacione.",
+            "Krahasoni rezultatet dhe kohën që ju desh për korrigjime."
+          ]
+        },
+        "exercise": {
+          "en": "Choose an app for three jobs: explaining a piece of code, making a new page and checking a change made by somebody else. For each one, say in one sentence why you chose it.",
+          "mk": "Изберете апликација за три работи: објаснување на дел од код, изработка на нова страница и проверка на туѓа промена. За секоја кажете во една реченица зошто ја избравте.",
+          "sq": "Zgjidhni një aplikacion për tri punë: shpjegimin e një pjese kodi, krijimin e një faqeje të re dhe kontrollin e ndryshimit të dikujt tjetër. Për secilën thoni me një fjali pse e zgjodhët."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "For conversation and documents",
+            "mk": "За разговор и документи",
+            "sq": "Për biseda dhe dokumente"
+          },
+          "text": {
+            "en": "ChatGPT, Claude and Gemini can all explain, summarize and write documents. They differ in what they can open: your files, a whole project or another service. Start with the question “What does the app need for my task?” and not with the name of the company.",
+            "mk": "ChatGPT, Claude и Gemini објаснуваат, скратуваат и пишуваат документи. Се разликуваат во тоа што можат да отворат: ваши датотеки, цел проект или друга услуга. Почнете со прашањето „Што ѝ треба на апликацијата за мојата задача?“, а не со името на компанијата.",
+            "sq": "ChatGPT, Claude dhe Gemini shpjegojnë, përmbledhin dhe shkruajnë dokumente. Dallohen te ajo që mund të hapin: skedarët tuaj, një projekt të tërë ose një shërbim tjetër. Filloni me pyetjen “Çfarë i duhet aplikacionit për detyrën time?” dhe jo me emrin e kompanisë."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "For work with code",
+            "mk": "За работа со код",
+            "sq": "Për punë me kod"
+          },
+          "text": {
+            "en": "Claude Code, Codex, Cursor and GitHub Copilot work with the files of a project. Cursor is an editor in which you see the code. Claude Code and Codex read the project, change files and run commands. Copilot is built into GitHub and into many editors. In ChatGPT’s desktop app, Codex stands next to Work, which is meant for documents and research. With all of them, look at the changed files and run the tests.",
+            "mk": "Claude Code, Codex, Cursor и GitHub Copilot работат со датотеките на проектот. Cursor е уредувач во кој го гледате кодот. Claude Code и Codex го читаат проектот, менуваат датотеки и извршуваат команди. Copilot е вграден во GitHub и во многу уредувачи. Во апликацијата ChatGPT за компјутер, Codex е до Work, кој е наменет за документи и истражување. Кај сите погледнете ги изменетите датотеки и извршете ги тестовите.",
+            "sq": "Claude Code, Codex, Cursor dhe GitHub Copilot punojnë me skedarët e një projekti. Cursor është një redaktues ku e shihni kodin. Claude Code dhe Codex e lexojnë projektin, ndryshojnë skedarë dhe ekzekutojnë komanda. Copilot është i integruar në GitHub dhe në shumë redaktues. Në aplikacionin ChatGPT për kompjuter, Codex qëndron pranë Work, që është për dokumente dhe kërkime. Te të gjithë shikoni skedarët e ndryshuar dhe kryeni testet."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Compare with the same task",
+            "mk": "Споредете со иста задача",
+            "sq": "Krahasoni me të njëjtën detyrë"
+          },
+          "text": {
+            "en": "Give two apps the same small task with the same files. Write down whether the result is right, how much you had to correct, how long it took and what it cost. A nice demonstration can hide a lot of corrections. Choose the app whose work you can check and repeat.",
+            "mk": "На две апликации дајте им иста мала задача со исти датотеки. Запишете дали резултатот е точен, колку требаше да поправате, колку време траеше и колку чинеше. Убава демонстрација може да скрие многу поправки. Изберете ја апликацијата чија работа можете да ја проверите и да ја повторите.",
+            "sq": "Jepuni dy aplikacioneve të njëjtën detyrë të vogël me të njëjtët skedarë. Shënoni nëse rezultati është i saktë, sa u desh të korrigjonit, sa zgjati dhe sa kushtoi. Një demonstrim i bukur mund të fshehë shumë korrigjime. Zgjidhni aplikacionin, punën e të cilit mund ta kontrolloni dhe ta përsëritni."
+          }
+        }
+      }
+    },
+    {
+      "id": "project-context",
+      "set": {
+        "title": {
+          "en": "Prepare a project that AI can understand",
+          "mk": "Подгответе проект што ВИ може да го разбере",
+          "sq": "Përgatitni një projekt që IA mund ta kuptojë"
+        },
+        "summary": {
+          "en": "Which folders and short notes a project needs, so that Codex, Claude Code or Cursor can continue where you stopped.",
+          "mk": "Кои папки и кратки белешки му требаат на проектот, за Codex, Claude Code или Cursor да продолжат таму каде што сте застанале.",
+          "sq": "Cilat dosje dhe shënime të shkurtra i duhen projektit, që Codex, Claude Code ose Cursor të vazhdojnë aty ku keni mbetur."
+        },
+        "body": {
+          "en": "Which folders and short notes a project needs, so that Codex, Claude Code or Cursor can continue where you stopped.",
+          "mk": "Кои папки и кратки белешки му требаат на проектот, за Codex, Claude Code или Cursor да продолжат таму каде што сте застанале.",
+          "sq": "Cilat dosje dhe shënime të shkurtra i duhen projektit, që Codex, Claude Code ose Cursor të vazhdojnë aty ku keni mbetur."
+        },
+        "steps": {
+          "en": [
+            "Open the main folder of the project and leave its structure as it is.",
+            "Fill in AGENTS.md and the note about the current state with real facts.",
+            "Check in one app that it has read them.",
+            "Make a small change, write down what is done and continue in a new conversation."
+          ],
+          "mk": [
+            "Отворете ја главната папка на проектот и не менувајте го нејзиниот распоред.",
+            "Пополнете ги AGENTS.md и белешката за тековната состојба со вистински податоци.",
+            "Проверете во една апликација дали ги прочитала.",
+            "Направете мала промена, запишете што е готово и продолжете во нов разговор."
+          ],
+          "sq": [
+            "Hapni dosjen kryesore të projektit dhe lëreni strukturën e saj siç është.",
+            "Plotësoni AGENTS.md dhe shënimin për gjendjen aktuale me të dhëna të vërteta.",
+            "Kontrolloni në një aplikacion nëse i ka lexuar.",
+            "Bëni një ndryshim të vogël, shkruani çfarë është bërë dhe vazhdoni në një bisedë të re."
+          ]
+        },
+        "exercise": {
+          "en": "Make these files in a trial project and put a real fact in place of every word in brackets. Then open a new conversation and ask what the next step is. The answer should come from your files.",
+          "mk": "Направете ги овие датотеки во пробен проект и на местото на секој збор во загради ставете вистински податок. Потоа отворете нов разговор и прашајте кој е следниот чекор. Одговорот треба да доаѓа од вашите датотеки.",
+          "sq": "Krijoni këta skedarë në një projekt prove dhe në vend të çdo fjale në kllapa vendosni një të dhënë të vërtetë. Pastaj hapni një bisedë të re dhe pyesni cili është hapi tjetër. Përgjigjja duhet të vijë nga skedarët tuaj."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "Open the right folder",
+            "mk": "Отворете ја вистинската папка",
+            "sq": "Hapni dosjen e duhur"
+          },
+          "text": {
+            "en": "Open the folder in which the project already is, not a new empty one. Check whether there are changes that you have not saved. The example shows a few short documents that help an AI app to find its way. AINOW suggests them; no app requires them. Add a document only when you need it and do not move the existing files.",
+            "mk": "Отворете ја папката во која веќе е проектот, а не нова и празна. Проверете дали има промени што не сте ги зачувале. Примерот покажува неколку кратки документи што ѝ помагаат на ВИ апликацијата да се снајде. Ги предлага AINOW; ниту една апликација не ги бара. Додајте документ само кога ви треба и не преместувајте ги постојните датотеки.",
+            "sq": "Hapni dosjen ku projekti ndodhet tashmë, jo një të re e bosh. Kontrolloni nëse ka ndryshime që nuk i keni ruajtur. Shembulli tregon disa dokumente të shkurtra që e ndihmojnë aplikacionin IA të orientohet. I sugjeron AINOW; asnjë aplikacion nuk i kërkon. Shtoni një dokument vetëm kur ju duhet dhe mos i lëvizni skedarët ekzistues."
+          },
+          "filename": "Folder of a project",
+          "code": "my-project/\n  README.md\n    how to start and test it\n  AGENTS.md\n    the rules of the project\n  src/\n    the code\n  tests/\n    the tests\n  docs/BRIEF.md\n    what you are making and for whom\n  docs/CURRENT_STATE.md\n    where you stopped\n  docs/DECISIONS.md\n    what was decided and why\n  design/\n    the approved pictures\n  .gitignore\n    what must stay private"
+        },
+        "1": {
+          "title": {
+            "en": "Write the rules in AGENTS.md",
+            "mk": "Запишете ги правилата во AGENTS.md",
+            "sq": "Shkruani rregullat në AGENTS.md"
+          },
+          "text": {
+            "en": "This file holds what is always true: what the project is, what must not be changed, and the commands that start and test it. What you did today belongs in CURRENT_STATE.md. Take the commands from the project and try them. Never write passwords or keys in these files. Not every app reads the file by itself, so ask for it in your first message.",
+            "mk": "Во оваа датотека стои она што важи секогаш: што е проектот, што не смее да се менува и со кои команди се стартува и се тестира. Она што сте го направиле денес оди во CURRENT_STATE.md. Командите земете ги од проектот и пробајте ги. Во овие датотеки никогаш не пишувајте лозинки или клучеви. Не ја чита секоја апликација сама, па побарајте го тоа во првата порака.",
+            "sq": "Në këtë skedar qëndron ajo që vlen gjithmonë: çfarë është projekti, çfarë nuk duhet ndryshuar dhe me cilat komanda niset e testohet. Ajo që keni bërë sot shkon në CURRENT_STATE.md. Komandat merrini nga projekti dhe provojini. Mos shkruani kurrë fjalëkalime ose çelësa në këta skedarë. Jo çdo aplikacion e lexon vetë skedarin, prandaj kërkojeni këtë në mesazhin e parë."
+          },
+          "code": "# Rules of this project\n\nBefore you change anything, read README.md, docs/BRIEF.md and docs/CURRENT_STATE.md.\n\n## What must stay\n- Keep the approved design and the existing folders.\n- Change only what was asked for.\n- Before you add something new, look at how it has been done so far.\n\n## How to check\n- Start and test the project with the commands from README.md.\n- Try what you changed, also with wrong and empty entries, and look at the page.\n- Say what you ran and what came out. Say what is not checked yet.\n\n## How to continue\n- Write in docs/CURRENT_STATE.md what is finished and what was checked.\n- Write the decisions in docs/DECISIONS.md.\n- At the end, write the next step and what is still open."
+        },
+        "2": {
+          "title": {
+            "en": "If you use Codex",
+            "mk": "Ако користите Codex",
+            "sq": "Nëse përdorni Codex"
+          },
+          "text": {
+            "en": "Choose the project in the app, or start Codex in a terminal from the folder of the project. At the start it reads your general rules and the rules of the project. If the same folder also has an AGENTS.override.md, that file counts. Ask which files it has read, and start a new session after you change the rules.",
+            "mk": "Изберете го проектот во апликацијата или стартувајте Codex во терминал од папката на проектот. На почеток ги чита вашите општи правила и правилата на проектот. Ако во истата папка има и AGENTS.override.md, важи таа датотека. Прашајте кои датотеки ги прочитал, а откако ќе ги смените правилата, започнете нова сесија.",
+            "sq": "Zgjidhni projektin në aplikacion ose nisni Codex në terminal nga dosja e projektit. Në fillim ai lexon rregullat tuaja të përgjithshme dhe rregullat e projektit. Nëse në të njëjtën dosje ka edhe AGENTS.override.md, vlen ky skedar. Pyesni cilët skedarë ka lexuar dhe, pasi t’i ndryshoni rregullat, filloni një sesion të ri."
+          }
+        },
+        "3": {
+          "title": {
+            "en": "If you use Claude Code",
+            "mk": "Ако користите Claude Code",
+            "sq": "Nëse përdorni Claude Code"
+          },
+          "text": {
+            "en": "Version 2.1.277 and newer ones read AGENTS.md by themselves if the project has no CLAUDE.md. If it has one, write the line from the example in it, and AGENTS.md will be read as well. Type /memory or /context to see what was read. Keep the rules in one place only, so that two files never say different things.",
+            "mk": "Верзијата 2.1.277 и поновите сами ја читаат AGENTS.md ако проектот нема CLAUDE.md. Ако има, запишете го во неа редот од примерот, па ќе се прочита и AGENTS.md. Напишете /memory или /context за да видите што е прочитано. Чувајте ги правилата само на едно место, за две датотеки никогаш да не тврдат различно.",
+            "sq": "Versioni 2.1.277 dhe ato më të reja e lexojnë vetë AGENTS.md nëse projekti nuk ka CLAUDE.md. Nëse ka, shkruani në të rreshtin nga shembulli dhe do të lexohet edhe AGENTS.md. Shkruani /memory ose /context për të parë çfarë është lexuar. Mbajini rregullat vetëm në një vend, që dy skedarë të mos thonë kurrë gjëra të ndryshme."
+          },
+          "code": "@AGENTS.md\n\n# Only for Claude Code\nWrite something here only if it does not have to hold for the other apps."
+        },
+        "4": {
+          "title": {
+            "en": "If you use Cursor",
+            "mk": "Ако користите Cursor",
+            "sq": "Nëse përdorni Cursor"
+          },
+          "text": {
+            "en": "Cursor reads AGENTS.md in the main folder and in the folders below it. Rules that hold only for some files belong in .cursor/rules and end in .mdc; an ordinary .md file there is not a rule. The example holds for TypeScript files. Look in the settings of Cursor which rules are active for your conversation.",
+            "mk": "Cursor ја чита AGENTS.md во главната папка и во папките под неа. Правилата што важат само за некои датотеки се чуваат во .cursor/rules и завршуваат на .mdc; обична .md датотека таму не е правило. Примерот важи за датотеки TypeScript. Во поставките на Cursor погледнете кои правила се активни за вашиот разговор.",
+            "sq": "Cursor e lexon AGENTS.md në dosjen kryesore dhe në dosjet nën të. Rregullat që vlejnë vetëm për disa skedarë mbahen te .cursor/rules dhe mbarojnë me .mdc; një skedar i zakonshëm .md aty nuk është rregull. Shembulli vlen për skedarët TypeScript. Shikoni te cilësimet e Cursor cilat rregulla janë aktive për bisedën tuaj."
+          },
+          "code": "---\ndescription: Rules for the pages written in TypeScript\nglobs: src/**/*.tsx\nalwaysApply: false\n---\nUse the parts and colours that already exist.\nThe page must also work with the keyboard, with nothing saved and after reopening.\nCompare the finished page with the approved picture."
+        },
+        "5": {
+          "title": {
+            "en": "A note about where you stopped",
+            "mk": "Белешка каде сте застанале",
+            "sq": "Një shënim ku keni mbetur"
+          },
+          "text": {
+            "en": "CURRENT_STATE.md is a message to yourself and to the next person. Write only what really happened: what is finished, what was checked and how, and what comes next. “Made” and “checked” do not mean the same, so choose the right word. Renew the note after every important step. When you come back, compare it with the files first.",
+            "mk": "CURRENT_STATE.md е порака до вас и до следниот човек. Запишете само што навистина се случило: што е готово, што е проверено и како, и што следува. „Изработено“ и „проверено“ не значат исто, па изберете го вистинскиот збор. Обновете ја белешката по секој важен чекор. Кога ќе се вратите, прво споредете ја со датотеките.",
+            "sq": "CURRENT_STATE.md është një mesazh për ju dhe për personin tjetër. Shkruani vetëm çfarë ka ndodhur vërtet: çfarë është gati, çfarë është kontrolluar dhe si, dhe çfarë vjen më pas. “E bërë” dhe “e kontrolluar” nuk kanë të njëjtin kuptim, prandaj zgjidhni fjalën e duhur. Përditësojeni shënimin pas çdo hapi të rëndësishëm. Kur të ktheheni, krahasojeni së pari me skedarët."
+          },
+          "code": "# Where we are\n\nDate: [date and time]\nGoal: [what should work at the end]\nPlace: [folder or branch, changes that are not saved yet]\n\n## Finished\n- [what was changed and in which file]\n\n## Checked\n- [what you tried and what happened]\n\n## Still open\n- [what does not work or was not tried]\n\n## Next step\n- [one thing, and how you will know that it is done]\n\n## Helpful documents\n- [design, decisions, notes]"
+        },
+        "6": {
+          "title": {
+            "en": "Start and continue",
+            "mk": "Почнете и продолжете",
+            "sq": "Filloni dhe vazhdoni"
+          },
+          "text": {
+            "en": "First ask the app to look at the project and tell you what it understood: the rules, the commands and what is missing. Only then ask for the first small change. When you continue another day, let it compare the note with the files. If you now say something different from the note, what you say counts.",
+            "mk": "Прво побарајте апликацијата да го разгледа проектот и да ви каже што разбрала: правилата, командите и што недостига. Дури потоа побарајте ја првата мала промена. Кога продолжувате друг ден, нека ја спореди белешката со датотеките. Ако сега кажете нешто различно од белешката, важи тоа што го кажувате.",
+            "sq": "Së pari kërkoni që aplikacioni ta shikojë projektin dhe t’ju tregojë çfarë ka kuptuar: rregullat, komandat dhe çfarë mungon. Vetëm atëherë kërkoni ndryshimin e parë të vogël. Kur vazhdoni një ditë tjetër, le ta krahasojë shënimin me skedarët. Nëse tani thoni diçka ndryshe nga shënimi, vlen ajo që thoni."
+          }
+        },
+        "7": {
+          "title": {
+            "en": "A Project in Claude is something else",
+            "mk": "Project во Claude е нешто друго",
+            "sq": "Project në Claude është diçka tjetër"
+          },
+          "text": {
+            "en": "In the Claude app, a Project is a place for conversations, instructions and files that you add yourself. It does not open a folder on your computer and does not run commands. It is good for documents and knowledge. To change and test code on your computer, use Claude Code, Codex or Cursor.",
+            "mk": "Во апликацијата Claude, Project е место за разговори, упатства и датотеки што сами ги додавате. Не отвора папка на вашиот компјутер и не извршува команди. Добро е за документи и знаење. За да менувате и да тестирате код на вашиот компјутер, користете Claude Code, Codex или Cursor.",
+            "sq": "Në aplikacionin Claude, Project është një vend për biseda, udhëzime dhe skedarë që i shtoni vetë. Nuk hap një dosje në kompjuterin tuaj dhe nuk ekzekuton komanda. Është i mirë për dokumente dhe njohuri. Për të ndryshuar dhe testuar kod në kompjuterin tuaj, përdorni Claude Code, Codex ose Cursor."
+          }
+        }
+      }
+    },
+    {
+      "id": "mcp-explained",
+      "set": {
+        "title": {
+          "en": "How connectors and MCP work",
+          "mk": "Како работат connectors и MCP",
+          "sq": "Si punojnë connectors dhe MCP"
+        },
+        "summary": {
+          "en": "What happens between your AI app and another service, and who decides what the app may do there.",
+          "mk": "Што се случува меѓу вашата ВИ апликација и друга услуга и кој одлучува што смее да прави таму.",
+          "sq": "Çfarë ndodh mes aplikacionit tuaj IA dhe një shërbimi tjetër dhe kush vendos çfarë i lejohet të bëjë aty."
+        },
+        "body": {
+          "en": "What happens between your AI app and another service, and who decides what the app may do there.",
+          "mk": "Што се случува меѓу вашата ВИ апликација и друга услуга и кој одлучува што смее да прави таму.",
+          "sq": "Çfarë ndodh mes aplikacionit tuaj IA dhe një shërbimi tjetër dhe kush vendos çfarë i lejohet të bëjë aty."
+        },
+        "steps": {
+          "en": [
+            "Find out which service the connector opens and where it runs: online or on your computer.",
+            "Read what it can do and which version it is.",
+            "Keep two questions apart: who you are and what you allow."
+          ],
+          "mk": [
+            "Дознајте која услуга ја отвора connector-от и каде работи: на интернет или на вашиот компјутер.",
+            "Прочитајте што може да прави и која верзија е.",
+            "Разликувајте две прашања: кој сте вие и што дозволувате."
+          ],
+          "sq": [
+            "Mësoni cilin shërbim hap connector-i dhe ku punon: në internet apo në kompjuterin tuaj.",
+            "Lexoni çfarë mund të bëjë dhe cili version është.",
+            "Ndani dy pyetje: kush jeni ju dhe çfarë lejoni."
+          ]
+        },
+        "exercise": {
+          "en": "Open one connector from the list. Find who publishes it, which version it is, whether it needs an account and what it can do. Then write what the list does not tell you, for example whether it works today.",
+          "mk": "Отворете еден connector од списокот. Најдете кој го објавува, која верзија е, дали бара сметка и што може да прави. Потоа напишете што не ви кажува списокот, на пример дали работи денес.",
+          "sq": "Hapni një connector nga lista. Gjeni kush e publikon, cili version është, nëse kërkon llogari dhe çfarë mund të bëjë. Pastaj shkruani çfarë nuk ju tregon lista, për shembull nëse punon sot."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "What a connector is",
+            "mk": "Што е connector",
+            "sq": "Çfarë është një connector"
+          },
+          "text": {
+            "en": "A connector joins your AI app to a service, for example a calendar, documents or a code project. MCP, short for Model Context Protocol, is a common language for this. On one side is your app, on the other a small program of the service, called a server. The server says what it offers, and your app decides what the model may use. Not every connector works in every app, so check yours.",
+            "mk": "Connector ја поврзува вашата ВИ апликација со услуга, на пример календар, документи или проект со код. MCP, кратенка за Model Context Protocol, е заеднички јазик за тоа. На едната страна е вашата апликација, а на другата мала програма на услугата, која се вика сервер. Серверот кажува што нуди, а вашата апликација одлучува што смее да користи моделот. Не работи секој connector во секоја апликација, па проверете за вашата.",
+            "sq": "Connector-i e lidh aplikacionin tuaj IA me një shërbim, për shembull një kalendar, dokumente ose një projekt me kod. MCP, shkurtim për Model Context Protocol, është një gjuhë e përbashkët për këtë. Në njërën anë është aplikacioni juaj, në tjetrën një program i vogël i shërbimit, që quhet server. Serveri tregon çfarë ofron, ndërsa aplikacioni juaj vendos çfarë mund të përdorë modeli. Jo çdo connector punon në çdo aplikacion, prandaj kontrolloni për tuajin."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "What it can offer",
+            "mk": "Што може да понуди",
+            "sq": "Çfarë mund të ofrojë"
+          },
+          "text": {
+            "en": "A connector can offer three kinds of help: tools that do something, for example create an event; sources that are only read, for example a document; and ready requests that can be used again. Many of them offer only a part of this. The name and the description do not tell you everything, so try one small thing and look at the result.",
+            "mk": "Еден connector може да нуди три вида помош: алатки што прават нешто, на пример создаваат настан; извори што само се читаат, на пример документ; и готови барања што можат повторно да се користат. Многу од нив нудат само дел од ова. Името и описот не кажуваат сè, па пробајте една мала работа и погледнете го резултатот.",
+            "sq": "Një connector mund të ofrojë tri lloje ndihme: mjete që bëjnë diçka, për shembull krijojnë një ngjarje; burime që vetëm lexohen, për shembull një dokument; dhe kërkesa të gatshme që mund të përdoren përsëri. Shumë prej tyre ofrojnë vetëm një pjesë të kësaj. Emri dhe përshkrimi nuk tregojnë gjithçka, prandaj provoni një gjë të vogël dhe shikoni rezultatin."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Connected does not mean allowed",
+            "mk": "Поврзано не значи дозволено",
+            "sq": "I lidhur nuk do të thotë i lejuar"
+          },
+          "text": {
+            "en": "Some connectors run on your computer (this is called stdio), others on the internet (Streamable HTTP). In both cases there are two separate questions. Signing in says who you are. Permission says what may be read or changed. Give only the permission the task needs. Connectors change often, so follow the current instructions of the publisher and not an old article.",
+            "mk": "Некои connectors работат на вашиот компјутер (тоа се вика stdio), а други на интернет (Streamable HTTP). И во двата случаи има две одделни прашања. Најавата кажува кој сте вие. Дозволата кажува што смее да се чита или да се менува. Дајте ја само дозволата што ѝ треба на задачата. Connectors често се менуваат, па следете ги тековните упатства на издавачот, а не стара статија.",
+            "sq": "Disa connectors punojnë në kompjuterin tuaj (kjo quhet stdio), të tjerët në internet (Streamable HTTP). Në të dyja rastet ka dy pyetje të ndara. Identifikimi tregon kush jeni ju. Leja tregon çfarë mund të lexohet ose të ndryshohet. Jepni vetëm lejen që i duhet detyrës. Connectors ndryshojnë shpesh, prandaj ndiqni udhëzimet aktuale të botuesit dhe jo një artikull të vjetër."
+          }
+        }
+      }
+    },
+    {
+      "id": "mcp-local",
+      "set": {
+        "title": {
+          "en": "A connector on your computer: setup and errors",
+          "mk": "Connector на вашиот компјутер: поставување и грешки",
+          "sq": "Një connector në kompjuterin tuaj: përgatitja dhe gabimet"
+        },
+        "summary": {
+          "en": "Start a small program on your computer that lets the AI app read one folder, and find out what is wrong when it does not work.",
+          "mk": "Стартувајте мала програма на вашиот компјутер преку која ВИ апликацијата чита една папка и дознајте што не е во ред кога не работи.",
+          "sq": "Nisni një program të vogël në kompjuterin tuaj me të cilin aplikacioni IA lexon një dosje dhe gjeni çfarë nuk shkon kur nuk punon."
+        },
+        "body": {
+          "en": "Start a small program on your computer that lets the AI app read one folder, and find out what is wrong when it does not work.",
+          "mk": "Стартувајте мала програма на вашиот компјутер преку која ВИ апликацијата чита една папка и дознајте што не е во ред кога не работи.",
+          "sq": "Nisni një program të vogël në kompjuterin tuaj me të cilin aplikacioni IA lexon një dosje dhe gjeni çfarë nuk shkon kur nuk punon."
+        },
+        "steps": {
+          "en": [
+            "Make a trial folder and read what the program does.",
+            "Set it up in one app and check that it is shown as connected.",
+            "Ask for the list of files and compare it with the folder."
+          ],
+          "mk": [
+            "Направете пробна папка и прочитајте што прави програмата.",
+            "Поставете ја во една апликација и проверете дали е прикажана како поврзана.",
+            "Побарајте список на датотеки и споредете го со папката."
+          ],
+          "sq": [
+            "Krijoni një dosje prove dhe lexoni çfarë bën programi.",
+            "Përgatiteni në një aplikacion dhe kontrolloni nëse shfaqet si i lidhur.",
+            "Kërkoni listën e skedarëve dhe krahasojeni me dosjen."
+          ]
+        },
+        "exercise": {
+          "en": "Write down the version of the app and of the connector, the command, the allowed folder and what you got. Then type a wrong folder name on purpose and see which message appears.",
+          "mk": "Запишете ја верзијата на апликацијата и на connector-от, командата, дозволената папка и што добивте. Потоа намерно напишете погрешно име на папка и видете која порака се појавува.",
+          "sq": "Shkruani versionin e aplikacionit dhe të connector-it, komandën, dosjen e lejuar dhe çfarë morët. Pastaj shkruani me qëllim një emër të gabuar dosjeje dhe shikoni cili mesazh shfaqet."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "Start with a trial folder",
+            "mk": "Почнете со пробна папка",
+            "sq": "Filloni me një dosje prove"
+          },
+          "text": {
+            "en": "A connector on your computer is a program, and it can do with your files what you can do. So first make a folder with a few unimportant files and allow only that one. The filesystem server from the example can read files and also change them. Before you run the program, read who made it.",
+            "mk": "Connector на вашиот компјутер е програма и со вашите датотеки може да го прави истото што и вие. Затоа прво направете папка со неколку неважни датотеки и дозволете ја само неа. Серверот filesystem од примерот може да чита датотеки, но и да ги менува. Пред да ја извршите програмата, прочитајте кој ја направил.",
+            "sq": "Një connector në kompjuterin tuaj është një program dhe me skedarët tuaj mund të bëjë atë që mund të bëni ju. Prandaj krijoni së pari një dosje me disa skedarë pa rëndësi dhe lejoni vetëm atë. Serveri filesystem nga shembulli mund t’i lexojë skedarët, por edhe t’i ndryshojë. Para se ta ekzekutoni programin, lexoni kush e ka bërë."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "Examples for Codex and Claude Code",
+            "mk": "Примери за Codex и Claude Code",
+            "sq": "Shembuj për Codex dhe Claude Code"
+          },
+          "text": {
+            "en": "These commands are examples for your own computer; AINOW does not run them. Put the path of your trial folder in place of the one in the example. The part after the two hyphens starts the server. The command npx -y can download a program and run it at once, so first check its author and version.",
+            "mk": "Овие команди се примери за вашиот компјутер; AINOW не ги извршува. На местото на патеката од примерот ставете ја патеката до вашата пробна папка. Делот по двете цртички го стартува серверот. Командата npx -y може да преземе програма и веднаш да ја изврши, па прво проверете ги авторот и верзијата.",
+            "sq": "Këto komanda janë shembuj për kompjuterin tuaj; AINOW nuk i ekzekuton. Në vend të shtegut nga shembulli vendosni shtegun deri te dosja juaj e provës. Pjesa pas dy vizave e nis serverin. Komanda npx -y mund të shkarkojë një program dhe ta ekzekutojë menjëherë, prandaj kontrolloni së pari autorin dhe versionin."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "Check that it works",
+            "mk": "Проверете дали работи",
+            "sq": "Kontrolloni nëse punon"
+          },
+          "text": {
+            "en": "Open the list of connectors in the app and look whether yours is shown as connected and which tools it offers. Then ask for the files in the trial folder and compare the answer with the folder. Reading can work while changing does not, so try each thing that you need.",
+            "mk": "Отворете го списокот на connectors во апликацијата и погледнете дали вашиот е прикажан како поврзан и кои алатки ги нуди. Потоа побарајте ги датотеките од пробната папка и споредете го одговорот со папката. Можно е читањето да работи, а менувањето не, па пробајте го сето она што ви треба.",
+            "sq": "Hapni listën e connectors në aplikacion dhe shikoni nëse i juaji shfaqet i lidhur dhe cilat mjete ofron. Pastaj kërkoni skedarët e dosjes së provës dhe krahasojeni përgjigjen me dosjen. Leximi mund të punojë ndërsa ndryshimi jo, prandaj provoni gjithçka që ju duhet."
+          }
+        },
+        "3": {
+          "title": {
+            "en": "When something does not work",
+            "mk": "Кога нешто не работи",
+            "sq": "Kur diçka nuk punon"
+          },
+          "text": {
+            "en": "Go in this order. The program does not start: check the command and the path. It starts but shows no tools: update the app and the connector and read the log. A tool answers with an error: check what you wrote and which folder is allowed. Copy the exact message before you change anything; with it, the app can help you further. If you write a connector yourself, messages for the app go to stdout and everything else to stderr.",
+            "mk": "Одете по овој ред. Програмата не се стартува: проверете ги командата и патеката. Се стартува, но нема алатки: ажурирајте ги апликацијата и connector-от и прочитајте го записникот (log). Алатката враќа грешка: проверете што сте напишале и која папка е дозволена. Копирајте ја точната порака пред да смените нешто; со неа апликацијата може да ви помогне понатаму. Ако сами пишувате connector, пораките за апликацијата одат на stdout, а сè друго на stderr.",
+            "sq": "Ndiqni këtë radhë. Programi nuk niset: kontrolloni komandën dhe shtegun. Niset, por nuk ka mjete: përditësoni aplikacionin dhe connector-in dhe lexoni regjistrin (log). Një mjet kthen gabim: kontrolloni çfarë keni shkruar dhe cila dosje lejohet. Kopjojeni mesazhin e saktë para se të ndryshoni diçka; me të aplikacioni mund t’ju ndihmojë më tej. Nëse e shkruani vetë një connector, mesazhet për aplikacionin shkojnë te stdout, gjithçka tjetër te stderr."
+          }
+        }
+      }
+    },
+    {
+      "id": "skill-authoring",
+      "set": {
+        "title": {
+          "en": "Write and test your own skill",
+          "mk": "Напишете и испробајте свој skill",
+          "sq": "Shkruani dhe provoni një skill tuajin"
+        },
+        "summary": {
+          "en": "Turn a way of working that you already trust into a short skill that an AI app can repeat.",
+          "mk": "Претворете начин на работа во кој веќе имате доверба во краток skill што ВИ апликацијата може да го повтори.",
+          "sq": "Kthejeni një mënyrë pune që tashmë ju ka dalë mirë në një skill të shkurtër që aplikacioni IA mund ta përsëritë."
+        },
+        "body": {
+          "en": "Turn a way of working that you already trust into a short skill that an AI app can repeat.",
+          "mk": "Претворете начин на работа во кој веќе имате доверба во краток skill што ВИ апликацијата може да го повтори.",
+          "sq": "Kthejeni një mënyrë pune që tashmë ju ka dalë mirë në një skill të shkurtër që aplikacioni IA mund ta përsëritë."
+        },
+        "steps": {
+          "en": [
+            "Write in two sentences what the skill does and when it is used.",
+            "Put the file in the folder where your app looks for skills.",
+            "Try it with a task it is meant for, with one it is not meant for and with one where something is missing."
+          ],
+          "mk": [
+            "Напишете во две реченици што прави skill-от и кога се користи.",
+            "Ставете ја датотеката во папката каде што вашата апликација бара skills.",
+            "Пробајте го со задача за која е наменет, со задача за која не е и со задача во која нешто недостига."
+          ],
+          "sq": [
+            "Shkruani me dy fjali çfarë bën skill-i dhe kur përdoret.",
+            "Vendoseni skedarin në dosjen ku aplikacioni juaj i kërkon skills.",
+            "Provojeni me një detyrë për të cilën është bërë, me një për të cilën nuk është dhe me një ku mungon diçka."
+          ]
+        },
+        "exercise": {
+          "en": "Change the example so that the skill checks a page: against a picture of the design, with the keyboard only and with an empty list. Add one task for which it must not start.",
+          "mk": "Изменете го примерот така што skill-от ќе проверува страница: според слика од дизајнот, само со тастатура и со празен список. Додајте една задача за која не смее да се вклучи.",
+          "sq": "Ndryshojeni shembullin që skill-i të kontrollojë një faqe: sipas një figure të dizajnit, vetëm me tastierë dhe me një listë bosh. Shtoni një detyrë për të cilën nuk duhet të niset."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "Start with something you do often",
+            "mk": "Почнете со нешто што го правите често",
+            "sq": "Filloni me diçka që e bëni shpesh"
+          },
+          "text": {
+            "en": "Write a skill only after you have done the task well yourself at least once. Write what is needed at the start, the steps in order, when to stop and ask, and how the result should look. If a step must always be done in exactly the same way, a small program (a script) can do it. Put long explanations in a separate file and say when it should be read.",
+            "mk": "Напишете skill дури откако барем еднаш сами добро сте ја завршиле задачата. Запишете што е потребно на почеток, чекорите по ред, кога да се застане и да се праша и како да изгледа резултатот. Ако некој чекор мора секогаш да биде ист, може да го прави мала програма (скрипта). Долгите објаснувања ставете ги во посебна датотека и кажете кога да се прочита.",
+            "sq": "Shkruani një skill vetëm pasi ta keni bërë mirë vetë detyrën të paktën një herë. Shkruani çfarë duhet në fillim, hapat me radhë, kur të ndalet e të pyetet dhe si duhet të duket rezultati. Nëse një hap duhet të bëhet gjithmonë njësoj, mund ta bëjë një program i vogël (një skript). Shpjegimet e gjata vendosini në një skedar të veçantë dhe thoni kur duhet lexuar."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "The smallest SKILL.md",
+            "mk": "Најмалата датотека SKILL.md",
+            "sq": "Skedari më i vogël SKILL.md"
+          },
+          "text": {
+            "en": "The file has two parts. At the top, between two lines with three hyphens, are the name and the description. Below them are the instructions. The name is the same as the name of the folder. The description is the most important sentence: the app decides by it when to use the skill. The example below only reports problems and does not change the code.",
+            "mk": "Датотеката има два дела. Горе, меѓу две линии со три цртички, се името и описот. Под нив се упатствата. Името е исто како името на папката. Описот е најважната реченица: според него апликацијата одлучува кога да го користи skill-от. Примерот подолу само пријавува проблеми и не го менува кодот.",
+            "sq": "Skedari ka dy pjesë. Sipër, mes dy rreshtave me tri viza, janë emri dhe përshkrimi. Poshtë tyre janë udhëzimet. Emri është i njëjtë me emrin e dosjes. Përshkrimi është fjalia më e rëndësishme: sipas tij aplikacioni vendos kur ta përdorë skill-in. Shembulli më poshtë vetëm i tregon problemet dhe nuk e ndryshon kodin."
+          },
+          "code": "---\nname: review-change\ndescription: Reviews a proposed change to code and reports what is wrong. Use it when a review is asked for, not for writing new code.\n---\n1. Read the task, the instructions of the project and the change.\n2. Look at what else uses the changed part and what could go wrong.\n3. Compare it with what the change should do.\n4. For every problem, give the file, the line and the proof.\n5. If there are no problems, say what you checked and what you did not.",
+          "filename": "SKILL.md"
+        },
+        "2": {
+          "title": {
+            "en": "Put it where the app can find it",
+            "mk": "Ставете го каде што апликацијата ќе го најде",
+            "sq": "Vendoseni ku aplikacioni e gjen"
+          },
+          "text": {
+            "en": "For one project in Codex, the file belongs in .agents/skills/review-change/SKILL.md; for Claude Code, in .claude/skills/review-change/SKILL.md. Other apps have their own place or a button for uploading. Afterwards open the list of skills in the app, start yours and ask which files it has read.",
+            "mk": "За еден проект во Codex датотеката оди во .agents/skills/review-change/SKILL.md, а за Claude Code во .claude/skills/review-change/SKILL.md. Другите апликации имаат свое место или копче за прикачување. Потоа отворете го списокот на skills во апликацијата, повикајте го вашиот и прашајте кои датотеки ги прочитал.",
+            "sq": "Për një projekt në Codex skedari shkon te .agents/skills/review-change/SKILL.md, ndërsa për Claude Code te .claude/skills/review-change/SKILL.md. Aplikacionet e tjera kanë vendin e tyre ose një buton për ngarkim. Pastaj hapni listën e skills në aplikacion, nisni tuajin dhe pyesni cilët skedarë ka lexuar."
+          }
+        },
+        "3": {
+          "title": {
+            "en": "Try it three times",
+            "mk": "Пробајте го трипати",
+            "sq": "Provojeni tri herë"
+          },
+          "text": {
+            "en": "Try a task the skill is meant for, a similar one it is not meant for, and one in which something is missing. In the first case it should start, in the second it should not, and in the third it should ask. Keep the examples that went wrong and repeat them after every change.",
+            "mk": "Пробајте задача за која skill-от е наменет, слична задача за која не е наменет и задача во која нешто недостига. Во првиот случај треба да се вклучи, во вториот не треба, а во третиот треба да праша. Чувајте ги примерите што не успеале и повторете ги по секоја промена.",
+            "sq": "Provoni një detyrë për të cilën është bërë skill-i, një të ngjashme për të cilën nuk është bërë dhe një ku mungon diçka. Në rastin e parë duhet të niset, në të dytin jo, ndërsa në të tretin duhet të pyesë. Ruani shembujt që nuk shkuan mirë dhe përsëritini pas çdo ndryshimi."
+          }
+        }
+      }
+    },
+    {
+      "id": "choose-stack",
+      "set": {
+        "title": {
+          "en": "Choose what you need for one job",
+          "mk": "Изберете што ви треба за една работа",
+          "sq": "Zgjidhni çfarë ju duhet për një punë"
+        },
+        "summary": {
+          "en": "Compare a few possibilities with the same small trial, so that you do not collect tools you do not need.",
+          "mk": "Споредете неколку можности со истата мала проба, за да не собирате алатки што не ви се потребни.",
+          "sq": "Krahasoni disa mundësi me të njëjtën provë të vogël, që të mos grumbulloni mjete që nuk ju duhen."
+        },
+        "body": {
+          "en": "Compare a few possibilities with the same small trial, so that you do not collect tools you do not need.",
+          "mk": "Споредете неколку можности со истата мала проба, за да не собирате алатки што не ви се потребни.",
+          "sq": "Krahasoni disa mundësi me të njëjtën provë të vogël, që të mos grumbulloni mjete që nuk ju duhen."
+        },
+        "steps": {
+          "en": [
+            "Write what the job needs and choose the smallest combination that covers it.",
+            "Try one ordinary task and one that can go wrong.",
+            "Choose by what you wrote down, not by the first impression."
+          ],
+          "mk": [
+            "Запишете што бара работата и изберете ја најмалата комбинација што го покрива тоа.",
+            "Пробајте една вообичаена задача и една што може да тргне наопаку.",
+            "Изберете според она што сте го запишале, а не според првиот впечаток."
+          ],
+          "sq": [
+            "Shkruani çfarë kërkon puna dhe zgjidhni kombinimin më të vogël që e mbulon.",
+            "Provoni një detyrë të zakonshme dhe një që mund të shkojë keq.",
+            "Zgjidhni sipas asaj që keni shënuar, jo sipas përshtypjes së parë."
+          ]
+        },
+        "exercise": {
+          "en": "Compare two ways to make a page for the phone from a finished design. The page must look like the design and nothing that is saved may be lost; speed is less important. Write what would change your choice.",
+          "mk": "Споредете два начина да се направи страница за телефон од готов дизајн. Страницата мора да изгледа како дизајнот и ништо зачувано не смее да се изгуби; брзината е помалку важна. Напишете што би го сменило вашиот избор.",
+          "sq": "Krahasoni dy mënyra për të bërë një faqe për telefon nga një dizajn i gatshëm. Faqja duhet të duket si dizajni dhe asgjë e ruajtur nuk duhet të humbasë; shpejtësia është më pak e rëndësishme. Shkruani çfarë do ta ndryshonte zgjedhjen tuaj."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "What does the job need?",
+            "mk": "Што бара работата?",
+            "sq": "Çfarë kërkon puna?"
+          },
+          "text": {
+            "en": "For code you need an app that can open the project and run the tests. For a design you also need the approved picture and a comparison with the finished page. For research you need sources that you can open. Add a skill when you repeat the same steps, and a connector when the data is in another service. You do not need the rest.",
+            "mk": "За код ви треба апликација што може да го отвори проектот и да ги изврши тестовите. За дизајн ви требаат и одобрената слика и споредба со готовата страница. За истражување ви требаат извори што можете да ги отворите. Додајте skill кога ги повторувате истите чекори, а connector кога податоците се во друга услуга. Останатото не ви треба.",
+            "sq": "Për kod ju duhet një aplikacion që e hap projektin dhe i kryen testet. Për një dizajn ju duhen edhe figura e miratuar dhe krahasimi me faqen e gatshme. Për kërkime ju duhen burime që mund t’i hapni. Shtoni një skill kur i përsëritni të njëjtët hapa dhe një connector kur të dhënat janë në një shërbim tjetër. Të tjerat nuk ju duhen."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "Give every choice the same trial",
+            "mk": "На секој избор дајте му иста проба",
+            "sq": "Jepini çdo zgjedhjeje të njëjtën provë"
+          },
+          "text": {
+            "en": "Do the same ordinary task with each combination and write down five things: is the result right, can it be repeated, how much did a person correct, how long did it take and what did it cost. Try a case that goes wrong too. The result holds for this job only. Repeat the trial when something important changes.",
+            "mk": "Со секоја комбинација направете ја истата вообичаена задача и запишете пет работи: дали резултатот е точен, дали може да се повтори, колку поправал човек, колку време траело и колку чинело. Пробајте и случај што тргнува наопаку. Резултатот важи само за оваа работа. Повторете ја пробата кога ќе се промени нешто важно.",
+            "sq": "Me çdo kombinim bëni të njëjtën detyrë të zakonshme dhe shënoni pesë gjëra: a është i saktë rezultati, a mund të përsëritet, sa ka korrigjuar njeriu, sa ka zgjatur dhe sa ka kushtuar. Provoni edhe një rast që shkon keq. Rezultati vlen vetëm për këtë punë. Përsëriteni provën kur ndryshon diçka e rëndësishme."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "How to use the lists in AINOW",
+            "mk": "Како да ги користите списоците во AINOW",
+            "sq": "Si t’i përdorni listat në AINOW"
+          },
+          "text": {
+            "en": "Filter the skills by task and read the instructions before you use them. For a connector, look at the publisher, the version and where it runs. The lists show the state on one day, and the date is written on the page. AINOW works without internet and does not renew the lists by itself, so check on the publisher’s page whether something still exists.",
+            "mk": "Филтрирајте ги skills според задачата и прочитајте ги упатствата пред да ги користите. Кај connector погледнете ги издавачот, верзијата и каде работи. Списоците ја покажуваат состојбата на еден ден, а датумот пишува на страницата. AINOW работи без интернет и сам не ги обновува списоците, па на страницата на издавачот проверете дали нешто сè уште постои.",
+            "sq": "Filtroni skills sipas detyrës dhe lexoni udhëzimet para se t’i përdorni. Te një connector shikoni botuesin, versionin dhe ku punon. Listat tregojnë gjendjen e një dite dhe data shkruhet në faqe. AINOW punon pa internet dhe nuk i përditëson vetë listat, prandaj kontrolloni në faqen e botuesit nëse diçka ekziston ende."
+          }
+        }
+      }
+    },
+    {
+      "id": "workflow-quality",
+      "set": {
+        "title": {
+          "en": "Work in steps that can be checked",
+          "mk": "Работете во чекори што можат да се проверат",
+          "sq": "Punoni me hapa që mund të kontrollohen"
+        },
+        "summary": {
+          "en": "Divide a larger job into steps, with something you can see at the end of each one.",
+          "mk": "Поделете ја поголемата работа на чекори, со нешто што може да се види на крајот од секој.",
+          "sq": "Ndajeni një punë më të madhe në hapa, me diçka që mund të shihet në fund të secilit."
+        },
+        "body": {
+          "en": "Divide a larger job into steps, with something you can see at the end of each one.",
+          "mk": "Поделете ја поголемата работа на чекори, со нешто што може да се види на крајот од секој.",
+          "sq": "Ndajeni një punë më të madhe në hapa, me diçka që mund të shihet në fund të secilit."
+        },
+        "steps": {
+          "en": [
+            "For every step, write what must be ready before the next one starts.",
+            "Try the result and compare it with what you asked for.",
+            "Write what went wrong, how it was solved and who checked it."
+          ],
+          "mk": [
+            "За секој чекор запишете што мора да биде готово пред да почне следниот.",
+            "Пробајте го резултатот и споредете го со она што го баравте.",
+            "Запишете што тргнало наопаку, како е решено и кој го проверил."
+          ],
+          "sq": [
+            "Për çdo hap shkruani çfarë duhet të jetë gati para se të fillojë tjetri.",
+            "Provoni rezultatin dhe krahasojeni me atë që kërkuat.",
+            "Shkruani çfarë shkoi keq, si u zgjidh dhe kush e kontrolloi."
+          ]
+        },
+        "exercise": {
+          "en": "Plan the way from a reported problem to a repair: read the report, repeat the problem, change the code, run the tests. After every step, write what you must have before you go on.",
+          "mk": "Испланирајте го патот од пријавен проблем до поправка: прочитајте ја пријавата, повторете го проблемот, изменете го кодот, извршете ги тестовите. По секој чекор напишете што мора да имате пред да продолжите.",
+          "sq": "Planifikoni rrugën nga një problem i raportuar deri te rregullimi: lexoni raportimin, përsëritni problemin, ndryshoni kodin, kryeni testet. Pas çdo hapi shkruani çfarë duhet të keni para se të vazhdoni."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "Five steps, five results",
+            "mk": "Пет чекори, пет резултати",
+            "sq": "Pesë hapa, pesë rezultate"
+          },
+          "text": {
+            "en": "A good order is: look, decide, make, check, review. After each step something remains: the repeated problem, a list of what must be true at the end, the change, the results of the tests, a picture. Two people or two apps can work at the same time only if they do not need the same files. At the end, one person puts everything together.",
+            "mk": "Добар редослед е: погледнете, одлучете, изработете, проверете, прегледајте. По секој чекор останува нешто: повторениот проблем, список на тоа што мора да важи на крајот, промената, резултатите од тестовите, слика. Двајца луѓе или две апликации можат да работат истовремено само ако не им требаат истите датотеки. На крајот едно лице собира сè заедно.",
+            "sq": "Një radhë e mirë është: shikoni, vendosni, ndërtoni, kontrolloni, shqyrtoni. Pas çdo hapi mbetet diçka: problemi i përsëritur, një listë e asaj që duhet të vlejë në fund, ndryshimi, rezultatet e testeve, një figurë. Dy njerëz ose dy aplikacione mund të punojnë njëkohësisht vetëm nëse nuk u duhen të njëjtët skedarë. Në fund një person i bashkon të gjitha."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "“Tested” is not proof",
+            "mk": "„Тестирано“ не е доказ",
+            "sq": "“E testuar” nuk është provë"
+          },
+          "text": {
+            "en": "Ask for the command and what it answered. Check an ordinary case, an empty one, a wrong entry and what happens after closing and opening again. A program can be built without errors and still not work for a person, so try it in the browser or on the phone. It also helps when somebody who did not make it takes a look.",
+            "mk": "Побарајте ја командата и што одговорила. Проверете вообичаен случај, празен случај, погрешен внес и што се случува по затворање и повторно отворање. Програма може да се состави без грешки, а сепак да не работи за човек, па пробајте ја во прелистувач или на телефон. Помага и кога ќе ја погледне некој што не ја изработил.",
+            "sq": "Kërkoni komandën dhe çfarë u përgjigj ajo. Kontrolloni një rast të zakonshëm, një rast bosh, një të dhënë të gabuar dhe çfarë ndodh pas mbylljes dhe hapjes përsëri. Një program mund të ndërtohet pa gabime dhe prapë të mos punojë për njeriun, prandaj provojeni në shfletues ose në telefon. Ndihmon edhe kur e shikon dikush që nuk e ka bërë."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "When something goes wrong",
+            "mk": "Кога нешто ќе тргне наопаку",
+            "sq": "Kur diçka shkon keq"
+          },
+          "text": {
+            "en": "Before a bigger change, save a copy that you can go back to. When something fails, write down at which step it was and what you saw before you try again. Trying the same thing again without any change rarely helps. Keep two or three examples and repeat them when you change the model, a skill or a connector.",
+            "mk": "Пред поголема промена зачувајте копија на која можете да се вратите. Кога нешто не успее, пред да пробате повторно запишете на кој чекор било и што сте виделе. Истиот обид без никаква промена ретко помага. Чувајте два-три примери и повторете ги кога ќе го смените моделот, некој skill или connector.",
+            "sq": "Para një ndryshimi më të madh ruani një kopje te e cila mund të ktheheni. Kur diçka dështon, para se të provoni përsëri shkruani në cilin hap ndodhi dhe çfarë patë. E njëjta provë pa asnjë ndryshim rrallë ndihmon. Mbani dy-tre shembuj dhe përsëritini kur ndryshoni modelin, një skill ose një connector."
+          }
+        }
+      }
+    },
+    {
+      "id": "first-small-build",
+      "set": {
+        "title": {
+          "en": "Your first small project",
+          "mk": "Вашиот прв мал проект",
+          "sq": "Projekti juaj i parë i vogël"
+        },
+        "summary": {
+          "en": "Put everything together: plan, make and check one small part of an app.",
+          "mk": "Соберете го сето научено: испланирајте, изработете и проверете еден мал дел од апликација.",
+          "sq": "Bashkoni gjithçka që mësuat: planifikoni, ndërtoni dhe kontrolloni një pjesë të vogël të një aplikacioni."
+        },
+        "body": {
+          "en": "Put everything together: plan, make and check one small part of an app.",
+          "mk": "Соберете го сето научено: испланирајте, изработете и проверете еден мал дел од апликација.",
+          "sq": "Bashkoni gjithçka që mësuat: planifikoni, ndërtoni dhe kontrolloni një pjesë të vogël të një aplikacioni."
+        },
+        "steps": {
+          "en": [
+            "Write what you are making, how people will use it and how you will know that it is finished.",
+            "Make it from a finished design and with few tools.",
+            "Run the tests, look at the page and check that saved work is still there."
+          ],
+          "mk": [
+            "Запишете што изработувате, како ќе го користат луѓето и по што ќе знаете дека е готово.",
+            "Изработете го според готов дизајн и со малку алатки.",
+            "Извршете ги тестовите, погледнете ја страницата и проверете дали зачуваното е сè уште таму."
+          ],
+          "sq": [
+            "Shkruani çfarë po bëni, si do ta përdorin njerëzit dhe si do ta dini që është gati.",
+            "Ndërtojeni sipas një dizajni të gatshëm dhe me pak mjete.",
+            "Kryeni testet, shikoni faqen dhe kontrolloni nëse puna e ruajtur është ende aty."
+          ]
+        },
+        "exercise": {
+          "en": "Write a short note for another person: how the project is started, where the data is, which design was used, what the tests showed and what does not work yet. Add a picture. Say clearly whether it runs only on your computer or is published.",
+          "mk": "Напишете кратка белешка за друг човек: како се стартува проектот, каде се податоците, кој дизајн е користен, што покажале тестовите и што сè уште не работи. Додајте слика. Јасно кажете дали работи само на вашиот компјутер или е објавен.",
+          "sq": "Shkruani një shënim të shkurtër për një person tjetër: si niset projekti, ku janë të dhënat, cili dizajn u përdor, çfarë treguan testet dhe çfarë nuk punon ende. Shtoni një figurë. Thoni qartë nëse punon vetëm në kompjuterin tuaj apo është publikuar."
+        }
+      },
+      "rewrite": {
+        "0": {
+          "title": {
+            "en": "What you are going to make",
+            "mk": "Што ќе изработите",
+            "sq": "Çfarë do të ndërtoni"
+          },
+          "text": {
+            "en": "In a trial app, make a small collection of skills. A person finds a skill, reads it, changes the text for their own work, saves it and finds it again later. Keep the design that is already there. Use data on your computer, so that you can try everything without registration and without another service.",
+            "mk": "Во пробна апликација изработете мала збирка на skills. Човек наоѓа skill, го чита, го прилагодува текстот за својата работа, го зачувува и подоцна повторно го наоѓа. Задржете го постојниот дизајн. Користете податоци на вашиот компјутер, за да можете сè да пробате без регистрација и без друга услуга.",
+            "sq": "Në një aplikacion prove ndërtoni një koleksion të vogël me skills. Një person gjen një skill, e lexon, e përshtat tekstin për punën e vet, e ruan dhe më vonë e gjen përsëri. Ruani dizajnin ekzistues. Përdorni të dhëna në kompjuterin tuaj, që të mund të provoni gjithçka pa regjistrim dhe pa një shërbim tjetër."
+          }
+        },
+        "1": {
+          "title": {
+            "en": "Use only what you need",
+            "mk": "Користете само што ви треба",
+            "sq": "Përdorni vetëm atë që ju duhet"
+          },
+          "text": {
+            "en": "Choose an app that can open the project and run the tests. Use one skill for making the page from the approved design. Add a connector for documentation only if you need the newest information. For each part, say in one sentence what it is for. The finished page must also work when the AI app is closed.",
+            "mk": "Изберете апликација што може да го отвори проектот и да ги изврши тестовите. Користете еден skill за изработка на страницата според одобрениот дизајн. Connector за документација додајте само ако ви требаат најнови информации. За секој дел кажете во една реченица за што служи. Готовата страница мора да работи и кога ВИ апликацијата е затворена.",
+            "sq": "Zgjidhni një aplikacion që e hap projektin dhe i kryen testet. Përdorni një skill për ta ndërtuar faqen sipas dizajnit të miratuar. Një connector për dokumentacion shtojeni vetëm nëse ju duhen informacionet më të reja. Për çdo pjesë thoni me një fjali për çfarë shërben. Faqja e gatshme duhet të punojë edhe kur aplikacioni IA është i mbyllur."
+          }
+        },
+        "2": {
+          "title": {
+            "en": "The last look",
+            "mk": "Последен преглед",
+            "sq": "Shikimi i fundit"
+          },
+          "text": {
+            "en": "Show the page with nothing saved, with one saved item and with many. Close the app, open it again and check that the changed text is still there. Search for something that does not exist. Try a very long text and use only the keyboard. Compare the page with the design. Mark this chapter as read when you have seen all of this yourself.",
+            "mk": "Прикажете ја страницата кога ништо не е зачувано, со една и со повеќе зачувани ставки. Затворете ја апликацијата, повторно отворете ја и проверете дали изменетиот текст е сè уште таму. Побарајте нешто што не постои. Пробајте многу долг текст и користете само тастатура. Споредете ја страницата со дизајнот. Означете го поглавјето како прочитано кога сето ова сте го виделе сами.",
+            "sq": "Tregojeni faqen kur nuk është ruajtur asgjë, me një artikull dhe me shumë artikuj të ruajtur. Mbylleni aplikacionin, hapeni përsëri dhe kontrolloni nëse teksti i ndryshuar është ende aty. Kërkoni diçka që nuk ekziston. Provoni një tekst shumë të gjatë dhe përdorni vetëm tastierën. Krahasoni faqen me dizajnin. Shënojeni kapitullin si të lexuar kur t’i keni parë vetë të gjitha këto."
+          }
+        }
+      }
     }
   ]
 }

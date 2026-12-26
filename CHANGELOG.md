@@ -2,6 +2,62 @@
 
 Changes are listed by version. Earlier entries describe their release at that time.
 
+## v0.96 — 26 December 2026
+
+Download one ZIP, unpack it and open `index.html`. The folder holds one `index.html` and one `app` folder.
+
+### Added
+
+- One search for the whole app on every page (Ctrl+K). It finds pages, prompts, tools, terms, Skills and Connectors in the three languages and understands Macedonian written in Latin letters.
+- Education starts with one question, "Where do you work or study?", and four answers: elementary school, high school, university and administration. Each opens one page with the prompts, sheets and chapters for that group.
+- Six University chapters in three languages: studying with AI, seminar papers and theses, sources and citing, honest use, a chapter for professors and assistants, and the exam and defence.
+- A Skill builder in Development: four steps with examples, a check of the published rules, and the right file and steps for Claude, ChatGPT, Gemini, Microsoft Copilot and coding tools.
+- Education resources: 192 test questions, 28 homework sheets and 12 lesson plans for three age groups, 75 questions for the guide chapters, and Word files that can be edited.
+- A test can be changed before printing: swap a question, take one out or put it back. Each kind of sheet says what it is for, and the status line gives the number of pages and which pages are for the pupils and which for the teacher. A homework sheet links to its lesson plan.
+- 14 AI tools and 24 glossary terms.
+- 96 everyday Business prompts in 12 topics, each written in English, Macedonian and Albanian, and "For my case" fields with examples.
+- A step bar, names on icon buttons, a sliding view switch, choice menus and a tick after copying, all as shared parts.
+- A start page in the download folder that says what is missing if the `app` folder was not unpacked.
+- Automated checks for the look, texts, languages, saved work, printing, Word files and the download.
+
+### Changed
+
+- New look: white and near-black surfaces, one typeface (Google Sans), and the colour of each part only on working elements.
+- One top bar with the same language button on every page, including the start page. The menu on a phone opens from the right.
+- Nothing is folded away: guide chapters, tools, glossary, Help and references are open.
+- Plain words everywhere. The first 19 chapters of the Education guide (60 topics) are rewritten for a person who has never used AI, and they have new names. Every Development chapter, tool page and example file is written for a person who starts from zero.
+- School examples are neutral: no invented pupil has a personal name. A lesson plan is „план за час“.
+- Education prompts name the four parts of a prompt the way the guide teaches them: Situation, Role, Task, Rules (Ситуација, Улога, Задача, Правила; Situata, Roli, Detyra, Rregullat).
+- The Albanian guide declines "IA" where the grammar asks for it ("IA-ja", "IA-në", "IA-së"), and an AI app is "aplikacion me IA".
+- The Macedonian and Albanian texts of all three parts were read line by line and corrected in almost 3,000 places: word-for-word translations, foreign forms, school terms and the endings of "IA".
+- Agents are 365 roles in three languages with four kinds of answer. All 2,190 earlier addresses and saved agents still open.
+- Situations shows the eight guided situations, with new questions, examples and texts in three languages. 445 older ones in English are no longer listed; their addresses and saved work still open.
+- The 100 Albanian Business templates are written anew: clear blanks with an example, no invented figures, and a list of what a lawyer, accountant or engineer must check.
+- Every prompt speaks to the AI with „ти“ and "ti".
+- "Skills" and "Connectors" keep their English names in all languages. Workflows are „работни процеси“ and "rrjedha pune".
+- Business pages load about 500 KB less: the Tailwind and Fuse libraries are gone.
+
+### Fixed
+
+- Mistakes in school prompts, in three languages: a wrong cause of the Ilinden uprising, an exam that does not exist, subject names, and three prompts that sorted pupils by "learning styles".
+- Claims with a date in the glossary and the list of AI tools, checked on the official pages on 26 December 2026.
+- 1,079 corrections in Business prompts: outdated years, laws, models and services, and wrong study figures.
+- Removed or renamed AI tools that closed or changed their name.
+- Reset, restore and saving in several open tabs no longer bring back old entries or lose text.
+- Printing an open prompt or a school sheet gives clean pages; every homework sheet fits on one page.
+- Keyboard focus, names for screen readers, contrast and page width from 320 pixels up.
+- The scroll bar of the side menu stays inside its grey frame, and rows no longer run into the edge of the frame.
+
+### Maintenance and validation
+
+- Saved work, backup files, source IDs and earlier links stay valid.
+- Code comments are gone from the app; licence notices stay.
+- The automated checks now scroll the way current browsers do (a scroll call answers with a promise). This found a blank page between Development pages before release, and it is fixed.
+- What was done and checked for this version, and what is still open, is recorded in `docs/web-v096/README.md`.
+- Not checked yet: Firefox, Safari, physical phones, screen readers, and a reading of the new Macedonian and Albanian texts by native speakers. So far they were read and corrected by AI editors in two rounds.
+
+---
+
 ## v0.95 — 24 October 2026
 
 GitHub release: [v0.95](https://github.com/AINOW-Society/edu/releases/tag/v0.95). Download the app ZIP, extract the complete folder and open `index.html`.

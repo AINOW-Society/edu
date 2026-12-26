@@ -2,58 +2,105 @@
 'use strict';
 window.AINOW=window.AINOW||{};
 const {useState,useEffect,useMemo,useRef}=React;
-const {Header,Footer,SidebarWrapper,useLanguage,useToast,Toast,useGlobalShortcuts,Scratchpad,useStorageSync}=AINOW['src/components'];
+const {Header,Footer,SidebarWrapper,useLanguage,useToast,Toast,useGlobalShortcuts,Scratchpad,useStorageSync,useTheme}=AINOW['src/components'];
 const {copyTextToClipboard}=AINOW['src/utils'],core=AINOW['src/builder-core'];
-const { FileText, Copy, Download, RefreshCw, User, Brain, Quote, Zap, HelpCircle, ChevronLeft, ChevronRight, Check } = lucide;
-const html=htm.bind(React.createElement),storageKey='ainow_builder_state';
-const constraints=[['No Fluff / No Yapping','concise'],['No Emojis','no_emoji'],['No Moralizing Lectures','no_lectures'],['No Em Dashes (—)','no_dashes'],['No Markdown Formatting','plain_text'],['No Bias / Opinionated Rants','balanced'],['No Acknowledgement (Just Do It)','answer_first']];
-const frameworks=[['standard',Zap],['cot',Brain],['fewshot',Quote],['socratic',HelpCircle]];
-function Field({id,label,hint,value,onChange,rows,placeholder}){
-  return html`<div className="builder-field"><label htmlFor=${id}>${label}</label>${hint&&html`<p id=${id+'-hint'}>${hint}</p>`}${rows?html`<textarea id=${id} rows=${rows} value=${value} onChange=${e=>onChange(e.target.value)} aria-describedby=${hint?id+'-hint':undefined} placeholder=${placeholder} maxLength="100000"/>`:html`<input id=${id} type="text" value=${value} onChange=${e=>onChange(e.target.value)} aria-describedby=${hint?id+'-hint':undefined} placeholder=${placeholder} maxLength="100000"/>`}</div>`;
-}
-function downloadSettings(state){
-  const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');
-  a.href=url;a.download=(state.name||'assistant').replace(/[^\p{L}\p{N}_-]+/gu,'-')+'-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
+const html=htm.bind(React.createElement),storageKey='ainow_builder_state',visitKey='ainow_builder_step';
+const stepFields=[['task','output_format'],['tone','focus'],['context','input_format','examples'],['name','role','domain','expertise','methodology','capabilities'],[]];
+const longFields={task:4,output_format:2,context:4,input_format:2,examples:4,methodology:3,capabilities:3};
+const last=stepFields.length-1;
+
+const storedStep=()=>{try{const step=Number(sessionStorage.getItem(visitKey));return stepFields[step]?step:0;}catch(_){return 0;}};
+const readDraft=saved=>{
+  if(!saved)return null;
+  const raw=JSON.parse(saved);
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('Invalid saved draft');
+  return raw;
+};
+const openDraft=()=>{
+  let saved;
+  try{saved=localStorage.getItem(storageKey);}catch(_){return {state:core.restore(),status:'unsaved'};}
+  try{return {saved,state:core.restore(readDraft(saved)),status:'saved'};}catch(_){return {saved,state:core.restore(),status:'unreadable'};}
+};
+const downloadFile=(content,type,filename)=>{
+  const url=URL.createObjectURL(new Blob([content],{type})),link=document.createElement('a');
+  link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
 function BuilderApp(){
-  const {t,isReady}=useLanguage(),{toast,showToast}=useToast(),edited=useRef(false),blocked=useRef(false),loaded=useRef(false),heading=useRef(null),storedDraft=useRef(undefined);
-  const [state,setState]=useState(()=>{try{const saved=localStorage.getItem(storageKey);storedDraft.current=saved;if(!saved)return core.restore();const raw=JSON.parse(saved);if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('Invalid saved draft');loaded.current=true;return core.restore(raw);}catch(e){blocked.current=true;return core.restore();}});
-  const [visited,setVisited]=useState(()=>new Set([0]));
-  const [saveStatus,setSaveStatus]=useState(blocked.current?'blocked':loaded.current?'saved':'local'),[step,setStep]=useState(0),[isSidebarOpen,setIsSidebarOpen]=useState(false),[scratch,setScratch]=useState(false),[theme,setTheme]=useState(()=>{try{return localStorage.getItem('ainow-theme')||localStorage.getItem('theme')||'light';}catch(e){return 'light';}});
-  useStorageSync([storageKey,'ainow-theme','theme'],values=>{
-    setTheme((values['ainow-theme']||values.theme)==='dark'?'dark':'light');
+  const {t,lang,isReady}=useLanguage(),{toast,showToast}=useToast(),words=core.ui(lang),ui=AINOWUi.create(React.createElement,lang);
+  const [opened]=useState(openDraft),[state,setState]=useState(opened.state),[saveStatus,setSaveStatus]=useState(opened.status);
+  const [step,setStep]=useState(storedStep),[seen,setSeen]=useState(()=>new Set([0,step])),[notice,setNotice]=useState(null),[cutField,setCutField]=useState(null);
+  const [isSidebarOpen,setIsSidebarOpen]=useState(false),[scratch,setScratch]=useState(false),[theme,toggleTheme]=useTheme(()=>{});
+  const edited=useRef(false),blocked=useRef(opened.status==='unreadable'),storedDraft=useRef(opened.saved),before=useRef(null),heading=useRef(null),fileInput=useRef(null);
+  const finalText=useMemo(()=>core.prompt(state,lang),[state,lang]),empty=core.isEmpty(state);
+
+  useStorageSync([storageKey],values=>{
     if(values[storageKey]===storedDraft.current)return;
     storedDraft.current=values[storageKey];
-    try {
-      const raw=values[storageKey]===null?null:JSON.parse(values[storageKey]);
-      if(raw!==null&&(!raw||typeof raw!=='object'||Array.isArray(raw)))throw Error('Invalid saved draft');
-      edited.current=false;blocked.current=false;setState(core.restore(raw||{}));setSaveStatus(raw?'saved':'local');
-    } catch (_) {blocked.current=true;setSaveStatus('blocked');}
+    try{
+      const raw=readDraft(values[storageKey]);
+      edited.current=false;blocked.current=false;setState(core.restore(raw));setSaveStatus('saved');setNotice(null);setCutField(null);
+    }catch(_){blocked.current=true;setSaveStatus('unreadable');}
   });
-  const tr=key=>t('smooth.'+key),steps=['step_task','step_behaviour','step_examples','step_review'],stepIcons=[FileText,Brain,Quote,Check],finalPrompt=useMemo(()=>core.prompt(state),[state]);
-  useEffect(()=>{if(!edited.current)return;if(blocked.current){setSaveStatus('blocked');return;}try{const raw=JSON.stringify(state);localStorage.setItem(storageKey,raw);storedDraft.current=raw;setSaveStatus('saved');}catch(e){setSaveStatus('unsaved');}},[state]);
-  useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');try{localStorage.setItem('theme',theme);localStorage.setItem('ainow-theme',theme);}catch(e){}},[theme]);
-  useEffect(()=>{heading.current?.focus({preventScroll:true});},[step]);
-  useGlobalShortcuts({onThemeToggle:()=>setTheme(v=>v==='dark'?'light':'dark'),onSidebarToggle:()=>setIsSidebarOpen(v=>!v),onScratchpad:()=>setScratch(true),onEscape:()=>{setIsSidebarOpen(false);setScratch(false);}});
-  const update=(key,value)=>{edited.current=true;setState(previous=>({...previous,[key]:value}));};
-  const field=(key,label,hint,rows,placeholder)=>html`<${Field} id=${'builder-'+key} label=${label} hint=${hint} rows=${rows} value=${state[key]} placeholder=${placeholder} onChange=${value=>update(key,value)}/>`;
-  const go=next=>{const index=Math.max(0,Math.min(steps.length-1,next));setStep(index);setVisited(previous=>new Set([...previous,index]));setIsSidebarOpen(false);document.getElementById('builder-top')?.scrollIntoView({block:'start',behavior:'auto'});};
-  const stepKey=(event,index)=>{const next=event.key==='ArrowRight'?index+1:event.key==='ArrowLeft'?index-1:event.key==='Home'?0:event.key==='End'?steps.length-1:null;if(next!==null){event.preventDefault();go(next);}};
-  const copy=async()=>showToast(await copyTextToClipboard(finalPrompt)?t('builder.copied_clip'):t('common.copy_failed')==='common.copy_failed'?tr('copy_manual'):t('common.copy_failed'));
-  const reset=()=>{if(window.confirm(t('builder.reset'))){blocked.current=false;edited.current=true;setState(core.restore());setVisited(new Set([0]));go(0);}};
-  const checklist=html`<div className="builder-checklist"><h2>${tr('check_title')}</h2><ul><li><${state.task.trim()?Check:FileText}/>${tr(state.task.trim()?'check_task':'check_task_missing')}</li><li><${state.input_format.trim()||state.examples.trim()?Check:FileText}/>${tr(state.input_format.trim()||state.examples.trim()?'check_input':'check_input_missing')}</li></ul><p>${tr('check_note')}</p></div>`;
+  useEffect(()=>{
+    if(!edited.current)return;
+    if(blocked.current){setSaveStatus('unreadable');return;}
+    try{const raw=JSON.stringify(state);localStorage.setItem(storageKey,raw);storedDraft.current=raw;setSaveStatus('saved');}catch(_){setSaveStatus('unsaved');}
+  },[state]);
+  useEffect(()=>{heading.current?.focus({preventScroll:true});try{sessionStorage.setItem(visitKey,String(step));}catch(_){}},[step]);
+  useEffect(()=>{document.documentElement.lang=lang||'en';document.title=words.title+' | AINOW Business';},[lang]);
+  useGlobalShortcuts({onScratchpad:()=>setScratch(true),onEscape:()=>{setIsSidebarOpen(false);setScratch(false);}});
+
+  const update=(key,value)=>{edited.current=true;setNotice(null);setState(previous=>({...previous,[key]:value}));};
+  const type=(value,key)=>{const text=core.clip(value,state[key]);setCutField(text===value?null:key);update(key,text);};
+  const go=next=>{const index=Math.max(0,Math.min(last,next));setStep(index);setSeen(previous=>new Set([...previous,index]));document.getElementById('builder-top')?.scrollIntoView({block:'start',behavior:'auto'});};
+  const copy=async()=>{const done=await copyTextToClipboard(finalText);showToast(done?t('common.copied_success'):AINOWPromptActions.ui(lang).copyFailed);return done;};
+  const openApp=id=>{copy();window.open(AINOWPromptActions.tools.find(app=>app.id===id).url,'_blank','noopener');};
+  const replace=(next,text)=>{before.current={state,raw:storedDraft.current,blocked:blocked.current};blocked.current=false;edited.current=true;setCutField(null);setState(next);setNotice({text,undo:true});};
+  const reset=()=>{if(window.confirm(words.startOverQuestion)){replace(core.restore(),words.cleared);setSeen(new Set([0]));go(0);}};
+  const undo=()=>{
+    const {state:previous,raw,blocked:unreadable}=before.current;
+    if(unreadable&&typeof raw==='string')try{localStorage.setItem(storageKey,raw);storedDraft.current=raw;}catch(_){}
+    blocked.current=unreadable;edited.current=true;setState(previous);setNotice({text:words.undone});heading.current?.focus({preventScroll:true});
+  };
+  const fileName=ending=>((state.name.match(/[\p{L}\p{N}_]+/gu)||[words.fileName]).join('-').slice(0,80))+ending;
+  const saveCopy=()=>{downloadFile(JSON.stringify(state,null,2),'application/json',fileName('-settings.json'));setNotice({text:words.copySaved});};
+  const saveText=()=>{downloadFile(finalText,'text/plain;charset=utf-8',fileName('.txt'));setNotice({text:words.textSaved});};
+  const openCopy=async event=>{
+    const input=event.target,file=input.files[0];
+    if(!file)return;
+    try{if(file.size>5*1024*1024)throw new Error('Too large');replace(core.open(await file.text()),words.opened);}
+    catch(_){setNotice({text:words.wrongFile,problem:true});}
+    input.value='';
+  };
   if(!isReady)return null;
-  return html`<div className="min-h-screen flex flex-col font-sans builder-workspace"><${Header} activePage="builder" currentTheme=${theme} onThemeToggle=${()=>setTheme(v=>v==='dark'?'light':'dark')} onMenuClick=${()=>setIsSidebarOpen(true)} onScratchpad=${()=>setScratch(true)}/><div className="flex-1 max-w-[1600px] mx-auto w-full flex"><${SidebarWrapper} onNotes=${()=>setScratch(true)} isOpen=${isSidebarOpen} onClose=${()=>setIsSidebarOpen(false)}></${SidebarWrapper}>
-    <main className="builder-main" id="builder-top"><header className="builder-heading"><div><h1>${t('builder.title')}</h1><p>${tr('builder_intro')}</p></div><button type="button" className="ainow-action-control" onClick=${reset} aria-label=${t('builder.reset')} title=${t('builder.reset')}><${RefreshCw}/></button></header>
-      <p className=${'builder-save-status '+(['blocked','unsaved'].includes(saveStatus)?'is-unsaved':'')} role="status">${tr(saveStatus==='blocked'?'storage_unreadable':saveStatus==='unsaved'?'unsaved':saveStatus==='local'?'local_draft':'saved')}</p>
-      <nav className="builder-steps" aria-label=${tr('nav_label')}>${steps.map((key,i)=>html`<button key=${key} type="button" aria-current=${step===i?'step':undefined} onClick=${()=>go(i)} onKeyDown=${event=>stepKey(event,i)}><span className="builder-step-icon"><${stepIcons[i]}/></span><span className="builder-step-label"><small>${String(i+1).padStart(2,'0')}${' · '}${tr(step===i?'step_current':visited.has(i)?'step_viewed':'step_open')}</small><strong>${tr(key)}</strong></span></button>`)}</nav>
-      <div className="builder-columns"><div className="builder-form"><section key=${step} className="builder-panel" aria-labelledby="builder-step-heading"><span className="builder-step-count">${step+1} / 4</span><h2 id="builder-step-heading" ref=${heading} tabIndex="-1">${step===0?tr('task_title'):tr(steps[step])}</h2>
-      ${step===0&&html`${field('task',tr('step_task'),tr('task_hint'),4,tr('task_placeholder'))}${field('output_format',tr('output'),tr('output_hint'),2)}<details className="builder-advanced"><summary><${User}/>${tr('identity_optional')}</summary><div className="builder-field-grid">${field('name',t('builder.name'))}${field('role',t('builder.role'))}${field('domain',t('builder.domain'))}</div></details>`}
-      ${step===1&&html`<p className="builder-panel-note">${tr('behaviour_hint')}</p>${field('tone',t('builder.tone_style'))}${field('focus',t('builder.focus'))}<fieldset className="builder-preferences"><legend>${tr('preferences')}</legend><div>${constraints.map(([value,key])=>html`<button key=${value} type="button" aria-pressed=${state.constraints.includes(value)} onClick=${()=>update('constraints',state.constraints.includes(value)?state.constraints.filter(x=>x!==value):[...state.constraints,value])}>${tr(key)}</button>`)}</div></fieldset><details className="builder-advanced"><summary>${tr('advanced')}</summary>${field('methodology',tr('method'),'',3)}<fieldset className="builder-framework"><legend>${tr('framework')}</legend>${frameworks.map(([id,Icon])=>html`<label key=${id}><input type="radio" name="response-approach" value=${id} checked=${state.framework===id} onChange=${()=>update('framework',id)}/><${Icon}/><span><strong>${tr(id)}</strong><small>${tr(id+'_hint')}</small></span></label>`)}</fieldset>${field('capabilities',tr('capabilities'),tr('capabilities_hint'),3)}${field('expertise',t('builder.expertise')==='builder.expertise'?tr('knowledge'):t('builder.expertise'))}</details>`}
-      ${step===2&&html`<p className="builder-panel-note">${tr('examples_hint')}</p>${field('input_format',tr('input'),'',3)}${field('examples',tr('step_examples'),'',4,tr('examples_placeholder'))}${field('context',tr('context'),'',4)}`}
-      ${step===3&&html`<p className="builder-panel-note">${tr('builder_limit')}</p><ol className="builder-use-steps">${['review_1','review_2','review_3'].map(key=>html`<li key=${key}>${tr(key)}</li>`)}</ol>${checklist}`}
-      </section><nav className="builder-bottom" aria-label=${tr('nav_label')}>${step>0?html`<button type="button" className="builder-button secondary" onClick=${()=>go(step-1)}><${ChevronLeft}/>${tr('back')}</button>`:html`<span></span>`}${step<3&&html`<button type="button" className="builder-button" onClick=${()=>go(step+1)}>${tr(steps[step+1])}<${ChevronRight}/></button>`}</nav></div>
-      <aside className=${'builder-preview-column '+(step===3?'is-review':'')} aria-label=${tr('preview')}><div className="builder-preview"><header><h2><${FileText}/>${tr('preview')}</h2></header><div className="ainow-prompt-content" tabIndex="0" aria-label=${tr('preview')} dangerouslySetInnerHTML=${{__html:AINOWPromptText.render(finalPrompt)}}></div><footer><button type="button" className="ainow-button" onClick=${copy}><${Copy}/>${tr('copy')}</button><button type="button" className="ainow-button is-secondary" onClick=${()=>downloadSettings(state)}><${Download}/>${tr('export')}</button></footer></div><p className="builder-preview-note">${tr('builder_limit')}</p></aside></div>
+
+  const field=key=>html`<${React.Fragment} key=${key}>${ui.input({id:'builder-'+key,name:key,label:words.labels[key],hint:words.hints[key],error:cutField===key?words.cut:null,value:state[key],rows:longFields[key],placeholder:words.placeholders[key],onChange:type})}</${React.Fragment}>`;
+  const group=(id,label,choices)=>html`<div className="builder-group"><h3 id=${id}>${label}</h3>${ui.choices({labelledBy:id,...choices})}</div>`;
+  const wishes=()=>group('builder-wishes',words.wishesLabel,{multiple:true,compact:true,options:Object.entries(core.wishes).map(([id,name])=>({id,label:words.wishes[name]})),chosen:state.constraints,onChoose:id=>update('constraints',state.constraints.includes(id)?state.constraints.filter(value=>value!==id):[...state.constraints,id])});
+  const approaches=()=>group('builder-approaches',words.approachLabel,{options:core.frameworks.map(id=>({id,...words.approaches[id]})),chosen:state.framework,onChoose:id=>update('framework',id)});
+  const missing=[!state.task.trim()&&[words.taskMissing,0],state.framework==='fewshot'&&!state.examples.trim()&&[words.exampleMissing,2]].filter(Boolean);
+  const body=step===last
+    ?html`<div className="builder-use">${missing.map(([text,target])=>html`<${React.Fragment} key=${target}>${ui.notice({text,action:{label:words.goToStep.replace('{n}',target+1),onSelect:()=>go(target)}})}</${React.Fragment}>`)}${ui.steps({items:words.useSteps.map(text=>({text}))})}</div>`
+    :html`<div className=${'builder-fields'+(step===3||step===1?' has-pairs':'')}>${stepFields[step].map(field)}${step===1&&html`${wishes()}${approaches()}`}</div>`;
+  const form=html`<${React.Fragment} key=${'form-'+step}>${ui.question({title:words.headings[step],note:words.notes[step],body,headingRef:heading,actions:[
+    step<last&&{label:words.next,onSelect:()=>go(step+1)},
+    step>0&&{label:words.back,kind:'secondary',icon:'ChevronLeft',onSelect:()=>go(step-1)}
+  ].filter(Boolean)})}</${React.Fragment}>`;
+  const paper=html`<${React.Fragment} key="paper">${ui.paper(empty?{title:words.preview,empty:words.empty}:{title:words.preview,body:AINOWPromptText.render(finalText),openIn:step===last,onApp:openApp,status:saveStatus==='saved'?words.savedHere:null,note:step===last?AINOWPromptActions.ui(lang).hint:null,actions:[{label:words.copy,icon:'Copy',kind:step===last?'primary':'secondary',onSelect:copy}]})}</${React.Fragment}>`;
+  return html`<div className="ainow-app"><${Header} activePage="builder" currentTheme=${theme} onThemeToggle=${toggleTheme} onMenuClick=${()=>setIsSidebarOpen(true)} onScratchpad=${()=>setScratch(true)}/><div className="ainow-app-body"><${SidebarWrapper} onNotes=${()=>setScratch(true)} isOpen=${isSidebarOpen} onClose=${()=>setIsSidebarOpen(false)}></${SidebarWrapper}>
+    <main className="ainow-main builder" id="builder-top">${ui.heading({title:words.title,intro:words.intro})}
+      ${saveStatus!=='saved'&&ui.notice({tone:'problem',text:words[saveStatus]})}
+      <div role="status">${notice&&!notice.problem&&ui.notice({text:notice.text,action:notice.undo?{label:words.undo,onSelect:undo}:null})}</div>
+      ${notice?.problem&&ui.notice({tone:'problem',text:notice.text})}
+      ${ui.stepper({names:words.steps,current:step,seen,onGo:go})}
+      <div className=${'ainow-studio'+(step===last?' builder-finish':'')}>${step===last?[paper,form]:[form,paper]}</div>
+      <section className="builder-keep" aria-labelledby="builder-keep-title"><div><h2 id="builder-keep-title">${words.keepTitle}</h2><p>${words.keepText}</p></div>${ui.actions({items:[
+        !empty&&{label:words.saveCopy,icon:'Download',kind:'secondary',onSelect:saveCopy},
+        {label:words.openCopy,icon:'Upload',kind:'secondary',onSelect:()=>fileInput.current?.click()},
+        !empty&&{label:words.saveText,icon:'FileText',kind:'secondary',onSelect:saveText},
+        (!empty||saveStatus==='unreadable')&&{label:words.startOver,icon:'RotateCcw',kind:'secondary',onSelect:reset}
+      ].filter(Boolean)})}<input ref=${fileInput} className="ainow-visually-hidden" type="file" accept="application/json,.json" tabIndex="-1" aria-hidden="true" onChange=${openCopy}/></section>
     </main></div><${Toast} toast=${toast}/><${Scratchpad} isOpen=${scratch} onClose=${()=>setScratch(false)}/><${Footer}/></div>`;
 }
 ReactDOMClient.createRoot(document.getElementById('root')).render(html`<${BuilderApp}/>`);

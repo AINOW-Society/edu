@@ -2,6 +2,7 @@
 window.AINOW = window.AINOW || {};
 var __exports = AINOW['data/data-counts'] = AINOW['data/data-counts'] || {};
 const promptCounts = {
+    everyday: 96,
     agriculture: 100,
     aiengineering: 100,
     business: 100,

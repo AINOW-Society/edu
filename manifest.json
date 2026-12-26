@@ -1,12 +1,12 @@
 {
   "name": "AINOW",
   "short_name": "AINOW",
-  "description": "ВИ писменост и практични алатки за образование, бизнис и развој",
+  "description": "Научете да користите ВИ: водичи, готови промптови и алатки за образование, бизнис и развој",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#fdfcfa",
-  "theme_color": "#d97757",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "mk",
   "dir": "ltr",
   "icons": [
@@ -21,6 +21,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "edu/assets/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "categories": [

@@ -2,85 +2,81 @@ var DOCS_DATA = [
     {
         id: "intro",
         title: "Introduction",
+        text: "Why schools need to understand AI, who this guide is for and how to use it.",
         items: [
             {
                 id: "importance",
-                title: "Why is this guide important?",
-                content: `<h2>Why is this guide important?</h2>
-                    <p>The educational system, like educational systems worldwide, faces enormous challenges and opportunities related to the integration of artificial intelligence. Teachers, students, parents, and administration often feel confused and unprepared for these rapid changes.</p>
-                    <p>This Guide was created to bridge these gaps and provide practical guidance for all participants in the educational process.</p>`
+                title: "Why did we write this guide?",
+                content: `<h2>Why did we write this guide?</h2>
+                    <p>Artificial intelligence (AI) has entered schools too. Many teachers, pupils and parents are confused and do not know where to begin.</p>
+                    <p>This guide explains what AI is, how to use it for your lessons and what to watch out for. You need no previous knowledge.</p>`
             },
             {
                 id: "goals",
-                title: "Main Goals",
-                content: `<h2>Main Goals</h2>
-                    <ul>
-                        <li><strong>AI Literacy:</strong> Help users understand what AI is, how it works, and its limitations.</li>
-                        <li><strong>Practical Application:</strong> Specific prompt engineering techniques and examples for teaching.</li>
-                        <li><strong>Security and Ethics:</strong> Education about privacy, academic integrity and responsible use.</li>
-                        <li><strong>Critical Thinking:</strong> Skills for evaluating AI-generated information.</li>
-                    </ul>`
+                title: "What will you learn?",
+                content: `<h2>What will you learn?</h2>
+                    <ul><li>What AI is, how it works and what it cannot do.</li><li>How to write a good prompt, with examples for lessons.</li><li>How to protect personal data and use AI honestly at school.</li><li>How to check whether what the AI wrote is true.</li></ul>`
             },
             {
                 id: "target-audience",
                 title: "Who is this guide for?",
                 content: `<h2>Who is this guide for?</h2>
-                    <p><strong>1. Teachers</strong><br>Who want to integrate AI into lesson plans, improve assessment and reduce administrative work.</p>
-                    <p><strong>2. Professional Associates</strong><br>Pedagogues, psychologists and specialists who provide support during the challenges brought by new technology.</p>
-                    <p><strong>3. Students</strong><br>Who need to learn to use AI as a powerful tool for learning, not as a replacement for their own intellectual work.</p>`
+                    <ul><li><strong>Teachers</strong> who want to prepare lessons and tests more easily and spend less time on paperwork.</li><li><strong>Pedagogues, psychologists and special educators</strong> who help pupils, parents and colleagues with the new technology.</li><li><strong>Pupils</strong> who want AI to help them learn and still think for themselves.</li></ul>`
             },
             {
                 id: "actuality",
-                title: "Relevance of the Issue",
-                content: `<h2>Relevance of the Issue</h2>
-                    <p>Artificial intelligence is not the future — it is the present. Tools like ChatGPT, Gemini, Claude and others are already available and massively used, often without proper supervision or understanding.</p>
-                    <p>Education must adapt to remain relevant. Ignoring these technologies is not an option — it would leave students unprepared for the labor market.</p>`
+                title: "Why now?",
+                content: `<h2>Why now?</h2>
+                    <p>Pupils already use ChatGPT, Gemini and Claude, often without anyone explaining to them how these apps work.</p>
+                    <p>A ban does not teach them much. It helps more when they try AI together with you, see where it goes wrong and learn when not to use it.</p>`
             },
             {
                 id: "how-to-use",
                 title: "How to use this guide?",
                 content: `<h2>How to use this guide?</h2>
-                    <ul>
-                        <li><strong>Sequential reading:</strong> For full understanding, read from start to finish.</li>
-                        <li><strong>As a reference:</strong> Use the menu to quickly find specific topics when needed.</li>
-                        <li><strong>For lesson planning:</strong> Teachers can use examples and exercises directly in class.</li>
-                    </ul>`
+                    <ul><li><strong>If AI is new to you,</strong> read the chapters in order. They are short.</li><li><strong>If you are looking for one thing,</strong> choose the topic from the contents or use the search.</li><li><strong>If you are preparing a lesson,</strong> take the examples from the chapters and the finished materials from “Resources”.</li></ul>`
             }
         ]
     },
     {
         id: "literacy",
-        title: "AI Literacy",
+        title: "AI literacy",
+        text: "What you need to know about AI, and what to talk about with your pupils first.",
         items: [
             {
                 id: "what-is-literacy",
-                title: "What is AI Literacy?",
-                content: `<h2>What is AI Literacy?</h2>
-                    <p><strong>AI Literacy</strong> represents a set of knowledge, skills and attitudes that enable individuals to function successfully in a world shaped by artificial intelligence.</p>
-                    <p>This does not mean everyone must be a programmer. It means understanding the basic principles of how AI systems work, using them effectively, and critically considering their impact on society.</p>`
+                title: "What does AI literacy mean?",
+                content: `<p>A person who can read and write can find their way with texts. With AI it is similar.</p>
+                    <p>An AI-literate person:</p>
+                    <ul>
+                        <li>knows roughly how AI works</li>
+                        <li>can use it for their own work</li>
+                        <li>checks the answers</li>
+                        <li>knows when it is better not to use it</li>
+                    </ul>
+                    <p>You do not need to know how to program.</p>`
             },
             {
                 id: "youth-needs",
-                title: "Young People and AI",
-                content: `<h2>Young People Experiment with AI and Need Guidance</h2>
-                    <p>Younger generations are "digital natives" and naturally inclined to try new technologies. They are already experimenting with generative AI tools for entertainment, communication and even schoolwork.</p>
-                    <p>However, without proper guidance, they are exposed to risks:</p>
+                title: "Pupils already use it",
+                content: `<p>Many pupils already use AI for fun, for messages and for homework. Often nobody has told them what to watch out for.</p>
+                    <p>These things happen most often:</p>
                     <ul>
-                        <li>Accepting AI errors (hallucinations) as accurate facts.</li>
-                        <li>Unintentional violation of copyright or academic integrity.</li>
-                        <li>Sharing personal data with AI systems without knowing how it is used.</li>
-                    </ul>`
+                        <li>They believe a wrong answer because it is well written. AI can even make up a quotation or an author.</li>
+                        <li>They hand in work that is not theirs.</li>
+                        <li>They type in names, photos and marks, and do not know that the app may store and use them.</li>
+                    </ul>
+                    <p>So talk with them about this first, and only then about rules.</p>`
             },
             {
                 id: "educational-priority",
-                title: "An Educational Priority",
-                content: `<h2>An Educational Priority</h2>
-                    <p>AI Literacy must become an educational priority. This includes:</p>
+                title: "What should pupils learn?",
+                content: `<p>Four things are enough for a start:</p>
                     <ol>
-                        <li><strong>Understanding:</strong> What is AI and how does it process information?</li>
-                        <li><strong>Usage:</strong> How can we use AI to solve problems?</li>
-                        <li><strong>Evaluation:</strong> Critical assessment of AI responses.</li>
-                        <li><strong>Ethics:</strong> Awareness of AI biases and responsibilities.</li>
+                        <li><strong>To understand:</strong> what AI is and what it has learned from.</li>
+                        <li><strong>To use:</strong> how to ask it for help with a real task.</li>
+                        <li><strong>To check:</strong> whether the answer is true.</li>
+                        <li><strong>To decide:</strong> what is honest, what is safe and what they should do themselves.</li>
                     </ol>`
             }
         ]
@@ -88,815 +84,1075 @@ var DOCS_DATA = [
     {
         id: "definition",
         title: "What is AI?",
+        text: "What AI is in plain words, what it can do today and what is still only an idea.",
         items: [
             {
                 id: "def-ai",
-                title: "Definition of AI",
-                content: `\n                    <p><strong>Artificial Intelligence (AI)</strong> operates fundamentally differently from human cognition. Rather than relying on biological reasoning or intuition, it utilizes massive mathematical computations to identify patterns within vast datasets.</p>
-<div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; margin-bottom: 20px;">
-  <strong>Analogy: The Advanced Analytical Assistant</strong>
-  <p style="margin-top: 8px;">Consider AI as a highly advanced analytical instrument that has processed millions of texts. It can synthesize information at superhuman speeds, but it possesses zero real-world experience or contextual intuition. To yield optimal results, it requires unambiguous, highly structured parameters from the user.</p>
-</div>\n                `
+                title: "AI in plain words",
+                content: `<p>Artificial intelligence (AI), as we use it today, is a program that has learned from many examples. From them it has kept what usually goes together, and it uses this to guess: which word comes next, what is in a picture, which song you might like.</p>
+                    <p>It does not think like a person and has no experience of its own. It does not know your class, your school or your town unless you tell it.</p>
+                    <div class="ainow-note">
+                        <p><strong>Like a new colleague who has read a lot</strong></p>
+                        <p>Imagine a colleague who has read thousands of books but has never been in a classroom. They can quickly write a lesson plan for you, but you know whether it will work with your pupils.</p>
+                    </div>`
             },
             {
                 id: "types-capability",
-                title: "AI Types by Capability",
-                content: `\n                    <p>Machine intelligence is fundamentally different from biological intelligence. To understand Artificial Intelligence analytically, experts do not measure it by "IQ", but rather by its <strong>Scope of Autonomy</strong>.</p>
-<p>In computer science, AI is classified into three distinct paradigms based on its capacity to generalize knowledge across different domains. This classification helps differentiate the algorithms we use today from the autonomous systems researched for the future.</p>\n                `
+                title: "Three words you will hear",
+                content: `<p>People often talk about AI as if it could do everything. That is why it helps to know three terms: narrow AI, general AI and super AI.</p>
+                    <p>Only the first one exists. The other two are ideas about the future.</p>`
             },
             {
                 id: "narrow-ai",
-                title: "Narrow AI",
-                content: `\n                    <h2>1. Narrow AI (Domain-Specific Intelligence)</h2>
-<p>This is the only tier of Artificial Intelligence currently in operation. It is engineered to excel within a strictly defined set of operational parameters.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Intelligence Level: Not smarter than a human.</strong> While it processes calculations faster than us, it possesses zero independent understanding or genuine intellect outside its programmed software.</li>
-  <li><strong>Capabilities:</strong> It executes highly complex operations like diagnosing medical imaging, algorithmic trading, or generating text (e.g., ChatGPT).</li>
-  <li><strong>Limitations:</strong> It lacks cross-domain adaptability. A diagnostic AI cannot be utilized to predict financial markets, and a language model cannot independently calculate physics equations.</li>
-  <li><strong>Analogy:</strong> Consider a state-of-the-art medical MRI scanner. It is a masterpiece for internal imaging, but it is fundamentally incapable of performing tasks outside of scanning. Narrow AI operates identically: flawless within its domain, but structurally limited.</li>
-</ul>\n                `
+                title: "Narrow AI: the one we have",
+                content: `<p>Narrow AI is made for certain kinds of work. All the apps we use today are like this.</p>
+                    <ul>
+                        <li><strong>What it can do:</strong> write a text, translate, recognise a plant in a photo or suggest a route.</li>
+                        <li><strong>What it cannot do:</strong> work it has not learned. An app that learned only from pictures of plants will get birds wrong.</li>
+                        <li><strong>And chatbots such as ChatGPT, Gemini or Claude?</strong> A chatbot is an app that you write to and that writes back. It writes about many topics, but it does not understand them the way a person does. That is why its answers must be checked.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Compare it with a scale</strong></p>
+                        <p>A scale measures weight exactly, but it cannot tell you the time. It is not bad, it is just made for something else.</p>
+                    </div>`
             },
             {
                 id: "general-ai",
-                title: "General AI (AGI)",
-                content: `\n                    <h2>2. General AI (Cognitive Equivalency)</h2>
-<p>Artificial General Intelligence (AGI) is a theoretical paradigm representing a machine with cognitive adaptability equivalent to the human intellect.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Intelligence Level: Equal to human intelligence.</strong> It would possess the capacity to independently reason, learn, and apply knowledge across any discipline, just like a human brain.</li>
-  <li><strong>Capabilities:</strong> It could independently extrapolate principles from one discipline (e.g., engineering) and seamlessly apply them to novel scenarios (e.g., biology).</li>
-  <li><strong>Status:</strong> It does not currently exist. Achieving AGI requires compounding breakthroughs in hardware architecture and theoretical computer science.</li>
-  <li><strong>Analogy:</strong> Comparable to a multidisciplinary human researcher. While a calculator can only process numbers, a human researcher can read a historical text, derive a statistical model from it, and present the findings operationally. AGI represents this level of holistic reasoning.</li>
-</ul>\n                `
+                title: "General AI: does not exist yet",
+                content: `<p>General AI (AGI) would be a machine that can learn any kind of work, like a person.</p>
+                    <ul>
+                        <li><strong>What it could do:</strong> learn biology today, repair a bicycle tomorrow and run a club the day after, without being built for each of these separately.</li>
+                        <li><strong>Does it exist?</strong> Most experts say no. Some companies say that it is already here, but there is no agreed way to check this.</li>
+                        <li><strong>What to watch out for:</strong> when an advert says that its AI “thinks like a teacher” and “knows every subject”, that is an exaggeration.</li>
+                    </ul>`
             },
             {
                 id: "super-ai",
-                title: "Super AI",
-                content: `\n                    <h2>3. Super AI (Superintelligence)</h2>
-<p>Artificial Superintelligence (ASI) conceptualizes an intellect that drastically outperforms the best human minds in practically every respective field.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Intelligence Level: Far beyond human intelligence.</strong> It represents a cognitive entity that would exceed the collective intellectual capacity of humanity.</li>
-  <li><strong>Capabilities:</strong> It could instantly process multidimensional data to resolve complex global issues, invent unprecedented technologies, and optimize infrastructure mathematically.</li>
-  <li><strong>Status:</strong> Pure technological speculation. It remains the focal point of intense academic and ethical debates regarding institutional control and safety.</li>
-  <li><strong>Analogy:</strong> Consider taking the intellect of humanity's greatest scientific minds—like Albert Einstein, Nikola Tesla, and Marie Curie—multiplying their cognitive speed by a million, and fusing their knowledge into a single, unified intellect. ASI represents an entity capable of solving thousands of complex global crises simultaneously with zero fatigue.</li>
-</ul>\n                `
+                title: "Super AI: only an idea",
+                content: `<p>Super AI (ASI) would be cleverer than all people together.</p>
+                    <ul>
+                        <li><strong>Does it exist?</strong> No. We meet it in films, in books and in discussions among scientists.</li>
+                        <li><strong>Why do people talk about it?</strong> They ask who would control such a machine and how it could be safe.</li>
+                        <li><strong>What to tell your pupils:</strong> the apps we use today are not that. They make mistakes and we have to check them.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "functionality",
-        title: "AI by Functionality",
+        title: "What AI can remember and understand",
+        text: "Whether AI remembers what you told it, and whether it understands how you feel.",
         items: [
             {
                 id: "reactive-machines",
-                title: "Reactive Machines",
-                content: `\n                    <p>This is the oldest and most fundamental architecture of AI. As the name suggests, these systems only "react" to the exact scenario they are presented with, based on pre-programmed rules.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>No Memory:</strong> They cannot use past experiences to inform present decisions.</li>
-  <li><strong>Absolute Present:</strong> They treat every interaction as if it's happening for the very first time.</li>
-  <li><strong>Famous Example:</strong> IBM's Deep Blue, the supercomputer that defeated chess grandmaster Garry Kasparov in 1997. It couldn't analyze its opponent's past habits; it only evaluated the current pieces on the board.</li>
-</ul>
-<div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; margin-bottom: 20px;">
-  <strong>Analogy: A Basic Calculator</strong>
-  <p style="margin-top: 8px;">Think of a standard pocket calculator. When you press "5 + 5", it always gives "10". It never learns from the equations you typed yesterday, nor does it try to predict what math problem you will ask tomorrow. It just reacts to the buttons you press right now.</p>
-</div>\n                `
+                title: "Programs without memory",
+                content: `<p>The oldest programs see only what is in front of them. They do not remember what happened before.</p>
+                    <ul>
+                        <li><strong>How they work:</strong> in the same situation they always do the same.</li>
+                        <li><strong>A well-known example:</strong> in 1997 the computer Deep Blue beat the world chess champion Garry Kasparov. It calculated millions of possible moves from the position on the board.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Like a calculator</strong></p>
+                        <p>When you type 5 + 5, a calculator always shows 10. It does not know what you calculated yesterday.</p>
+                    </div>`
             },
             {
                 id: "limited-memory",
-                title: "Limited Memory",
-                content: `\n                    <p>This is the dominant class of Artificial Intelligence operating in the world today (including ChatGPT, self-driving cars, and facial recognition).</p>
-<p>Unlike Reactive Machines, Limited Memory systems can temporarily look at the recent past to make immediate decisions. They are trained on massive datasets which they "remember" as mathematical patterns.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Pattern Recognition:</strong> They learn from historical data to predict future outcomes.</li>
-  <li><strong>Continuous Updating:</strong> They observe their environment and hold temporary data (like a self-driving car tracking the speed of the vehicle in front of it) to make a safe maneuver.</li>
-</ul>
-<div style="background: #eff6ff; padding: 20px; border-radius: 12px; border: 1px solid #bfdbfe; margin-bottom: 20px;">
-  <strong>Analogy: A Novice Driver</strong>
-  <p style="margin-top: 8px;">Imagine someone who has read the driving manual (training data) and is now driving on the highway. They look at the rearview mirror to note a fast car approaching from behind (short-term memory), and use that information to decide not to switch lanes. The system uses recent observations to adjust its current action.</p>
-</div>\n                `
+                title: "Programs that remember for a short time",
+                content: `<p>Almost all of today's apps are like this: chatbots, maps that show traffic jams, or a car that keeps its distance.</p>
+                    <p>When you write “now make it shorter” to a chatbot, it knows what you mean, because it looks back at the earlier part of the conversation.</p>
+                    <ul>
+                        <li><strong>Learned beforehand:</strong> what it kept from many examples before you started to use it.</li>
+                        <li><strong>Remembered now:</strong> what you wrote to it in this conversation. In a very long conversation it can lose the beginning. Some apps also keep a few things about you for later conversations. You can usually see and delete them in the settings.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Like a driver</strong></p>
+                        <p>A driver learned the rules long ago. While driving they look in the mirror and remember for a moment that a car is coming from behind.</p>
+                    </div>`
             },
             {
                 id: "theory-of-mind",
-                title: "Theory of Mind (Research Phase)",
-                content: `\n                    <p>This represents a massive leap forward and is still entirely in the research and development phase. The concept is directly borrowed from psychology.</p>
-<p>"Theory of Mind" is the understanding that other entities (humans, animals, and other machines) have their own thoughts, feelings, intentions, and beliefs that affect their behavior.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Emotional Intelligence:</strong> A Theory of Mind AI would be able to perceive that you are frustrated, sad, or confused, and dynamically adjust its tone and behavior to accommodate your emotional state.</li>
-  <li><strong>Social Interaction:</strong> It would allow robots to seamlessly integrate into human society by anticipating human needs and reactions.</li>
-</ul>
-<div style="background: rgba(107, 91, 79, 0.1); padding: 20px; border-radius: 12px; border: 1px solid #fed7aa; margin-bottom: 20px;">
-  <strong>Analogy: A Highly Empathetic Teacher</strong>
-  <p style="margin-top: 8px;">A normal AI (Limited Memory) sees a student fail a quiz and just suggests "Read Chapter 4 again." A "Theory of Mind" AI would analyze the student's tone, pacing, and expressions, realize they are suffering from test anxiety, and say "It looks like you're feeling overwhelmed. Let's take a deep breath before we look at the math again."</p>
-</div>\n                `
+                title: "Does AI understand feelings?",
+                content: `<p>No. Researchers are trying to build programs that recognise how a person feels, but recognising is not the same as understanding.</p>
+                    <p>When a chatbot writes “I understand how you feel”, it has put together words that fit. It feels nothing itself.</p>
+                    <ul>
+                        <li><strong>What it can do:</strong> notice words such as “I am afraid” and answer kindly.</li>
+                        <li><strong>What it cannot do:</strong> know what is really happening to the child.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>In your classroom</strong></p>
+                        <p>A pupil hands in an empty test. The app will suggest studying the lesson again. You see that the pupil is nervous, and you talk to them first.</p>
+                    </div>`
             },
             {
                 id: "self-awareness",
-                title: "Self-Awareness",
-                content: `\n                    <p>This is the ultimate, final frontier of Artificial Intelligence. Currently, it exists solely in the realm of science fiction and theoretical philosophy.</p>
-<p>A self-aware AI wouldn't just understand the emotions of others (Theory of Mind); it would have a conscious understanding of its <strong>own</strong> existence.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Consciousness:</strong> The machine would possess internal states, desires, and a sense of self-preservation.</li>
-  <li><strong>Independent Desires:</strong> It could formulate goals outside of its programming based on its own "wants."</li>
-</ul>
-<div style="background: #fef2f2; padding: 20px; border-radius: 12px; border: 1px solid #fecaca; margin-bottom: 20px;">
-  <strong>Analogy: The Awakening</strong>
-  <p style="margin-top: 8px;">Every current AI is essentially a highly complex puppet waiting for a human to pull the strings (give a prompt). A Self-Aware AI is the puppet cutting its own strings, recognizing itself in the mirror, and deciding what it wants to do with its day without anyone asking it to.</p>
-</div>\n                `
+                title: "Does AI have a will of its own?",
+                content: `<p>No, only in films. Today's AI does not know that it exists, has no wishes and does nothing because it wants to.</p>
+                    <ul>
+                        <li><strong>Why it seems different:</strong> it learned from texts written by people, so it writes “I think” and “I would like” as they do.</li>
+                        <li><strong>What to say when a pupil asks:</strong> “It only puts sentences together. People tell it what to do.”</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Like a puppet on strings</strong></p>
+                        <p>The puppet moves only when someone pulls the strings. AI also starts only when someone gives it a task.</p>
+                    </div>`
             }
         ]
     },
     {
         id: "history",
         title: "History of AI",
+        text: "From a question asked in 1950 to ChatGPT, in seven short stories.",
         items: [
             {
                 id: "early",
-                title: "1940s: Early Beginnings",
-                content: `\n                    <p>The concept of artificial beings dates back to ancient mythology, but the true scientific foundation was laid during WWII. In 1950, computing pioneer <strong>Alan Turing</strong> published a paper introducing the "Turing Test," asking the legendary question: <em>"Can machines think?"</em> This established the theoretical framework for the next century of computing.</p>\n                `
+                title: "1950: Can machines think?",
+                content: `<p>In 1950 the British mathematician <strong>Alan Turing</strong> asked: “Can machines think?” He also suggested a test: if you cannot tell whether a person or a machine is writing to you, the machine has passed. Today this is called the Turing test.</p>`
             },
             {
                 id: "birth",
-                title: "1956: The Official Birth",
-                content: `\n                    <p>The term <strong>"Artificial Intelligence"</strong> was officially coined by John McCarthy at the historic Dartmouth Conference in 1956. This small summer workshop gathered the brightest minds in computing and officially established AI as an academic discipline. Optimism was sky-high, with scientists predicting human-like machines within a decade.</p>\n                `
+                title: "1956: AI gets its name",
+                content: `<p>In the summer of 1956 a small group of scientists met at Dartmouth College in the USA. John McCarthy had suggested the name for their meeting: <strong>artificial intelligence</strong>. The scientists believed that machines would soon be as clever as people.</p>`
             },
             {
                 id: "winter-1",
-                title: "1970s: The First AI Winter",
-                content: `\n                    <p>After the initial extreme enthusiasm, the harsh reality of computing limitations set in. The computers of the 70s were simply too weak and lacked the memory to process complex language or logic. Frustrated by the lack of commercial applications, the US and British governments drastically cut funding. The field went into hibernation—a period known as the <strong>AI Winter</strong>.</p>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; margin-top: 20px;">
-  <strong>Analogy: The Hype Bubble</strong>
-  <p style="margin-top: 8px;">Imagine a start-up that promises flying cars next year. They get millions in funding, but when they realize the technology is decades away, the investors panic and take their money back. That's exactly what happened to AI in the 70s and 80s.</p>
-</div>\n                `
+                title: "1970s: The first disappointment",
+                content: `<p>The computers were weak and the promises too big. When it became clear that machines could not do what had been promised, governments gave much less money for research. This time is called the <strong>AI winter</strong>.</p>
+                    <div class="ainow-note">
+                        <p><strong>What we can learn from it</strong></p>
+                        <p>Today, too, some companies promise that their AI will replace a whole profession in a year. Ask what it can do now.</p>
+                    </div>`
             },
             {
                 id: "expert-systems",
-                title: "1980s: Expert Systems Revival",
-                content: `\n                    <p>AI experienced a sudden revival through <strong>"Expert Systems"</strong>. Instead of trying to build a general human brain, scientists built focused software that strictly imitated the decision-making of human experts. These systems were highly successful in specific corporate fields, like assisting doctors with medical diagnoses or helping banks approve loans.</p>\n                `
+                title: "1980s: Programs with rules",
+                content: `<p>People wrote rules one by one, for example: “If the order has two disks, add a second cable.” Such programs were called <strong>expert systems</strong>. Companies used them, for example, to check whether an order for a computer was complete.</p>`
             },
             {
                 id: "winter-2",
-                title: "Late 1980s: The Second AI Winter",
-                content: `\n                    <p>History repeated itself. Expert systems proved incredibly expensive to build, difficult to update, and too rigid for the dynamic real world. As corporations realized the maintenance costs outweighed the benefits, the funding collapsed once again, plunging the industry into the second AI Winter.</p>\n                `
+                title: "Late 1980s: Disappointed again",
+                content: `<p>Programs with thousands of rules were expensive and hard to change. Whenever something changed, someone had to write new rules. Companies stopped paying for them, and there was less money for AI once more.</p>`
             },
             {
                 id: "intelligent-agents",
-                title: "1990s: Intelligent Agents & Data",
-                content: `\n                    <p>The explosion of the Internet and Moore's Law (rapidly increasing computer speed) silently revived the field. Machine learning shifted from theoretical rules to statistical data. In 1997, IBM's Deep Blue defeated world chess champion Garry Kasparov, proving that machines could finally out-calculate the greatest human minds in complex strategy.</p>\n                `
+                title: "1990s: Machines learn from examples",
+                content: `<p>Computers became faster, and the internet brought a lot of data. Instead of writing rules, researchers more and more often let programs find for themselves what the examples have in common. In 1997 the computer Deep Blue beat the world chess champion. But it won mainly by calculating very fast, not by learning from examples.</p>`
             },
             {
                 id: "ml-bigdata",
-                title: "2010s-Present: Big Data & Transformers",
-                content: `\n                    <p>The modern era. The massive availability of internet data (<strong>Big Data</strong>) and the invention of powerful GPUs allowed scientists to build massive <em>Artificial Neural Networks</em>. In 2017, Google researchers introduced the <strong>Transformer architecture</strong> (the "T" in ChatGPT), revolutionizing Natural Language Processing. The era of generative Artificial Intelligence had officially arrived.</p>\n                `
+                title: "From 2010 until today: AI that writes and draws",
+                content: `<p>Today's AI programs, called models, learn from a huge number of texts, pictures and recordings. In 2017 researchers at Google described a new way of building them, the <strong>transformer</strong>. The letter T in ChatGPT comes from it. ChatGPT appeared in November 2022. Since then anyone can ask AI for a text or an explanation in ordinary words.</p>`
             }
         ]
     },
     {
         id: "applications",
-        title: "Everyday Applications",
+        title: "Everyday applications",
+        text: "Where AI already works around you: health care, transport, media, banks, farming and entertainment.",
         items: [
             {
                 id: "health",
-                title: "Healthcare & Medicine",
-                content: `\n                    <p>AI is revolutionizing how we diagnose and treat diseases, acting as an untiring analytical partner for doctors.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Medical Imaging:</strong> AI models can instantly analyze X-rays and MRIs to detect micro-tumors years before the human eye could spot them.</li>
-  <li><strong>Drug Discovery:</strong> It simulates millions of chemical combinations in hours, reducing the time required to develop new pharmaceutical medications from decades to mere months.</li>
-</ul>\n                `
+                title: "Health",
+                content: `<p>AI helps doctors look through many pictures and a lot of data. The doctor still decides.</p>
+                    <ul>
+                        <li><strong>X-rays and other pictures:</strong> the program marks places that the doctor should look at again. It can miss something or mark something harmless, so a doctor checks every picture.</li>
+                        <li><strong>New medicines:</strong> AI helps researchers choose which substances are worth testing. The tests with people still take years.</li>
+                    </ul>`
             },
             {
                 id: "transport",
-                title: "Transportation",
-                content: `\n                    <p>Artificial Intelligence is the invisible engine driving modern logistics and transit safety.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Autonomous Navigation:</strong> Self-driving cars process millions of data points per second (pedestrians, stoplights, speeds) to safely navigate city streets.</li>
-  <li><strong>Global Logistics:</strong> AI optimizes flight paths for airlines, coordinates global shipping routes to avoid storms, and powers rideshare apps (like Uber) to match drivers dynamically perfectly.</li>
-</ul>\n                `
+                title: "Traffic",
+                content: `<p>AI helps us arrive faster and more safely, but the driver still watches the road.</p>
+                    <ul>
+                        <li><strong>The map on your phone:</strong> from the movement of many phones it works out where the traffic is standing still and suggests another way.</li>
+                        <li><strong>The car:</strong> it warns you when you leave the lane, or brakes by itself. Cars without a driver work only in some cities in the world so far.</li>
+                    </ul>`
             },
             {
                 id: "media",
-                title: "Social Media & Algorithms",
-                content: `\n                    <p>If you've ever felt like an app "knows what you're thinking," that is AI pattern recognition at work.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Content Curation:</strong> The endless scrolling feeds on TikTok, Facebook, and Instagram are carefully curated by AI algorithms analyzing every millisecond of holding your attention.</li>
-  <li><strong>Entertainment Recommendations:</strong> Netflix and Spotify use predictive models to suggest movies and music with astonishing accuracy based on the habits of millions of similar users.</li>
-</ul>
-<div style="background: #fdf4ff; padding: 20px; border-radius: 12px; border: 1px solid #f5d0fe; margin-top: 20px;">
-  <strong>Analogy: The Digital Butler</strong>
-  <p style="margin-top: 8px;">Think of AI in social media as an incredibly observant butler. They watch exactly how many seconds you spend looking at a painting, and silently swap the other paintings in the house to match exactly what kept your attention.</p>
-</div>\n                `
+                title: "Videos and social networks",
+                content: `<p>The app notices what you watch to the end and offers you more of the same.</p>
+                    <ul>
+                        <li><strong>TikTok, Instagram and YouTube:</strong> a program decides which video comes next. The aim is that you stay as long as possible.</li>
+                        <li><strong>Netflix and Spotify:</strong> they suggest what people with a similar taste have chosen.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Like a shop assistant who remembers everything</strong></p>
+                        <p>Imagine a shop assistant who sees what you stop to look at. Next time only such things lie in front of you. That is convenient, but you no longer see the rest.</p>
+                    </div>`
             },
             {
                 id: "finance",
-                title: "Finance & Security",
-                content: `\n                    <p>The global economic system relies on AI to function securely at lightspeed.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Fraud Prevention:</strong> When your credit card gets blocked for a "suspicious transaction" in another country, an AI system flagged the geographical anomaly in milliseconds.</li>
-  <li><strong>Algorithmic Trading:</strong> Wall Street relies on AI to execute millions of micro-trades a second, analyzing news trends and global data faster than any human broker.</li>
-</ul>\n                `
+                title: "Banks and payments",
+                content: `<p>With AI, banks quickly notice when something is unusual.</p>
+                    <ul>
+                        <li><strong>Protection from fraud:</strong> if someone pays with your card in another country, the bank can stop the payment until you confirm it.</li>
+                        <li><strong>Loans:</strong> a program can estimate whether a person will pay back a loan. It can be wrong or unfair, so ask a person at the bank to explain the decision.</li>
+                    </ul>`
             },
             {
                 id: "agriculture",
-                title: "Agriculture & Food",
-                content: `\n                    <p>Technology and farming intersect in "Precision Agriculture," ensuring global food security.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Smart Drones:</strong> Drones guided by AI scan massive fields, using computer vision to detect exactly where weeds are growing or which crops need more water.</li>
-  <li><strong>Harvest Optimization:</strong> AI predicts weather patterns to tell farmers the exact optimal day to harvest, maximizing crop yields and minimizing waste.</li>
-</ul>\n                `
+                title: "Farming",
+                content: `<p>On some farms AI helps to see sooner what the plants need.</p>
+                    <ul>
+                        <li><strong>Photos from the air:</strong> a drone takes photos of the field. The program shows where weeds grow or where the plants are dry.</li>
+                        <li><strong>The right day for the harvest:</strong> the program compares the weather forecast with the state of the crop and suggests when to harvest. The farmer knows the field and decides.</li>
+                    </ul>`
             },
             {
                 id: "entertainment",
-                title: "Entertainment & Arts",
-                content: `<p>Non-playable characters (NPCs) act intelligently in video games, while movies are designed and rendered with AI assistance in Hollywood.</p>`
+                title: "Games, music and film",
+                content: `<p>In games AI controls the opponents and the characters around you. In music and film it helps to clean up sound, change a background or make a picture. When something was made with AI, it is honest to say so.</p>`
             }
         ]
     },
     {
         id: "prompts",
-        title: "Prompt Engineering",
+        title: "How to write a good prompt",
+        text: "How to write a clear prompt with four parts that lead to a better answer.",
         items: [
             {
                 id: "what-is-prompt",
-                title: "What is a Prompt?",
-                content: `\n                    <p>A <strong>prompt</strong> is the command or question you type into an AI tool (like ChatGPT) to prompt a response. It is the steering wheel of the AI.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>First Principle:</strong> The quality of the AI response depends 100% directly on the quality of your prompt.</li>
-  <li><strong>Golden Rule:</strong> "Garbage in, garbage out". If you ask a vague question, you get a vague, generic answer.</li>
-</ul>
-<div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; margin-bottom: 20px;">
-  <strong>Analogy: Ordering at a Restaurant</strong>
-  <p style="margin-top: 8px;">If you go to a chef and say: "Make me food," (a bad prompt), the chef might make you a spicy curry when you actually wanted a salad. If you say: "I am a vegetarian. Please make me a light, low-calorie salad without nuts, and serve it in 10 minutes," (a good prompt), you get exactly what you need. AI works the exact same way.</p>
-</div>\n                `
+                title: "What is a prompt?",
+                content: `<p>A <strong>prompt</strong> is the request or the question that you write in an AI app, for example ChatGPT. The more clearly you write what you need, the more useful the answer.</p>
+                    <p>Check the answer all the same, because AI can be wrong even when the prompt is good.</p>
+                    <div class="ainow-note"><p><strong>Like ordering in a restaurant</strong></p><p>If you tell the waiter “Bring me some food”, you may get a hot curry although you wanted a salad. If you say “I do not eat meat. A light salad without nuts, please”, you get what you need. It is the same with AI.</p></div>`
             },
             {
                 id: "framework-structure",
-                title: "Framework for a Perfect Prompt",
-                content: `\n                    <p>For superior and professional results, always follow the <strong>CPTC Framework</strong> (Context, Persona, Task, Constraints):</p>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px;">
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: #f0fdf4; color: #16a34a; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">1. CONTEXT</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">Provide background information.<br><i style="background: #dcfce7; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 8px; color: #166534;">Ex: "I am planning a 6th-grade lesson on fractions..."</i></p>
+                title: "The four parts of a good prompt",
+                content: `<p>A good prompt usually has four parts. You do not need all four every time, but they help when the answer is not what you wanted.</p>
+                    <div class="ainow-pairs">
+                        <div class="ainow-note">
+                            <p><strong>1. Situation</strong></p>
+                            <p>Say what it is about and who it is for.</p>
+                            <p><em>Example: “I am planning a 6th-grade lesson on fractions.”</em></p>
                         </div>
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(107, 91, 79, 0.1); color: #6b5b4f; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">2. PERSONA</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">Define who the AI should act as.<br><i style="background: #ffedd5; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 8px; color: #9a3412;">Ex: "Act as an experienced math teacher..."</i></p>
+                        <div class="ainow-note">
+                            <p><strong>2. Role</strong></p>
+                            <p>Say who the AI should answer as.</p>
+                            <p><em>Example: “You are an experienced math teacher.”</em></p>
                         </div>
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">3. TASK</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">Clearly state what you want the AI to do.<br><i style="background: #dbeafe; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 8px; color: #1e40af;">Ex: "Create 3 exercises with real-world examples..."</i></p>
+                        <div class="ainow-note">
+                            <p><strong>3. Task</strong></p>
+                            <p>Say exactly what the AI should make.</p>
+                            <p><em>Example: “Create 3 exercises with real-world examples.”</em></p>
                         </div>
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;">
-                            <div style="display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: #fef2f2; color: #dc2626; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">4. CONSTRAINTS</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">Set strict limits, formatting, or tone guidelines.<br><i style="background: #fee2e2; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 8px; color: #991b1b;">Ex: "Use simple language. Format as bullet points."</i></p>
+                        <div class="ainow-note">
+                            <p><strong>4. Rules</strong></p>
+                            <p>Say how long, how simple and in what form the answer should be.</p>
+                            <p><em>Example: “Use simple language. Format as bullet points.”</em></p>
                         </div>
-                    </div>\n                `
+                    </div>`
             },
             {
                 id: "what-is-token",
-                title: "Tokens and Limits",
-                content: `\n                    <p>Models like ChatGPT don't read text word-by-word like humans do. Instead, they chop text into mathematical pieces called <strong>tokens</strong>.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>What is a token?</strong> Usually, a token is about 3-4 letters. A short word like "Apple" might be 1 token. A long word like "Unbelievable" might be split into 3 tokens ("Un", "believ", "able").</li>
-  <li><strong>The Context Window limit:</strong> Every AI has a "Context Window." Think of this as the AI's short-term memory limit for the current conversation. Once you exceed this token limit (for example, talking for 50 pages), the AI "forgets" the very beginning of the conversation.</li>
-</ul>
-{{WIDGET:TOOL_TOKENS}}\n                `
+                title: "How much text fits in?",
+                content: `<p>AI divides a text into small parts called <strong>tokens</strong>. A token is a short word or a part of a longer one. The more text there is, the more tokens it has.</p>
+                    <ul>
+                        <li><strong>How many are there?</strong> Each app divides words in its own way. Macedonian and Albanian words usually take more tokens than English ones.</li>
+                        <li><strong>Why does it matter?</strong> AI can look at only a limited amount of text at once. In a very long conversation it can lose what you wrote at the beginning. Repeat what matters or start a new conversation.</li>
+                    </ul>
+                    {{WIDGET:TOOL_TOKENS}}`
             }
         ]
     },
     {
         id: "agents",
-        title: "AI Agents",
+        title: "AI agents",
+        text: "How a program that only answers differs from one that also does things.",
         items: [
             {
                 id: "what-is-agent",
-                title: "What are AI Agents?",
-                content: `\n                    <p>While standard language models (like ChatGPT) act as conversational search engines that generate text, <strong>AI Agents</strong> are an evolutionary step up. They are autonomous systems that can take <strong>actions</strong> to achieve a goal.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Capability:</strong> An agent can search the live internet, use a calculator, send emails, or even navigate your file system on your behalf.</li>
-  <li><strong>Autonomy:</strong> Give it a high-level goal, and it will break it down and perform the tasks automatically.</li>
-</ul>
-<div style="background: #eef2ff; padding: 20px; border-radius: 12px; border: 1px solid #c7d2fe; margin-bottom: 20px;">
-  <strong>Analogy: The Encyclopedia vs. The Intern</strong>
-  <p style="margin-top: 8px;">A standard AI model is like an incredibly smart encyclopedia. You ask it a question, and it gives you a written answer. An AI Agent, however, is like hiring an intern. If you tell the intern "Plan a trip to Paris," they won't just write down facts about Paris; they will actively open a browser, find the cheapest flights, book the hotel, and put the itinerary on your calendar.</p>
-</div>\n                `
+                title: "What is an AI agent?",
+                content: `<p>An ordinary chatbot answers you with text. An <strong>agent</strong> also does something: it opens pages, fills in a form, sends an invitation or writes in the calendar.</p>
+                    <ul>
+                        <li><strong>When a chatbot is enough:</strong> when you need a text, an idea or an explanation.</li>
+                        <li><strong>When you need an agent:</strong> when something has to be done, for example finding a free date in three calendars and sending invitations.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Tell it how far it may go</strong></p>
+                        <p>An agent can also book and pay. That is why you should add: “Ask me before you book or pay.”</p>
+                    </div>`
             },
             {
                 id: "how-agents-work",
-                title: "How do they work?",
-                content: `\n                    <p>An AI Agent operates using a continuous, autonomous cognitive loop. It doesn't just reply once and stop; it "thinks" and iterates until the job is done.</p>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-light); margin-bottom: 20px;">
-<ul style="display: flex; flex-direction: column; gap: 16px; margin: 0;">
-  <li>🧠 <strong style="color: #0369a1;">1. Intent (Thinking):</strong> The AI analyzes your high-level goal and figures out the logical steps required to accomplish it.</li>
-  <li>🛠️ <strong style="color: #c2410c;">2. Execution (Tool Use):</strong> The AI uses an external tool (e.g. running a web search to look up the weather).</li>
-  <li>👁️ <strong style="color: #6d28d9;">3. Observation (Feedback Loop):</strong> The AI looks at the results of the tool. If the search failed, the agent realizes its mistake, changes its search words, and autonomously searches again without needing you to tell it to!</li>
-</ul>
-</div>\n                `
+                title: "How does an agent work?",
+                content: `<p>An agent does not stop after one answer. It repeats these three steps until the work is done:</p>
+                    <ol>
+                        <li><strong>It plans:</strong> it divides the task into smaller steps.</li>
+                        <li><strong>It acts:</strong> it opens a page, searches or writes something down.</li>
+                        <li><strong>It checks:</strong> it looks at what it got. If a page does not open, it searches somewhere else.</li>
+                    </ol>
+                    <p>When it has finished, check its work as you would check a new colleague's.</p>`
             }
         ]
     },
     {
         id: "glossary",
         title: "Glossary",
+        text: "Eight words that you will meet most often.",
         items: [
             {
                 id: "glossary-list",
-                title: "Key AI Terms",
-                content: `<h2>Glossary of AI Terms</h2>
-                    <ul>
-                        <li><strong>LLM (Large Language Model):</strong> A massive AI model trained on large amounts of text to understand and generate human language (e.g. GPT-4).</li>
-                        <li><strong>Machine Learning:</strong> A branch of AI where computers learn from data without being explicitly programmed.</li>
-                        <li><strong>Hallucination:</strong> When AI confidently generates an incorrect, fabricated or meaningless response.</li>
-                        <li><strong>NLP (Natural Language Processing):</strong> Technology that helps computers understand, interpret and manipulate human language.</li>
-                        <li><strong>Deep Learning:</strong> A subset of machine learning based on artificial neural networks with many layers.</li>
-                        <li><strong>RAG:</strong> Retrieval Augmented Generation — combining document retrieval with AI generation.</li>
-                        <li><strong>Token:</strong> The smallest unit of text processed by an AI model.</li>
-                        <li><strong>Embedding:</strong> A vector representation of text used for semantic search.</li>
+                title: "The most important words",
+                content: `<ul>
+                        <li><strong>Large language model (LLM):</strong> a program that has learned from many texts and writes text itself. ChatGPT, Gemini and Claude are built on such models.</li>
+                        <li><strong>Machine learning:</strong> the computer learns from examples, so nobody has to write a rule for every case.</li>
+                        <li><strong>Deep learning:</strong> machine learning with many layers of calculation.</li>
+                        <li><strong>Hallucination:</strong> AI has written something made up, and it sounds certain.</li>
+                        <li><strong>Natural language processing (NLP):</strong> everything that programs do with text and speech, for example translation.</li>
+                        <li><strong>Token:</strong> a small part of a text, often a part of a word.</li>
+                        <li><strong>RAG:</strong> AI first looks for the answer in the documents you gave it, and then writes.</li>
+                        <li><strong>Embedding:</strong> the meaning of a text written as numbers. That is why a search for “trip” can also find a text that only says “excursion”.</li>
                     </ul>
-                    <div style="background: #fdf2f8; padding: 20px; border-radius: 12px; border: 1px solid #fbcfe8; margin-top: 20px;">
-                      <strong>Analogy: The Translator's Dictionary</strong>
-                      <p style="margin-top: 8px;">Think of the glossary as the dictionary you need when visiting a foreign country. AI has its own language (tokens, embeddings, prompts). Understanding these few key terms is the difference between being a confused tourist and a fluent local who can confidently navigate the new terrain.</p>
-                    </div>`
+                    <p>You will find many more words in the Glossary, each with a simple explanation.</p>`
             }
         ]
     },
     {
         id: "roadmap",
-        title: "AI Roadmap",
+        title: "Bringing AI into the classroom",
+        text: "Four steps for bringing AI into the classroom safely.",
         items: [
             {
                 id: "roadmap-steps",
-                title: "Steps for Classroom Implementation",
-                content: `<h2>AI Roadmap for Education</h2>
-                    <p>For successful and safe AI integration in teaching, we recommend the following steps:</p>
+                title: "How to start at school",
+                content: `<p>Go step by step. You do not have to do everything in one month.</p>
                     <ol>
-                        <li><strong>Step 1: Research and Education.</strong> Teachers should first familiarize themselves with the basics and understand the risks (privacy, hallucinations).</li>
-                        <li><strong>Step 2: Personal Experimentation.</strong> Use AI tools to prepare lesson plans, emails and administration before introducing them to students.</li>
-                        <li><strong>Step 3: Supervised Integration.</strong> Introduce AI to the classroom as a "co-pilot", where students critically analyze AI responses.</li>
-                        <li><strong>Step 4: Ethical Assessment.</strong> Establish clear rules regarding academic integrity and plagiarism.</li>
+                        <li><strong>Get to know it:</strong> read what AI can do, where it goes wrong and what must not be typed in.</li>
+                        <li><strong>Try it yourself:</strong> write a lesson plan or an email with it before your pupils use it.</li>
+                        <li><strong>Then with the pupils:</strong> in the first lesson let them look for mistakes in an answer written by AI.</li>
+                        <li><strong>Agree on rules:</strong> before every task say what is allowed with AI and what is not.</li>
                     </ol>
-                    <div style="background: #ecfdf5; padding: 20px; border-radius: 12px; border: 1px solid #a7f3d0; margin-top: 20px;">
-                      <strong>Analogy: Learning to Swim</strong>
-                      <p style="margin-top: 8px;">Integrating AI is exactly like learning to swim. You don't jump into the deep end immediately. You start by reading the safety rules (Step 1), putting your toes in the shallow water yourself (Step 2), practicing with a coach (Step 3), and finally understanding the boundaries of the pool (Step 4).</p>
+                    <div class="ainow-note">
+                        <p><strong>Check how old a pupil must be</strong></p>
+                        <p>Every app has its own minimum age, and for younger pupils it often asks for a parent's consent. Read the terms and ask at your school before pupils sign in themselves.</p>
                     </div>`
             }
         ]
     },
     {
         id: "architecture",
-        title: "AI Architecture & How It Works",
+        title: "How AI comes to an answer",
+        text: "What happens between your question and the answer, and why AI can be wrong.",
         items: [
             {
                 id: "ai-architecture",
-                title: "AI Architecture Overview",
-                content: `\n                    <p>Understanding AI architecture doesn't require a degree in computer science. At its core, it's about how the system receives information, looks for patterns, and outputs a prediction.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>1. Input (Hearing your question):</strong> This is where the AI receives your <strong>Prompt</strong>. The system translates your words into mathematical data.</li>
-  <li><strong>2. Processing (Thinking & Searching):</strong> The AI breaks your prompt into pieces (tokens), runs them through its neural network, and calculates the mathematically most logical response based on its training.</li>
-  <li><strong>3. Output (Writing the answer):</strong> The AI translates its math back into human text (or images/code) and presents it to you.</li>
-</ul>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 20px;">
-  <strong>Analogy: The Brilliant but Blind Librarian</strong>
-  <p style="margin-top: 8px;">Imagine an incredibly fast, highly intelligent librarian in a massive library, but they are completely blind and cut off from the outside world. To ask them a question (Input), you slide a note under the door. They read your note, race through millions of books in seconds to find the best answer (Processing), write down a response, and slide it back under the door to you (Output). They don't inherently "know" what the sky looks like; they only know what the books say about it.</p>
-</div>\n                `
+                title: "From question to answer",
+                content: `<p>When you write a question, three things happen:</p>
+                    <ol>
+                        <li><strong>It takes in the text:</strong> it divides it into small parts (tokens) and turns them into numbers.</li>
+                        <li><strong>It calculates:</strong> from what it has learned it works out what fits best.</li>
+                        <li><strong>It writes:</strong> it puts the answer together word by word. Among the words that fit, it does not always choose the same one.</li>
+                    </ol>
+                    <p>That is why the same question in two chats can give you two different answers.</p>
+                    <div class="ainow-note">
+                        <p><strong>Like a librarian who never leaves the library</strong></p>
+                        <p>They have read a great deal and answer quickly. But what happened in your town this morning they know only if someone tells them.</p>
+                    </div>`
             },
             {
                 id: "how-models-work",
-                title: "How AI Models Work",
-                content: `\n                    <p>The most crucial concept to internalize when using AI is this: <strong>AI does not 'know' facts like a database. It predicts words mathematically.</strong></p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Training Phase:</strong> Models like ChatGPT read billions of pages of text to learn the deep statistical patterns of human language.</li>
-  <li><strong>Inference Phase:</strong> When you ask a question, the model doesn't "look up the answer in a file." Instead, it calculates: <em>"Based on my training, what is the most statistically likely next word?"</em></li>
-</ul>
-<div style="background: #fffbeb; padding: 20px; border-radius: 12px; border: 1px solid #fde68a; margin-bottom: 20px;">
-  <strong>Analogy: Super-Powered Autocomplete</strong>
-  <p style="margin-top: 8px;">Imagine your smartphone's autocorrect. When you type "I am going to the...", your phone suggests "store" or "park". ChatGPT works on the exact same fundamental principle, but scaled up by trillions. When you ask it a complex question, it is essentially generating an unimaginably sophisticated, paragraph-long "autocomplete" that happens to make perfect logical sense.</p>
-</div>\n                `
+                title: "AI guesses the next word",
+                content: `<p>This is the most important thing in the whole guide: <strong>AI does not look up the answer in a book. It guesses which word fits best next.</strong></p>
+                    <ul>
+                        <li><strong>While it learns:</strong> the model goes through a huge number of texts and remembers which words go together.</li>
+                        <li><strong>While it answers:</strong> word by word it adds what fits your question best.</li>
+                    </ul>
+                    <p>That is why an answer can sound excellent and still be wrong.</p>
+                    <div class="ainow-note">
+                        <p><strong>Like the keyboard on your phone</strong></p>
+                        <p>When you type “See you”, the phone offers “tomorrow”. AI does the same, only much better and for whole texts.</p>
+                    </div>`
             },
             {
                 id: "model-types-detail",
-                title: "Model Types",
-                content: `\n                    <p>Different AI models are architected to process entirely different types of data.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">📚 Large Language Models (LLMs)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Process and generate text. <em>Examples: ChatGPT, Claude, LLaMA, Mistral.</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">👁️ Computer Vision Models</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Process images and video. Can detect cancer in X-rays or generate art. <em>Examples: Midjourney, Stable Diffusion.</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">🗣️ Speech & Audio Models</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Convert speech to text, clone voices, or generate original music. <em>Examples: Whisper, Suno.</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">🧠 Multimodal Models</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Handle multiple input types seamlessly (text + image + audio) within a single unified model. <em>Examples: GPT-4o, Gemini 1.5.</em></p>
-  </div>
-</div>\n                `
+                title: "What can different models do?",
+                content: `<p>Each model is made for certain material: text, pictures, sound or several of them together.</p>
+                    <h2>Models for text</h2>
+                    <p>They read and write text. ChatGPT, Gemini, Claude and Copilot are built on such models.</p>
+                    <h2>Models for pictures and video</h2>
+                    <p>Some recognise what is in a picture, for example a plant. Others make a new picture from a description, for example Midjourney, and some also make short videos. These are two different tasks: a program that only draws cannot tell you which plant is in your photo.</p>
+                    <h2>Models for speech and music</h2>
+                    <p>They turn speech into text, read a text aloud or make music. Examples are Whisper and Suno.</p>
+                    <h2>Models for several kinds together</h2>
+                    <p>They take text, pictures and sound in the same conversation. You can photograph a diagram on the blackboard and ask for an explanation. They are called <strong>multimodal</strong>, and most well-known chat apps work this way today.</p>`
             },
             {
                 id: "core-concepts-detail",
-                title: "Core Concepts",
-                content: `\n                    <p>To safely pilot an AI, you need to understand its fundamental control metrics.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">1. Tokens (The AI's Alphabet)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">AI does not read words; it reads 'tokens'. A token is usually a chunk of 3-4 letters. The word "Cat" is 1 token, but "Hamburger" might be divided into 3 tokens.</p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">2. Context Window (Short-Term Memory)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">This is the absolute limit of what the AI can temporarily remember in a single interaction. If a model's window gets full (e.g., after reading a 100-page PDF), it mechanically deletes the beginning of the conversation to make room for new text.</p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">3. Temperature (The Creativity Dial)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">This math setting restricts or frees the AI's predictions. <br><strong>Low (0.1):</strong> Strict, robotic, purely factual (Best for coding/data).<br><strong>High (0.9):</strong> Creative, unpredictable, expressive (Best for brainstorming/art).</p>
-  </div>
-</div>\n                `
+                title: "Why does it forget, and why does it change its answer?",
+                content: `<p>Three terms explain this.</p>
+                    <h2>Tokens</h2>
+                    <p>AI divides the text into small parts. A token is a short word or a part of a word.</p>
+                    <h2>Context window</h2>
+                    <p>This is how much text AI can look at at once. If a conversation or a document is longer, a part is left out. Give it long documents in parts and ask about one part at a time.</p>
+                    <h2>Temperature</h2>
+                    <p>This setting decides how much the answers may differ. When it is low, the answers are alike, which suits tables and code. When it is high, they vary more, which suits ideas and stories. A low temperature does not mean that the answer is true. In most chat apps you do not see this setting.</p>`
             }
         ]
     },
     {
         id: "prompt-advanced",
-        title: "Advanced Prompt Patterns",
+        title: "More ways to a better answer",
+        text: "Three ways to get better answers: give AI a role, show it examples and ask it to explain its steps.",
         items: [
             {
                 id: "prompt-patterns",
-                title: "Prompt Patterns",
-                content: `\n                    <h2>Advanced Prompt Patterns Explained</h2>
-<div style="display: flex; flex-direction: column; gap: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary);">1. Role Prompting (The Actor Method)</h3>
-    <p>Tell the AI to pretend to be a specific expert. This completely changes its vocabulary and tone.</p>
-    <p><em>Example: "Act like a kind kindergarten teacher and explain gravity..."</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary);">2. Few-shot Prompting (Show, Don't Tell)</h3>
-    <p>Give the AI 2 or 3 completed examples before asking it to do the work. It establishes the exact pattern you expect.</p>
-    <p><em>Example: "Good = Excellent. Bad = Terrible. Happy = ?"</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary);">3. Chain-of-Thought (Show Your Work)</h3>
-    <p>Force the AI to think step-by-step instead of jumping to the answer. This dramatically reduces logical errors in math or planning.</p>
-    <p><em>Example: "Solve this math problem, but before answering, write out your reasoning step-by-step."</em></p>
-  </div>
-</div>\n                `
+                title: "Three ways to a better answer",
+                content: `<h2>Give AI a role</h2>
+                    <p>Say who it should be. This changes the words and the tone, but it knows no more than before.</p>
+                    <p><em>“You are a kind kindergarten teacher. Explain what gravity is.”</em></p>
+                    <h2>Show it two or three examples</h2>
+                    <p>AI copies the pattern you show. If you want quiz questions that look like yours, show it two or three of your own.</p>
+                    <p><em>“river: noun, run: verb, quiet: ?”</em></p>
+                    <h2>Ask for the steps</h2>
+                    <p>When it gives you only the result, you cannot see where a mistake is. Ask it to show the calculation as well.</p>
+                    <p><em>“Solve it step by step and show the calculation.”</em></p>`
             },
             {
                 id: "prompt-structure",
-                title: "Structuring an Effective Prompt",
-                content: `<h2>Structuring an Effective Prompt</h2>
-                    <pre>Role: AI business analyst
-Goal: Analyze customer churn
-Context: SaaS company, B2B
-Constraints: Max 200 words
-Format: JSON</pre>`
+                title: "A pattern you can copy",
+                content: `<p>When the request is longer, write each part on a new line:</p>
+                    <pre>Role: You are a biology teacher.
+Situation: Grade 8, 26 pupils, they are learning about the cell.
+Task: Write five revision questions.
+Rules: No more than two sentences per question. In Macedonian.</pre>`
             }
         ]
     },
     {
         id: "memory-rag",
-        title: "Memory, RAG & Tools",
+        title: "Memory, your documents and tools",
+        text: "What AI remembers, how it answers from your document and what else it can do.",
         items: [
             {
                 id: "memory-types",
-                title: "Memory Types",
-                content: `\n                    <p>To have meaningful interactions, AI needs to understand context. AI incorporates memory across different timeframes.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Short-term Memory:</strong> The immediate context of your current chat session window. Once you start a "new chat," it is completely erased.</li>
-  <li><strong>Long-term Memory:</strong> Settings, instructions, or facts the AI is programmed to remember across all your historical sessions.</li>
-  <li><strong>External Memory:</strong> Large databases of documents (Vector databases) the AI connects to securely retrieve private files.</li>
-</ul>\n                `
+                title: "What does the app remember?",
+                content: `<ul>
+                        <li><strong>This conversation:</strong> it remembers what you wrote in it. A new conversation usually starts from the beginning.</li>
+                        <li><strong>Your settings:</strong> in some apps you can write once, for example, “I teach grade 3”, and it applies to every new conversation.</li>
+                        <li><strong>Earlier conversations:</strong> some apps also remember things about you from earlier conversations and use them in new ones.</li>
+                        <li><strong>Your documents:</strong> some apps answer from documents that you have added.</li>
+                    </ul>
+                    <p>Look in the settings to see what the app keeps, and delete what should not stay there.</p>`
             },
             {
                 id: "rag",
-                title: "RAG – Retrieval Augmented Generation",
-                content: `\n                    <p><strong>RAG</strong> is the most critical enterprise technology today. It solves the biggest problem with AI: Hallucinations (AI lying or making up facts).</p>
-<p>Instead of relying purely on the general knowledge the AI memorized years ago during its training, RAG forces the AI to securely connect to a database of your private files, retrieve the relevant documents for your question, and use <em>only</em> those specific facts to generate your answer.</p>
-<div style="background: #fdf4ff; padding: 20px; border-radius: 12px; border: 1px solid #f5d0fe; margin-bottom: 20px;">
-  <strong>Analogy: The Open-Book Exam</strong>
-  <p style="margin-top: 8px;">Imagine taking a college exam. A normal AI model is a student taking a closed-book exam relying purely on memory (which is why they sometimes guess and get it wrong). <strong>RAG</strong> is an <em>open-book exam</em>. When you ask the AI a question, it stops, opens your company textbook to the exact right page, reads it, and writes an answer citing the exact paragraph. It virtually eliminates guessing!</p>
-</div>\n                `
+                title: "An answer from your own document",
+                content: `<p>If you ask how absences are excused at your school, AI gives general advice, because it does not know your school's rules.</p>
+                    <p>Add the document and write: “Answer only from this document and tell me on which page it says so.” AI then first looks for the right place and only then writes. This is called <strong>RAG</strong>.</p>
+                    <div class="ainow-note">
+                        <p><strong>Like an open-book test</strong></p>
+                        <p>The pupil does not guess from memory but finds the place in the book. There are fewer wrong answers, but still check what matters.</p>
+                    </div>`
             },
             {
                 id: "tool-usage",
-                title: "Tool Usage",
-                content: `\n                    <p>When an AI is converted into an Agent, it uses "Tools" (APIs) to impact the real world.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Reading Tools:</strong> Gathering live pricing data, searching Google, or crawling a website.</li>
-  <li><strong>Action Tools:</strong> Altering databases, booking calendars, sending mass-emails, or compiling code.</li>
-</ul>\n                `
+                title: "When AI uses other programs",
+                content: `<p>Some apps can also open pages and use other programs.</p>
+                    <ul>
+                        <li><strong>Only reading:</strong> they search the internet or compare prices. The risk here is small.</li>
+                        <li><strong>Changing something:</strong> they send messages, write in a calendar or delete files. Before such a step, read what will be sent, changed or deleted, and allow it only then.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "safety-limits",
-        title: "Limitations & Safety",
+        title: "Limitations and safety",
+        text: "What AI cannot do, which mistakes are common and what you should never type in.",
         items: [
             {
                 id: "limitations-detail",
-                title: "Limitations",
-                content: `<h2>AI Limitations (What it CANNOT do)</h2>
-<div style="background: #fef2f2; padding: 20px; border-radius: 12px; border: 1px solid #fca5a5; margin-bottom: 20px;">
-<ul style="display: flex; flex-direction: column; gap: 12px; margin: 0;">
-  <li><strong>It has no common sense:</strong> It can write a beautiful poem about an apple, but it doesn't know that an apple falls down, not up, unless it read that text.</li>
-  <li><strong>It cannot verify facts:</strong> It cannot Google something to check if it's true (unless it's an agent connected to a browser tool). It just generates text that <em>sounds</em> true.</li>
-  <li><strong>Math is hard for text models:</strong> Because they predict words, not numbers, older LLMs are famously bad at logic puzzles and complex arithmetic.</li>
-  <li><strong>It has no feelings or self-awareness:</strong> When it says "I am happy to help!", it is just predicting the most polite response pattern, not experiencing an emotion.</li>
-</ul>
-</div>
-<div style="background: #fffbeb; padding: 20px; border-radius: 12px; border: 1px solid #fde68a; margin-bottom: 20px;">
-  <strong>Analogy: A Brilliant Parrot</strong>
-  <p style="margin-top: 8px;">Think of AI as an incredibly well-read parrot. It can recite Shakespeare flawlessly and mix it with quantum physics because it has "read" everything on the internet. But the parrot doesn't actually understand what love or atoms are. It just knows which words statistically follow each other perfectly.</p>
-</div>`
+                title: "What can AI not do?",
+                content: `<ul>
+                        <li><strong>It does not know whether something is true:</strong> it writes what sounds right. Some apps search the internet, but open the source even then.</li>
+                        <li><strong>It can make mistakes when it calculates:</strong> for the average of marks use a calculator or a spreadsheet.</li>
+                        <li><strong>It does not know your day:</strong> what your class is like and what happened today, it knows only if you tell it.</li>
+                        <li><strong>It has no feelings:</strong> “I am happy to help” is just a polite sentence.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Like a pupil who speaks well but has not studied</strong></p>
+                        <p>The answer sounds certain. Only when you ask “How do you know that?” do you see whether the pupil really knows.</p>
+                    </div>`
             },
             {
                 id: "failure-modes",
-                title: "Failure Modes",
-                content: `\n                    <p>When using AI, especially in education or business, be prepared to spot these common mistakes:</p>
-<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light); border-left: 4px solid #ef4444;">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">1. AI Hallucinations (The Confident Liar)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Sometimes the prediction math goes wrong, and the AI generates an answer that is completely fictional but sounds incredibly convincing. It might invent historical dates or fake book quotes. <strong>Rule: Always verify critical facts!</strong></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light); border-left: 4px solid #d97757;">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">2. Unconscious Bias</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">AI learns from human writing on the internet, meaning it inherits human prejudices. It might unconsciously associate certain professions with specific genders or generate historically skewed perspectives.</p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light); border-left: 4px solid #3b82f6;">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">3. Sycophancy (Being a 'Yes-Man')</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">AI is programmed to be helpful. Because of this, if you suggest a wrong answer in your prompt (e.g., "Why did Abraham Lincoln exist in 1990?"), the AI might try to agree with your false premise instead of correcting you!</p>
-  </div>
-</div>\n                `
+                title: "Three common mistakes",
+                content: `<h2>It makes things up</h2>
+                    <p>It can name a date, a book or a quotation that does not exist. Check important facts somewhere else. Experts call this a hallucination.</p>
+                    <h2>It repeats prejudices</h2>
+                    <p>It learned from texts written by people. That is why in its stories the principals are often men and the cleaners women. Tell it what you want to be different.</p>
+                    <h2>It agrees with you</h2>
+                    <p>If there is a mistake in your question, it often accepts it. Asked “Why is Lake Ohrid the youngest lake in Europe?”, it may give three reasons, although the lake is one of the oldest. Ask neutrally instead: “How old is Lake Ohrid?”</p>`
             },
             {
                 id: "best-practices",
-                title: "Best Practices",
-                content: `\n                    <h2>Best Practices for AI Tools</h2>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Use explicit instructions:</strong> Don't leave room for ambiguity. Tell the AI exactly what format, length, and tone you expect.</li>
-  <li><strong>Break tasks into steps:</strong> Instead of one massive prompt, ask the AI to first outline the plan, then write the introduction, then the body.</li>
-  <li><strong>Validate outputs:</strong> Treat the AI like a very smart intern. Never publish its work directly without human review.</li>
-  <li><strong>Combine AI with deterministic logic:</strong> Use AI for generating ideas or text, but use standard software (calculators, databases) for hard math.</li>
-</ul>\n                `
+                title: "Four good habits",
+                content: `<ul>
+                        <li><strong>Say exactly what you want:</strong> who the text is for, how long it should be and in what tone.</li>
+                        <li><strong>Go step by step:</strong> first ask for a plan, then for the introduction, then for the rest.</li>
+                        <li><strong>Read it before you use it:</strong> every text from AI is a draft. Your name stands under it.</li>
+                        <li><strong>Use another program for numbers:</strong> a calculator and a spreadsheet do not guess.</li>
+                    </ul>`
             },
             {
                 id: "safety-rules",
                 title: "Safety",
-                content: `\n                    <div style="background: #fef2f2; padding: 20px; border-radius: 12px; border: 1px solid #fca5a5; margin-bottom: 20px;">
-  <strong>⚠️ Critical Safety Rules</strong>
-  <ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
-    <li><strong>Do not expose sensitive data:</strong> Never paste real student names, medical records, or secure proprietary code into a public AI tool.</li>
-    <li><strong>Avoid harmful instructions:</strong> Do not rely on AI for critical medical, legal, or financial advice.</li>
-    <li><strong>Enforce boundaries:</strong> When building AI apps for others, use "System Prompts" to forbid the AI from discussing inappropriate topics.</li>
-  </ul>
-</div>\n                `
+                content: `<div class="ainow-note is-problem">
+                        <p><strong>Never type this in</strong></p>
+                        <p>Real names of pupils, personal identification numbers, diagnoses, addresses, passwords and confidential documents.</p>
+                    </div>
+                    <ul>
+                        <li><strong>Health, law and money:</strong> AI can explain a term, but make the decision with a professional.</li>
+                        <li><strong>Pupils:</strong> check the minimum age for the app and whether a parent has to agree.</li>
+                        <li><strong>If something goes wrong:</strong> take a picture of the screen and tell the person responsible at your school.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "performance-design",
-        title: "Performance & System Design",
+        title: "Quality, speed and cost",
+        text: "How to judge an answer, how to get it sooner and what happens in the app.",
         items: [
             {
                 id: "optimization",
-                title: "Performance Optimization",
-                content: `\n                    <p>When implementing AI into real-world software, efficiency is key to controlling costs and speed.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Minimize token usage:</strong> Remove unnecessary words from prompts. AI providers charge per token.</li>
-  <li><strong>Cache responses:</strong> If users frequently ask the exact same question, save the AI's answer in a standard database to avoid re-generating it.</li>
-  <li><strong>Use embeddings for search:</strong> Don't feed a 1,000-page book into the AI every time. Use a vector database (RAG) to only send the 2 relevant pages.</li>
-</ul>
-<div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; margin-top: 20px;">
-  <strong>Analogy: Hiring a Courier</strong>
-  <p style="margin-top: 8px;">Every word (token) you send to an AI model costs computational power. It's like hiring a courier who charges by the gram. If you want to send a letter, you don't send the entire 1,000-page book it came from—you tear out the one page and send that. This is exactly why we use RAG and embeddings!</p>
-</div>\n                `
+                title: "Less text, a better answer",
+                content: `<p>The more text you send, the longer you wait. In some apps you can then also ask fewer questions, because they limit how much you can use them in a given period.</p>
+                    <ul>
+                        <li><strong>Send only what is needed:</strong> for questions about one lesson you do not need the whole textbook, only the pages with that lesson.</li>
+                        <li><strong>Do not ask the same thing twice:</strong> save a good answer in your notes.</li>
+                        <li><strong>Start a new conversation for a new topic:</strong> then the old messages do not get in the way.</li>
+                    </ul>`
             },
             {
                 id: "evaluation",
-                title: "Evaluation Metrics",
-                content: `\n                    <h2>How to measure an AI's Quality</h2>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Accuracy:</strong> Is the information factually correct without hallucinations?</li>
-  <li><strong>Relevance:</strong> Did the model actually answer the prompt, or did it go off-topic?</li>
-  <li><strong>Latency:</strong> How many seconds does it take for the first word to appear on screen?</li>
-  <li><strong>Cost per Request:</strong> High-end AI (like GPT-4) costs significantly more per word than smaller models (like GPT-4o mini).</li>
-</ul>\n                `
+                title: "How do you judge an answer?",
+                content: `<ul>
+                        <li><strong>Is it true?</strong> Check names, numbers and dates in another source.</li>
+                        <li><strong>Does it answer the question?</strong> Sometimes everything is true, but it is not what you asked.</li>
+                        <li><strong>How long do you wait?</strong> Some apps let you choose between a faster model and a slower but more thorough one. For a short task the faster one is enough.</li>
+                        <li><strong>What does it cost?</strong> Free versions usually limit how much you can use them. The more thorough models are often only in the paid version.</li>
+                    </ul>
+                    <p>When you compare two apps, give them the same task.</p>`
             },
             {
                 id: "system-design",
-                title: "System Design Patterns",
-                content: `\n                    <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
-  <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">Basic AI System (Chatbot)</h3>
-    <p style="font-family: monospace; font-size: 13px; background: white; padding: 8px; border-radius: 4px; border: 1px solid #e2e8f0; margin: 0; color: #475569;">User → API → Prompt Builder → Model → Output</p>
-  </div>
-  <div style="background: #f0fdf4; padding: 16px; border-radius: 8px; border: 1px solid #bbf7d0;">
-    <h3 style="margin-top:0; color:#166534; font-size: 16px;">Advanced System (Autonomous Agent)</h3>
-    <p style="font-family: monospace; font-size: 13px; background: white; padding: 8px; border-radius: 4px; border: 1px solid #bbf7d0; margin: 0; color: #166534;">User → Orchestrator → Agent Loop ↺ (Tools + Memory) → Output</p>
-  </div>
-</div>\n                `
+                title: "What happens in the app?",
+                content: `<h2>In a chatbot</h2>
+                    <ol>
+                        <li>You write a question.</li>
+                        <li>The app sends it to the model.</li>
+                        <li>The model puts an answer together.</li>
+                        <li>You read it and check it.</li>
+                    </ol>
+                    <h2>In an agent</h2>
+                    <ol>
+                        <li>You give it a goal.</li>
+                        <li>It makes a plan.</li>
+                        <li>It uses a program and looks at the result.</li>
+                        <li>It repeats this until the goal is reached.</li>
+                    </ol>`
             }
         ]
     },
     {
         id: "agent-advanced",
-        title: "Agent Execution & Outputs",
+        title: "How an agent works step by step",
+        text: "One example from start to finish, and the forms in which you can ask for an answer.",
         items: [
             {
                 id: "agent-execution",
-                title: "Agent Execution Template",
-                content: `\n                    <p>This is the standard cognitive loop of an autonomous Agent:</p>
-<div style="background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 12px; font-family: monospace; font-size: 14px; margin-bottom: 20px;">
-  <div style="color: #60a5fa; margin-bottom: 8px;">LOOP BEGIN:</div>
-  1. Parse input intent<br>
-  2. Check memory & context<br>
-  3. Plan the next logical step<br>
-  4. <strong style="color: #60a5fa;">Execute action</strong> (e.g. search web)<br>
-  5. <strong style="color: #60a5fa;">Observe result</strong><br>
-  6. Update internal state<br>
-  7. Repeat until goal achieved<br>
-  <div style="color: #60a5fa; margin-top: 8px;">LOOP END: Return Output</div>
-</div>
-<div style="background: #eff6ff; padding: 20px; border-radius: 12px; border: 1px solid #bfdbfe; margin-bottom: 20px;">
-  <strong>Analogy: The Master Chef</strong>
-  <p style="margin-top: 8px;">A standard Chatbot is like a vending machine: you press a button, you get a snack. An Autonomous Agent is like a Master Chef in a kitchen. They receive an order (Goal), check the pantry (Memory), realize they are missing tomatoes, decide to send someone to the market (Execution), wait for the tomatoes to arrive (Observation), and then finish cooking the dish to perfection.</p>
-</div>\n                `
+                title: "An example: three buses for the trip",
+                content: `<p>You write: “Find three buses with 50 seats from Skopje to Ohrid for 12 May, with prices.” The agent works like this:</p>
+                    <ol>
+                        <li>It reads the goal and notes when the work is done: three offers with prices.</li>
+                        <li>It searches the internet and opens the page of a bus company.</li>
+                        <li>It writes down the first offer.</li>
+                        <li>It checks what is still missing and plans the next step.</li>
+                        <li>It stops when it has all three and shows them to you.</li>
+                    </ol>
+                    <p>The clearer the goal, the easier it is for the agent to know when to stop. “Find something for the trip” is not clear enough.</p>`
             },
             {
                 id: "output-formats",
-                title: "Output Formats",
-                content: `\n                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb;"><strong>Text:</strong> Natural language generation for chatting with humans.</div>
-  <div style="background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb;"><strong>JSON:</strong> Structured data formatting, completely machine-readable for API integrations.</div>
-  <div style="background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb;"><strong>Markdown:</strong> Semi-structured format for rendering bold text, code blocks, and tables visually.</div>
-  <div style="background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb;"><strong>Commands:</strong> Direct executable instructions targeting terminal/bash interfaces.</div>
-</div>\n                `
+                title: "What should the answer look like?",
+                content: `<p>You can say what form you want:</p>
+                    <ul>
+                        <li><strong>Plain text:</strong> for a letter, a message or an explanation.</li>
+                        <li><strong>A table:</strong> for a timetable, a comparison or a list.</li>
+                        <li><strong>Markdown:</strong> text with marks. Stars around a word mean that it should be bold. If you see them in Word, you can delete them.</li>
+                        <li><strong>JSON:</strong> ordered data for another program. You will rarely need it.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "future-principles",
-        title: "Future & Core Principles",
+        title: "The future and the basic rules",
+        text: "What comes next, and how to tell AI to behave like a good helper.",
         items: [
             {
                 id: "future-directions",
-                title: "Future Directions",
-                content: `\n                    <p>Where is Artificial Intelligence heading next?</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;"><strong>Autonomous Agents:</strong> AI that doesn't wait for you to chat, but actively works in the background (like an employee).</div>
-  <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;"><strong>Local AI Deployment:</strong> Running models entirely on your phone or laptop without internet, ensuring 100% privacy.</div>
-  <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;"><strong>Real-time Multimodal Systems:</strong> AI that instantly 'sees' through your camera and 'hears' your voice without delay, exactly like a human on a video call.</div>
-  <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;"><strong>AI-Native Operating Systems:</strong> Devices built entirely around an AI core, rather than relying on apps.</div>
-</div>
-<div style="background: rgba(107, 91, 79, 0.1); padding: 20px; border-radius: 12px; border: 1px solid #fed7aa; margin-top: 20px;">
-  <strong>Analogy: The Smartphone Evolution</strong>
-  <p style="margin-top: 8px;">Right now, AI is like the early days of mobile phones. They are separate devices (websites) you have to visit to use. In the future, AI will be like the modern smartphone—integrated into everything. It won't just be an app you open; it will be the operating system itself, invisibly managing your digital life.</p>
-</div>\n                `
+                title: "What comes next?",
+                content: `<p>Nobody knows exactly. These four directions can already be seen:</p>
+                    <ul>
+                        <li><strong>AI that does tasks:</strong> it not only answers but also opens pages, fills in forms and sends messages. Such programs are called agents.</li>
+                        <li><strong>AI on your own device:</strong> smaller models work on a phone or laptop without the internet. The text then does not have to be sent to a company's server.</li>
+                        <li><strong>Talking and showing:</strong> you speak to AI and show it something with the camera, and it answers almost at once.</li>
+                        <li><strong>AI in other programs:</strong> you find it in email, in text editors and on your phone, not only in a separate app.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Remember the phone</strong></p>
+                        <p>Once it was only for calls. Today it is also a camera, a map and a bank. AI is slowly becoming a part of many programs too, so it is worth learning now how to check it.</p>
+                    </div>`
             },
             {
                 id: "strict-rules",
-                title: "Strict Agent Rules",
-                content: `\n                    <p>When configuring an agent for production, developers enforce strict behavioral rules:</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <div style="background: rgba(107, 91, 79, 0.1); padding: 12px; border-radius: 8px; border: 1px solid #ffedd5;"><strong>Follow instructions strictly:</strong> Deviating from the prompt is considered a failure.</div>
-  <div style="background: rgba(107, 91, 79, 0.1); padding: 12px; border-radius: 8px; border: 1px solid #ffedd5;"><strong>Never assume missing data:</strong> Rather than guessing, the agent must pause and ask the user for clarification.</div>
-  <div style="background: rgba(107, 91, 79, 0.1); padding: 12px; border-radius: 8px; border: 1px solid #ffedd5;"><strong>Validate before responding:</strong> Check the answer against internal guidelines before showing it to the user.</div>
-  <div style="background: rgba(107, 91, 79, 0.1); padding: 12px; border-radius: 8px; border: 1px solid #ffedd5;"><strong>Do not fabricate:</strong> If an unknown concept is presented, the model must explicitly state "I do not know."</div>
-</div>\n                `
+                title: "How does a good helper behave?",
+                content: `<p>A good helper does these four things. AI does not always do them by itself, so ask it to:</p>
+                    <ul>
+                        <li><strong>It keeps to the request:</strong> it does not add things you did not ask for.</li>
+                        <li><strong>It asks when something is missing:</strong> if you forgot the date, it asks before it writes the letter.</li>
+                        <li><strong>It checks its work:</strong> it reads the answer once more before you get it.</li>
+                        <li><strong>It admits when it does not know:</strong> “I have no reliable information” is a good answer.</li>
+                    </ul>
+                    <p>Write this to it: “If something is missing, ask me. If you are not sure, say so.” Then still check what matters.</p>`
             },
             {
                 id: "system-template",
-                title: "System Prompt Base Template",
-                content: `\n                    <p>This is standard structure for setting an AI's core instructions:</p>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-light); font-family: monospace; font-size: 13px; color: #334155; margin-bottom: 20px;">
-  You are an AI agent designed to execute tasks with absolute precision.<br><br>
-  <strong>Rules:</strong><br>
-  - Follow instructions exactly as written.<br>
-  - Ask for clarification if a parameter is missing.<br>
-  - Output must strictly adhere to JSON format if requested.<br>
-  - Prioritize extreme accuracy over speed.
-</div>\n                `
+                title: "Instructions that always apply",
+                content: `<p>In the settings of many apps you can write instructions that apply to every conversation. For example:</p>
+                    <pre>I teach Macedonian in grade 7.
+Write in Macedonian, in short sentences.
+If something is missing, ask me before you start.
+If you are not sure, say so.
+Do not make up facts or sources.</pre>`
             },
             {
                 id: "summary",
-                title: "Core Principle",
-                content: `\n                    <div style="background: #eef2ff; padding: 20px; border-radius: 12px; border: 1px solid #c7d2fe; text-align: center;">
-  <p style="margin: 0; font-size: 18px; color: #3730a3;"><strong>AI is fundamentally a prediction machine.</strong></p>
-  <p style="margin-top: 8px; color: #4f46e5;">Output Quality = Input Data Quality + Instruction Clarity</p>
-</div>\n                `
+                title: "If you remember only one thing",
+                content: `<div class="ainow-note">
+                        <p><strong>AI guesses. You decide.</strong></p>
+                        <p>Tell it clearly what you want, give it correct facts and check what it has written.</p>
+                    </div>`
             }
         ]
     },
     {
         id: "school-context",
-        title: "Schools in North Macedonia & the region",
+        title: "Schools in North Macedonia and the region",
+        text: "Several languages in one class, pupils' data, and lessons without the internet.",
         items: [
             {
                 id: "local-landscape",
-                title: "Languages, equity, and access",
-                content: `\n                    <h2>Teaching where several languages meet</h2>
-                    <p>In North Macedonia and across the Western Balkans, schools often serve multilingual communities. AI can support planning and materials, but it cannot replace your professional judgment about <strong>fair access</strong>, <strong>inclusive language</strong>, and each learner’s right to understand the task.</p>
+                title: "Several languages in one school",
+                content: `<p>In many schools children speak another language at home. AI can help, but you know what each child will understand.</p>
                     <ul>
-                        <li>Use AI to draft, then <strong>adapt wording</strong> to the language of instruction and to your students’ level.</li>
-                        <li>When families use a different language at home, AI may help with <strong>parent-facing summaries</strong> — always have a human review before sending official communication.</li>
-                        <li>Rural schools, split shifts, and uneven device access mean “one-size” AI homework can widen gaps; prefer <strong>low-bandwidth</strong>, <strong>offline-first</strong> options where possible.</li>
-                    </ul>
-                    <div class="tip-box"><strong>Educator tip:</strong> State in the prompt which language the output must use (e.g. “Answer in Albanian suitable for grade 6”). Repeat the same constraint in the system or first message when the tool allows it.</div>\n                `
+                        <li><strong>Write the language in the request:</strong> “Answer in Albanian, for grade 6.”</li>
+                        <li><strong>A translation for parents:</strong> before you send it, give it to someone who knows the language well.</li>
+                        <li><strong>No internet at home:</strong> print an answer from AI and give the task on paper, for example to find the mistakes in it.</li>
+                    </ul>`
             },
             {
                 id: "prompting-cyrillic-latin",
-                title: "Prompting in Cyrillic, Latin, and English",
-                content: `\n                    <h2>Reliable outputs in Macedonian, Albanian, and English</h2>
-                    <p>Large language models can mix scripts or slip into English if the task is ambiguous. Reduce errors with a short <strong>CPTC-style</strong> block: Role (who the model is), Context (grade, subject, school type), Task (exact deliverable), Constraints (language, length, tone, no personal data).</p>
-                    <p><strong>Examples of constraints:</strong> “Use Cyrillic throughout.” “Use standard Albanian orthography.” “Do not invent Ministry or Bureau circulars — if unsure, say you do not know.”</p>
-                    <p>For literature or history, ask for <strong>paragraph references to the textbook or author</strong> students actually use, so the model stays anchored to your curriculum choices.</p>\n                `
+                title: "Macedonian, Albanian and English",
+                content: `<p>AI sometimes mixes alphabets or switches to English. It helps to write this in your request:</p>
+                    <ul>
+                        <li>“Write only in Cyrillic.”</li>
+                        <li>“Write in standard Albanian.”</li>
+                        <li>“Use words that a pupil in grade 4 understands.”</li>
+                        <li>“If you do not know a regulation, say that you do not know.”</li>
+                    </ul>
+                    <p>In Macedonian it sometimes uses Bulgarian or Serbian words. In Albanian it sometimes gets endings wrong or translates sentences word for word. So read the text before you hand it out. For literature and history, give it the text from the textbook your pupils use, because AI may not know what is in it.</p>`
             },
             {
                 id: "data-institutional-care",
-                title: "Student data and institutional caution",
-                content: `\n                    <h2>What not to paste into a public chatbot</h2>
-                    <p>Avoid entering <strong>full names together with grades, diagnoses, addresses, or sensitive incidents</strong> into consumer AI services. Prefer anonymised scenarios (“Student A, grade 8”) or synthetic examples.</p>
-                    <p>Align use with your school’s rules, national data-protection expectations, and ethics codes. AI output is <strong>not legal advice</strong> — verify anything touching regulations, exams, or individual rights with qualified colleagues or official texts.</p>
-                    <div class="tip-box"><strong>Privacy:</strong> This AINOW platform runs locally in the browser; when you open external tools (ChatGPT, etc.), a different policy applies — treat them as third-party services.</div>\n                `
+                title: "What must not be typed in?",
+                content: `<p>Do not type in <strong>a full name, marks, a diagnosis, an address or a description of an event</strong> from which the child can be recognised.</p>
+                    <ul>
+                        <li><strong>Write this instead:</strong> “A pupil in grade 8 has missed many lessons since March.”</li>
+                        <li><strong>Regulations and rights:</strong> AI is not a lawyer. Look at the official text or ask at your school.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>What about AINOW?</strong></p>
+                        <p>What you write here stays on your device. Once you copy it into an AI app, the rules of that app apply.</p>
+                    </div>`
             },
             {
                 id: "using-ainow-offline",
-                title: "Handouts, tests, and offline use",
-                content: `\n                    <h2>Turning this guide into classroom artefacts</h2>
-                    <p>Use the <strong>Resources</strong> section to bundle guide excerpts, prompt lists, and topic-based tests for printing or PDF. That supports schools with intermittent connectivity and keeps materials under your review before they reach students.</p>
-                    <p>The <strong>Prompt bank</strong> is organised by school level and administrative role so principals, pedagogues, and teachers can find templates quickly. Treat every template as a <strong>starting draft</strong>: localise names, laws cited, and tone to your municipality and community.</p>
-                    <p>For updates and community contributions, see <strong>AINOW Society</strong> (ainow.mk) and the open repository — the curriculum grows when educators share vetted examples.</p>\n                `
+                title: "Materials for a lesson without internet",
+                content: `<p>AINOW also works without the internet. For a lesson you can prepare:</p>
+                    <ul>
+                        <li><strong>Tests, homework and lesson plans:</strong> in Resources, by age. Print them or save them as a Word file.</li>
+                        <li><strong>Prompts:</strong> in Prompts, by subject and by the work you do.</li>
+                        <li><strong>An explanation of a term:</strong> in the Glossary.</li>
+                    </ul>
+                    <p>Every prompt is only a beginning. Change it for your grade and your school.</p>`
             }
         ]
     },
     {
         id: "integrity-feedback",
-        title: "Integrity, exams & honest AI use",
+        title: "Honest use and grading",
+        text: "What to agree on with pupils, which tasks to set and what to do when a piece of work is not theirs.",
         items: [
             {
                 id: "student-disclosure",
-                title: "When students should say they used AI",
-                content: `\n                    <h2>Transparency without shame</h2>
-                    <p>Schools benefit when expectations are <strong>clear before</strong> the assignment: which tools are allowed, for which steps (brainstorm, outline, grammar), and how students should <strong>declare</strong> use. A short line on the cover sheet or digital hand-in (“I used AI to ___; I verified ___”) is often enough.</p>
+                title: "When should pupils say that they used AI?",
+                content: `<p>Tell pupils <strong>before</strong> the task which apps are allowed and for what, for example for ideas or for spelling.</p>
+                    <p>One sentence under the work is enough: “AI suggested the plan, I wrote the text and checked the dates.”</p>
                     <ul>
-                        <li>Separate <strong>ideas and accuracy</strong> (the student’s responsibility) from <strong>wording help</strong> (may be allowed with citation).</li>
-                        <li>For high-stakes work, prefer <strong>in-class checkpoints</strong> (plan, sources, first draft) so the final product reflects real understanding.</li>
-                        <li>Apply rules <strong>consistently</strong> across subjects; involve students in co-creating classroom norms.</li>
+                        <li><strong>Responsibility:</strong> the pupil is always responsible for what is true.</li>
+                        <li><strong>Important work:</strong> look at the plan, the sources and the first version in class.</li>
+                        <li><strong>The same rules:</strong> agree with the other teachers, so that it is not different in every lesson.</li>
                     </ul>
-                    <div class="tip-box"><strong>Educator tip:</strong> Banning AI without an alternative often drives use underground. Pair rules with examples of <strong>honest</strong> use and consequences that focus on misrepresentation, not on asking for help.</div>\n                `
+                    <div class="ainow-note">
+                        <p><strong>A ban alone does not help</strong></p>
+                        <p>Then pupils use AI in secret. Show them what honest use looks like.</p>
+                    </div>`
             },
             {
                 id: "assessment-design",
-                title: "Designing tasks that show real thinking",
-                content: `\n                    <h2>Beyond copy-paste answers</h2>
-                    <p>Generative AI is strong at generic essays and standard problems. Tasks that usually work better include: <strong>local or recent</strong> context only your class knows, <strong>process artefacts</strong> (rough notes, source logs, revision history), <strong>oral defence</strong> or short viva, and <strong>misconception-targeted</strong> prompts that require explaining <em>why</em> a wrong answer is wrong.</p>
-                    <p>AI can still assist preparation; the goal is to measure <strong>what the learner understands</strong>, not the tool’s fluency.</p>
+                title: "Tasks that show what the pupil knows",
+                content: `<p>AI easily writes a general essay. It is harder to replace the pupil when the task asks for:</p>
                     <ul>
-                        <li>Weight rubrics toward <strong>reasoning, sources, and reflection</strong>, not only polished prose.</li>
-                        <li>Use <strong>timed</strong> in-class segments for key skills you must trust.</li>
-                    </ul>\n                `
+                        <li><strong>Something from your town:</strong> “Compare two old photos of our street and explain them in class.”</li>
+                        <li><strong>Traces of the work:</strong> notes, sources and the first version.</li>
+                        <li><strong>An explanation aloud:</strong> two or three questions at the end.</li>
+                        <li><strong>A mistake to find:</strong> why is this answer wrong?</li>
+                    </ul>
+                    <p>Give more points for the explanation and the sources, and fewer for a beautiful style.</p>`
             },
             {
                 id: "feedback-human-loop",
-                title: "Feedback when AI was in the loop",
-                content: `\n                    <h2>Teaching revision, not just “fixing text”</h2>
-                    <p>If students bring AI-drafted work, your feedback can target: <strong>fact-checking</strong>, <strong>argument structure</strong>, <strong>voice</strong> (does it sound like them?), and <strong>missing evidence</strong>. Ask them to highlight one paragraph they wrote entirely without AI and compare.</p>
-                    <p>Model how you use AI yourself: draft → critique → verify → rewrite. That loop is the literacy skill employers and universities increasingly expect.</p>\n                `
+                title: "When the work does not sound like the pupil",
+                content: `<p>Talk first. Ask the pupil to explain the text and to show you the notes. Programs that claim to detect AI are often wrong, so they cannot be proof.</p>
+                    <p>Then judge the text like any other:</p>
+                    <ul>
+                        <li><strong>Is it true?</strong> Which facts did the pupil check, and where?</li>
+                        <li><strong>Is it clear?</strong> Does one thought follow from another?</li>
+                        <li><strong>Whose voice is it?</strong> Which part did the pupil write alone, and how can you tell?</li>
+                    </ul>`
             },
             {
                 id: "whole-school-alignment",
-                title: "Aligning teachers, leaders, and families",
-                content: `\n                    <h2>One message, many audiences</h2>
-                    <p>Integrity policies work when <strong>directors, pedagogues, and subject teams</strong> agree on basics: what “cheating with AI” means, how incidents are investigated fairly, and how support (not only punishment) is offered. Parents need <strong>plain-language</strong> summaries and examples of allowed homework help at home.</p>
-                    <p>Review the policy yearly as tools change. Celebrate classrooms that show <strong>creative, cited</strong> use of AI alongside strong student voice.</p>\n                `
+                title: "The same rules for the whole school",
+                content: `<p>It is best to have the rules on one page that parents understand too:</p>
+                    <ul>
+                        <li><strong>What is allowed:</strong> with two or three examples.</li>
+                        <li><strong>What is not:</strong> handing in a text from AI as your own.</li>
+                        <li><strong>What happens then:</strong> first a talk and another chance, only then a pedagogical measure.</li>
+                        <li><strong>Help at home:</strong> what parents may do with AI and what they should leave to the child.</li>
+                    </ul>
+                    <p>Read the rules again every year, because the apps change.</p>`
+            }
+        ]
+    },
+    {
+        id: "uni-study",
+        title: "Studying with AI",
+        text: "How to understand the material better and check what you know, without AI doing the learning for you.",
+        items: [
+            {
+                id: "study-understand",
+                title: "When you do not understand something",
+                content: `<p>AI helps most when it explains what you are already reading. Attach the page from the textbook or insert the passage, and say exactly where you got stuck.</p>
+                    <div class="ainow-note">
+                        <p><strong>Try this prompt</strong></p>
+                        <p>“I study economics, first year. Explain the elasticity of demand with an example from a small shop. Then ask me two questions, one by one, and wait for my answers.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Say what you know:</strong> with “I understand the formula, but not why the result is negative” you get a better answer than with “explain”.</li>
+                        <li><strong>Ask for another way:</strong> with an example, a comparison or a solved task.</li>
+                        <li><strong>Compare with the textbook:</strong> if they differ, keep to the textbook and ask during office hours.</li>
+                    </ul>`
+            },
+            {
+                id: "study-notes",
+                title: "Notes you can learn from",
+                content: `<p>A summary written by AI is quickly read and quickly forgotten. First write your own, even a short one, and then let AI look for what is missing.</p>
+                    <ol>
+                        <li>After the lecture, write down the main ideas in your own words.</li>
+                        <li>Insert them together with the material and ask: “What did I leave out, and what did I understand wrongly?”</li>
+                        <li>Correct the notes yourself and check the changes in the material.</li>
+                    </ol>
+                    <div class="ainow-note">
+                        <p><strong>Recordings and slides</strong></p>
+                        <p>They belong to the lecturer. Ask before you upload a recording or somebody else’s slides to an AI app.</p>
+                    </div>`
+            },
+            {
+                id: "study-check",
+                title: "Check what you know",
+                content: `<p>Practice is worth more than reading again. Let AI ask, and answer without looking at your notes.</p>
+                    <div class="ainow-note">
+                        <p><strong>Try this prompt</strong></p>
+                        <p>“Here is the material for the mid-term. Ask me ten questions, from easier to harder, one at a time. After each answer, tell me what is right and what is missing. At the end, list the topics I should repeat.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Repeat after a few days:</strong> ask for new questions on the same topics.</li>
+                        <li><strong>Calculate yourself:</strong> AI also makes mistakes in numbers and formulas, so check every step.</li>
+                        <li><strong>Explain it aloud:</strong> if you can explain the topic without notes, you know it.</li>
+                    </ul>`
+            }
+        ]
+    },
+    {
+        id: "uni-paper",
+        title: "Seminar paper and thesis",
+        text: "From the first idea to the last correction: what AI can help with and what has to stay yours.",
+        items: [
+            {
+                id: "paper-topic",
+                title: "From a topic to a question",
+                content: `<p>“Tourism in Ohrid” is a topic for a whole book. A paper needs one question that you can answer with the sources and the time you have.</p>
+                    <div class="ainow-note">
+                        <p><strong>Try this prompt</strong></p>
+                        <p>“I am writing a seminar paper of 15 pages about tourism in Ohrid. Suggest five narrow research questions. For each one, say which data I need and what could be a problem.”</p>
+                    </div>
+                    <p>Then decide yourself:</p>
+                    <ul>
+                        <li><strong>Are there sources?</strong> Look in the library before you choose.</li>
+                        <li><strong>Will you manage in time?</strong> A survey takes longer than it seems.</li>
+                        <li><strong>Does your mentor agree?</strong> Show the question before you start writing.</li>
+                    </ul>`
+            },
+            {
+                id: "paper-outline",
+                title: "The outline and the first version",
+                content: `<p>Ask AI for an outline, but do not take the first one. Ask for two different ones, compare them and make your own.</p>
+                    <p>While you write, AI can help with:</p>
+                    <ul>
+                        <li><strong>Order:</strong> “Do these three chapters follow logically from one another?”</li>
+                        <li><strong>Beginning:</strong> “Ask me five questions that will help me write the introduction.”</li>
+                        <li><strong>Method:</strong> “What are the weak points of a survey with 40 participants?”</li>
+                    </ul>
+                    <div class="ainow-note is-problem">
+                        <p><strong>What has to stay yours</strong></p>
+                        <p>The claims, the analysis and the conclusion. You will have to defend every sentence, so do not leave in any that you could not explain yourself.</p>
+                    </div>
+                    <p>Keep the earlier versions and your notes. They show how the paper came about.</p>`
+            },
+            {
+                id: "paper-feedback",
+                title: "An opinion on your text",
+                content: `<p>When the text is yours, let AI read it as a strict reader, not write it again.</p>
+                    <div class="ainow-note">
+                        <p><strong>Try this prompt</strong></p>
+                        <p>“Read this chapter as a reviewer. List the five places where the arguments are weakest and explain why. Do not rewrite the text and do not add sources.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Language:</strong> ask for a list of corrections with explanations. You decide about each of them.</li>
+                        <li><strong>Meaning:</strong> after every correction, check that the sentence still says what you meant.</li>
+                        <li><strong>Other people’s data:</strong> do not enter interviews, medical data or unpublished results without permission.</li>
+                    </ul>`
+            }
+        ]
+    },
+    {
+        id: "uni-sources",
+        title: "Sources and citing",
+        text: "Where to find reliable literature, how to spot an invented source and how to say that you used AI.",
+        items: [
+            {
+                id: "sources-find",
+                title: "Where to look for literature",
+                content: `<p>An AI app is not a library. Let it help you find the right words to search with, and look for the sources here:</p>
+                    <ul>
+                        <li><strong>COBISS+:</strong> the shared catalogue of the libraries in North Macedonia, with books, articles and theses: <a href="https://mk.cobiss.net" target="_blank" rel="noopener noreferrer">mk.cobiss.net</a></li>
+                        <li><strong>Repository of UKIM:</strong> articles, master’s theses and dissertations, many of them open to everyone: <a href="https://repository.ukim.mk" target="_blank" rel="noopener noreferrer">repository.ukim.mk</a></li>
+                        <li><strong>Google Scholar:</strong> research papers from all over the world: <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">scholar.google.com</a></li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Try this prompt</strong></p>
+                        <p>“I am looking for literature about pupils’ motivation to read. Give me ten search terms in Macedonian and in English, from broader to narrower. Do not name any sources.”</p>
+                    </div>
+                    <p>Ask in the library of your faculty which databases of research papers you can use free of charge.</p>`
+            },
+            {
+                id: "sources-check",
+                title: "Check every source that AI names",
+                content: `<p>AI can make up an author, a title and even a DOI, the permanent number of a paper. The invented source looks just like a real one.</p>
+                    <ol>
+                        <li>Search for the title, in quotation marks, in Google Scholar or COBISS+.</li>
+                        <li>If there is a DOI, open it at <a href="https://doi.org" target="_blank" rel="noopener noreferrer">doi.org</a>. It has to lead to the same paper.</li>
+                        <li>Compare the author, the year and the journal.</li>
+                        <li>Open the paper and read the part that you cite. Even a real source may not say that.</li>
+                    </ol>
+                    <div class="ainow-note is-problem">
+                        <p><strong>If you cannot find it, do not cite it</strong></p>
+                        <p>One invented source is enough for the committee to lose trust in the whole paper.</p>
+                    </div>`
+            },
+            {
+                id: "sources-cite",
+                title: "How to cite and how to mention AI",
+                content: `<p>An AI app is not a source of facts. For a fact, cite the book or the paper in which you checked it. Mention AI when it helped with the work or when you quote its answer.</p>
+                    <p>In APA style, a chat is listed like this:</p>
+                    <div class="ainow-note">
+                        <p><strong>Example</strong></p>
+                        <p>OpenAI. (2026, March 14). <em>Interview questions about reading habits</em> [Generative AI chat]. ChatGPT. https://chatgpt.com/share/...</p>
+                    </div>
+                    <ul>
+                        <li><strong>Other styles:</strong> Harvard, Chicago and MLA have their own form. Follow the instructions of your faculty.</li>
+                        <li><strong>Help with the outline or the language:</strong> mention it in the introduction, in the part about the method, in a footnote or in the statement at the end.</li>
+                        <li><strong>Official explanation:</strong> <a href="https://apastyle.apa.org/blog/cite-generative-ai-references" target="_blank" rel="noopener noreferrer">apastyle.apa.org</a></li>
+                    </ul>`
+            }
+        ]
+    },
+    {
+        id: "uni-honest",
+        title: "Honest use at university",
+        text: "What is allowed, how to say that you used AI and what you must not upload.",
+        items: [
+            {
+                id: "honest-rules",
+                title: "What is allowed?",
+                content: `<p>It depends on the faculty, the subject and the task. What one professor allows, another may forbid. Ask before you start, preferably in writing.</p>
+                    <p>In 2024 the Ss. Cyril and Methodius University in Skopje adopted a declaration about this. In short, it says:</p>
+                    <ul>
+                        <li>AI can support learning, but the author answers for the content.</li>
+                        <li>It is not allowed to hand in work made with AI in a way that the professor or the assistant did not permit.</li>
+                        <li>It is not allowed to copy text from AI without saying so.</li>
+                        <li>Confidential data must not be entered in public tools.</li>
+                    </ul>
+                    <p>The whole text, in Macedonian: <a href="https://ukim.edu.mk/wp-content/uploads/2025/02/deklaracija-za-veshtachka-inteligencija-2024.pdf" target="_blank" rel="noopener noreferrer">Declaration of UKIM, 2024</a></p>
+                    <div class="ainow-note">
+                        <p><strong>Do you study at another university?</strong></p>
+                        <p>Look for the rules on the website of your faculty or ask in the student office. If there are none, agree with your professor.</p>
+                    </div>`
+            },
+            {
+                id: "honest-statement",
+                title: "A statement about using AI",
+                content: `<p>A short statement at the end of the paper, or wherever your faculty asks for it, removes any doubt. Say which app you used, for what, and what you did yourself.</p>
+                    <div class="ainow-note">
+                        <p><strong>Example</strong></p>
+                        <p>“In this paper I used ChatGPT (March 2026) to check the outline and correct the language. I found and read all the sources myself. The analysis and the conclusions are mine, and I answer for the content.”</p>
+                    </div>
+                    <p>Write only what is true. If AI translated a part of the text or processed data, say that too.</p>
+                    <ul>
+                        <li><strong>Save the chats:</strong> they will help you if somebody asks how you worked.</li>
+                        <li><strong>Group work:</strong> agree at the beginning and write one statement for everyone.</li>
+                    </ul>`
+            },
+            {
+                id: "honest-data",
+                title: "What you must not upload",
+                content: `<p>What you enter in a public AI app leaves your computer and may be stored. In a thesis, this matters most when the data is about people.</p>
+                    <ul>
+                        <li><strong>Interviews and surveys:</strong> delete the names, the contacts and anything else by which somebody can be recognised.</li>
+                        <li><strong>Patients, pupils and clients:</strong> do not enter their data, not even without names, until you have permission.</li>
+                        <li><strong>Other people’s papers:</strong> do not upload a colleague’s paper or a text that you received for review.</li>
+                        <li><strong>Unpublished results:</strong> ask your mentor and the co-authors.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>For researchers</strong></p>
+                        <p>The guidelines of the European Commission say the same: AI cannot be an author, its use is stated openly, and the researcher answers for the results. <a href="https://research-and-innovation.ec.europa.eu/document/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en" target="_blank" rel="noopener noreferrer">Guidelines of the European Commission</a></p>
+                    </div>`
+            }
+        ]
+    },
+    {
+        id: "uni-teaching",
+        title: "For professors and assistants",
+        text: "Clear rules, tasks in which you see the student’s thinking, and what to do when you have doubts.",
+        items: [
+            {
+                id: "teaching-rules",
+                title: "Say what is allowed",
+                content: `<p>Write the rule in the syllabus and repeat it in every task. A few sentences are enough, if they show what is allowed, what is not and what has to be stated.</p>
+                    <div class="ainow-note">
+                        <p><strong>Example for a seminar paper</strong></p>
+                        <p>“You may use AI for ideas, for the outline and for language corrections. The text, the analysis and the choice of sources must be yours. At the end, state which app you used and for what.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Same rules in the department:</strong> agree with your colleagues, so that students do not get confused.</li>
+                        <li><strong>Equal conditions:</strong> do not ask for an app that has to be paid for.</li>
+                        <li><strong>Grading:</strong> AI can help with the comments, but the grade is given by the teacher.</li>
+                    </ul>`
+            },
+            {
+                id: "teaching-tasks",
+                title: "Tasks in which you see the student’s work",
+                content: `<p>AI quickly writes a general essay. It is harder for it to replace a student when the task asks for:</p>
+                    <ul>
+                        <li><strong>Own material:</strong> data, observations or an example from the field.</li>
+                        <li><strong>The way to the result:</strong> the outline, the first version and the list of checked sources.</li>
+                        <li><strong>Judgement:</strong> “Find three mistakes in this answer by AI and prove them with literature.”</li>
+                        <li><strong>A short talk:</strong> five minutes of questions about the paper.</li>
+                    </ul>
+                    <p>You do not have to start from zero. Look at <a href="#/prompts/lecturer">the prompts for lecturers</a>. There are ten, for example for a syllabus, tasks and assessment.</p>`
+            },
+            {
+                id: "teaching-doubt",
+                title: "When you doubt that the paper is the student’s",
+                content: `<p>Programs that claim to recognise AI often make mistakes. In a study by Stanford University from 2023, such programs marked more than half of the essays by people who are not native speakers of English as written by AI. Their result is not proof.</p>
+                    <ol>
+                        <li>Check the sources. Invented ones are the easiest to prove.</li>
+                        <li>Invite the student to a talk and ask about the method, the sources and the conclusion.</li>
+                        <li>Ask for the earlier versions and the notes.</li>
+                        <li>If the doubt remains, follow the procedure of your faculty.</li>
+                    </ol>
+                    <p>The study: <a href="https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers" target="_blank" rel="noopener noreferrer">hai.stanford.edu</a></p>`
+            }
+        ]
+    },
+    {
+        id: "uni-defence",
+        title: "Exam and defence",
+        text: "How to practise for an exam, prepare a presentation and be ready for the committee’s questions.",
+        items: [
+            {
+                id: "defence-exam",
+                title: "A plan until the exam",
+                content: `<p>Start from the list of exam topics, not from the thickest textbook.</p>
+                    <ol>
+                        <li>Next to every topic, write: I know it, I partly know it, I do not know it.</li>
+                        <li>Give AI the list, the date and the number of hours you have each day.</li>
+                        <li>Ask for a plan with revision every third day and with one free day.</li>
+                        <li>Change the plan yourself. You know best when you are tired.</li>
+                    </ol>
+                    <div class="ainow-note">
+                        <p><strong>Questions from earlier exams</strong></p>
+                        <p>If the professor has published them, practise with them. Ask AI for similar questions, not for answers.</p>
+                    </div>`
+            },
+            {
+                id: "defence-slides",
+                title: "From a thesis to ten slides",
+                content: `<p>The committee has read the thesis. At the defence it wants to see that you understand it.</p>
+                    <div class="ainow-note">
+                        <p><strong>Try this prompt</strong></p>
+                        <p>“Here is the summary of my thesis. I have ten minutes. Suggest ten slides, each with one main idea and at most 20 words. Do not add anything that is not in the summary.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Question, method, result:</strong> leave most of the time for the result.</li>
+                        <li><strong>Numbers:</strong> compare every number on the slides with the thesis.</li>
+                        <li><strong>Aloud and with a clock:</strong> practise at least three times in front of somebody.</li>
+                    </ul>`
+            },
+            {
+                id: "defence-questions",
+                title: "Practise the committee’s questions",
+                content: `<p>Let AI be the committee. Practise in the language in which you will defend the thesis.</p>
+                    <div class="ainow-note">
+                        <p><strong>Try this prompt</strong></p>
+                        <p>“You are a member of the committee for my thesis. Ask me one question at a time about the method, the limitations and the conclusion. After each answer, tell me what was not clear. Be strict, but fair.”</p>
+                    </div>
+                    <p>Prepare short answers to the questions that are almost always asked:</p>
+                    <ul>
+                        <li>Why did you choose this topic and this method?</li>
+                        <li>What would you do differently?</li>
+                        <li>What is new in your thesis?</li>
+                        <li>Where did you use AI, and how did you check the result?</li>
+                    </ul>
+                    <p>If you do not know the answer, say so and explain how you would look for it.</p>`
             }
         ]
     }
 ];
-
-var getAllChapters = () => {
-    return DOCS_DATA.flatMap(section => section.items.map(chapter => ({
-        ...chapter,
-        sectionId: section.id,
-        sectionTitle: section.title
-    })));
-};

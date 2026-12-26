@@ -1,65 +1,98 @@
 (function(){
   'use strict';
-  const {useState,useEffect}=React,html=htm.bind(React.createElement),P=AINOWPlatform;
+  const {useState,useEffect,useRef,Fragment}=React,html=htm.bind(React.createElement),P=AINOWPlatform;
   const {Header}=AINOW['src/components/layout/Header'],{SidebarWrapper}=AINOW['src/components/layout/Sidebar'],{Footer}=AINOW['src/components/layout/Footer'];
-  const {useLanguage}=AINOW['src/hooks'],{StaticPage}=AINOW['src/StaticPages'],{GUIDE_PAGES}=AINOW['src/help'];
+  const {useLanguage,useStorageSync}=AINOW['src/hooks'];
   const page=document.body.dataset.platformPage;
-  const webIcons={...lucide,...AINOW_DEV_ICONS};
-  const icon=name=>React.createElement(webIcons[name]||webIcons.Info,{'aria-hidden':true});
-  const aboutPages=[['about','Info','about'],['programme','BookOpen','programme'],['partners','Users','partners'],['services','Briefcase','services'],['documents','ShieldCheck','ethical_ai'],['policies','Scale','privacy'],['accessibility','Keyboard','accessibility']];
-  const route=()=>location.hash.replace(/^#\//,'').replace(/^guide\//,'biz/')||'overview';
-  function Workspaces({lang,help=false}){
-    return html`<div className="platform-workspace-grid">${[['edu','education','eduText','GraduationCap'],['biz','business','bizText','Briefcase'],['dev','development','devText','Code']].map(([id,title,desc,mark])=>html`<a key=${id} className=${'platform-workspace platform-'+id} href=${help?'#/'+(id==='biz'?'biz/intro':id):P.href(id+'/index.html')}><span className="platform-workspace-icon">${icon(mark)}</span><span><h2>${P.text(lang,title)}</h2><p>${P.text(lang,desc)}</p></span>${icon('ChevronRight')}</a>`)}</div>`;
+  const aboutPages=new Map([['about'],['programme'],['partners','resources.nav.partners'],['services','resources.nav.services'],['documents','resources.nav.ethical_ai'],['policies'],['accessibility','resources.nav.accessibility']]);
+  const address=()=>location.hash.replace(/^#\/?/,'').replace(/^guide\//,'biz/')||'overview';
+  const workspaces=[['edu','education','GraduationCap'],['biz','business','Briefcase'],['dev','development','CodeXml']];
+  const themes=['ainow-theme','theme'];
+  const storedTheme=()=>{try{return themes.map(key=>localStorage.getItem(key)).find(Boolean)==='dark'?'dark':'light';}catch(_){return 'light';}};
+
+  const moved=new Map([['biz','biz/intro'],['biz/getting-started','biz/intro'],['biz/faq','biz/intro/edited']]);
+  const pairs=list=>list.map(([title,text])=>({title,text}));
+  const tour=lang=>[1,2,3,4,5,6].map(number=>['title','body'].map(part=>I18n.translations[lang]['onboarding.slide.'+number+'.'+part]));
+  const sectionName=(lang,id)=>id==='general'?AINOW_HELP_CONTENT[lang].general:P.text(lang,workspaces.find(place=>place[0]===id)[1]);
+  function findTopic(current){
+    const path=moved.get(current)||current;
+    for(const {topics}of AINOW_HELP_CONTENT.sections)for(const [index,topic]of topics.entries()){
+      const question=path.startsWith(topic.id+'/')?path.slice(topic.id.length+1):'';
+      if(path===topic.id||Object.hasOwn(AINOW_HELP_CONTENT.en.topics[topic.id].questions||{},question))return {...topic,question,previous:topics[index-1],next:topics[index+1]};
+    }
   }
-  function Faqs({lang,faqs}){return html`<div className="platform-faqs">${faqs.map((faq,index)=>html`<details key=${lang+faq.id} name="ainow-help-faq" open=${index===0}><summary><span>${faq.question[lang]||faq.question.en}</span>${icon('ChevronDown')}</summary><div className="platform-answer"><p>${faq.answer[lang]||faq.answer.en}</p></div></details>`)}</div>`;}
-  const localFaqs=(lang,items)=>items.map(([question,answer],id)=>({id,question:{[lang]:question},answer:{[lang]:answer}}));
-  function Steps({steps}){return html`<ol className="platform-help-steps">${steps.map(([title,body],index)=>html`<li key=${index}><h3>${title}</h3><p>${body}</p></li>`)}</ol>`;}
-  function HelpHeading({title,intro,mark}){return html`<header className="platform-page-heading"><span className="platform-page-icon">${icon(mark)}</span><div><h1>${title}</h1><p>${intro}</p></div></header>`;}
-  function HelpJumps({lang,workspace=false}){
-    const data=AINOW_HELP_CONTENT[lang],targets=workspace?[['help-steps-title',data.jumpSteps,'BookOpen'],['help-faq-title',data.jumpFaq,'CircleHelp']]:[['help-guides-title',data.jumpGuides,'BookOpen'],['help-faq-title',data.jumpFaq,'CircleHelp']];
-    const jump=id=>{const heading=document.getElementById(id);heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start',behavior:'auto'});};
-    return html`<nav className="platform-help-jumps" aria-label=${data.onThisPage}><span className="platform-help-jumps-label">${data.onThisPage}</span><div className="platform-help-jumps-actions">${targets.map(([id,label,mark])=>html`<button className="ainow-button is-secondary" key=${id} type="button" onClick=${()=>jump(id)}>${icon(mark)}${label}</button>`)}</div></nav>`;
+  function HelpContents({lang,ui}){
+    const words=AINOW_HELP_CONTENT[lang];
+    const chapter=({id})=>{const {title,text,questions={}}=words.topics[id];return {href:'#/'+id,title,text,topics:Object.entries(questions).map(([key,[question]])=>({href:'#/'+id+'/'+key,title:question}))};};
+    return html`<${Fragment}>
+      ${ui.heading({title:P.text(lang,'help'),intro:words.intro})}
+      ${ui.contents({sections:AINOW_HELP_CONTENT.sections.map(({id,topics})=>({id:'help-'+id,title:sectionName(lang,id),chapters:topics.map(chapter)}))})}
+      <section className="ainow-starts"><h2>${P.text(lang,'contact')}</h2><p className="ainow-page-intro">${P.text(lang,'contactText')} <a href="mailto:contact@ainow.mk">contact@ainow.mk</a></p></section>
+    <//>`;
   }
-  function Overview({lang}){
-    const data=AINOW_HELP_CONTENT[lang];
-    return html`<${HelpHeading} title=${P.text(lang,'help')} intro=${data.intro} mark="CircleHelp"/><${HelpJumps} lang=${lang}/><section><h2 className="platform-section-title">${data.startTitle}</h2><${Steps} steps=${data.steps}/></section><section><h2 id="help-guides-title" tabIndex="-1" className="platform-section-title platform-help-target">${data.guidesTitle}</h2><p className="platform-help-hint">${data.guideHint}</p><${Workspaces} lang=${lang} help=${true}/></section><section className="platform-help-common"><h2 id="help-faq-title" tabIndex="-1" className="platform-section-title platform-help-target">${data.faqTitle}</h2><${Faqs} lang=${lang} faqs=${localFaqs(lang,data.faqs)}/></section><section className="platform-contact"><h2>${P.text(lang,'contact')}</h2><p>${P.text(lang,'contactText')}</p><a href="mailto:contact@ainow.mk">contact@ainow.mk</a></section>`;
+  function HelpTopic({lang,ui,t,topic}){
+    const words=AINOW_HELP_CONTENT[lang],own=words.topics[topic.id],Reference=topic.id.startsWith('biz/')&&AINOW['src/help'].GUIDE_PAGES[topic.id.slice(4)];
+    const steps=topic.id==='edu/intro'?tour(lang):own.steps,near=other=>other&&{href:'#/'+other.id,title:words.topics[other.id].title};
+    return ui.article({
+      back:{href:'#/overview',label:P.text(lang,'help')},title:own.title,body:html`<p>${own.text}</p>`,previous:near(topic.previous),next:near(topic.next),
+      after:html`<${Fragment}>
+        ${Reference&&html`<div className="ainow-starts"><${Reference} t=${t} lang=${lang}/></div>`}
+        ${steps&&html`<div className="ainow-starts">${ui.steps({items:pairs(steps)})}</div>`}
+        ${own.parts&&html`<div className="ainow-starts">${ui.rows({items:pairs(own.parts)})}</div>`}
+        ${own.example&&html`<section className="ainow-starts"><h2>${words.example}</h2><div className="ainow-article-body"><p className="ainow-sample">${own.example}</p><h3>${words.check}</h3><p>${own.check}</p></div></section>`}
+        ${own.open&&html`<div className="ainow-starts">${ui.actions({items:[{kind:'secondary',href:P.href(topic.open),label:own.open}]})}</div>`}
+        ${own.questions&&html`<section className="ainow-starts"><h2>${words.questions}</h2>${ui.rows({items:Object.entries(own.questions).map(([key,[title,text]])=>({id:'question-'+key,title,text}))})}</section>`}
+      <//>`
+    });
   }
-  function BusinessReference({lang}){
-    const {t}=useLanguage(),data=AINOW_HELP_CONTENT[lang];
-    return html`<section className="platform-help-reference"><h2>${data.referenceTitle}</h2><p>${data.referenceIntro}</p><div>${['features','shortcuts','tools'].map(id=>html`<a key=${id} href=${'#/biz/'+id}>${t('help.toc.'+id)}</a>`)}</div></section>`;
-  }
-  function WorkspaceHelp({lang,workspace,faqOnly=false}){
-    const shared=AINOW_HELP_CONTENT[lang],data=shared[workspace],faqs=workspace==='dev'?AINOW_DEV_HELP.faqs:localFaqs(lang,data.faqs);
-    return html`<article className=${'platform-help-guide platform-'+workspace}><${HelpHeading} title=${data.title} intro=${data.intro} mark=${{edu:'GraduationCap',biz:'Briefcase',dev:'Code'}[workspace]}/>${!faqOnly&&html`<${HelpJumps} lang=${lang} workspace=${true}/><section><h2 id="help-steps-title" tabIndex="-1" className="platform-section-title platform-help-target">${shared.stepsTitle}</h2><${Steps} steps=${data.steps}/></section><section className="platform-help-example"><h2>${shared.exampleTitle}</h2><blockquote>${data.example}</blockquote><h3>${shared.checkTitle}</h3><p>${data.check}</p></section>`}<section><h2 id="help-faq-title" tabIndex="-1" className="platform-section-title platform-help-target">${shared.faqTitle}</h2><${Faqs} lang=${lang} faqs=${faqs}/></section>${workspace==='biz'&&html`<${BusinessReference} lang=${lang}/>`}<section className="platform-help-next"><h2>${shared.nextTitle}</h2><p>${shared.nextText}</p><a className="platform-text-link" href=${P.href(workspace+'/index.html')}>${shared.open} · ${P.text(lang,{edu:'education',biz:'business',dev:'development'}[workspace])}${icon('ArrowRight')}</a></section></article>`;
-  }
-  const programmeMarks=['GraduationCap','Search','ShieldCheck','Sparkles','MessageSquare','Handshake','BookOpen','Heart'];
-  function Programme({lang}){
-    const data=AINOW_ABOUT_CONTENT[lang],sources=AINOW_ABOUT_CONTENT.sources;
-    return html`<article className="programme-page">
-      <header className="programme-hero"><div className="programme-hero-copy"><h1>${P.text(lang,'programme')}</h1><p>${data.programmeIntro}</p></div><div className="programme-map" aria-hidden="true"><svg className="programme-map-lines" viewBox="0 0 420 240" fill="none"><path d="M75 48C115 48 123 85 153 98M345 48C305 48 297 85 267 98M75 192C115 192 123 155 153 142M345 192C305 192 297 155 267 142"/><circle cx="75" cy="48" r="30"/><circle cx="345" cy="48" r="30"/><circle cx="75" cy="192" r="30"/><circle cx="345" cy="192" r="30"/></svg><span className="programme-map-logo" dangerouslySetInnerHTML=${{__html:P.logo()}}/>${['GraduationCap','Search','ShieldCheck','Users'].map((mark,index)=>html`<span className=${'programme-map-node programme-map-node-'+index}>${icon(mark)}<span>${data.mapLabels[index]}</span></span>`)}</div></header>
-      <section className="programme-focus" aria-labelledby="programme-focus-title"><header><h2 id="programme-focus-title">${data.prioritiesTitle}</h2><p>${data.exploreHint}</p></header><div className="programme-area-grid">${data.priorities.map((title,index)=>html`<article className="programme-area" key=${title}><span className="programme-area-icon" aria-hidden="true">${icon(programmeMarks[index])}</span><h3>${title}</h3><p className="programme-area-lead">${data.focusDetails[index][0]}</p><p>${data.focusDetails[index][1]}</p></article>`)}</div></section>
-      <section className="programme-platform" aria-labelledby="programme-platform-title"><header><h2 id="programme-platform-title">${data.platformTitle}</h2><p>${data.platformIntro}</p></header><div className="programme-paths">${[['edu','education','GraduationCap'],['biz','business','Briefcase'],['dev','development','Code']].map(([id,title,mark],index)=>html`<a key=${id} className=${'programme-path programme-path-'+id} href=${P.href(id+'/index.html')}><span className="programme-path-icon">${icon(mark)}</span><div><h3>${P.text(lang,title)}</h3><p>${data.workspaceSummaries[index]}</p></div>${icon('ArrowRight')}</a>`)}</div></section>
-      <section className="programme-media-project" aria-labelledby="programme-media-title"><div className="programme-project-brand"><p>${data.mediaLabel}</p><a href="https://aibalkans.com" target="_blank" rel="noopener noreferrer"><img className="ai-balkans-wordmark" src=${P.href('assets/brand/ai-balkans.svg')} alt="AI Balkans" width="285" height="50"/></a><span>${data.aiBalkansText}</span></div><div className="programme-project-content"><h2 id="programme-media-title">${data.aiBalkansHeadline}</h2><p>${data.aiBalkansDescription}</p><ul className="programme-project-topics">${data.aiBalkansTopics.map(topic=>html`<li key=${topic}>${topic}</li>`)}</ul><a className="ainow-button is-secondary" href="https://aibalkans.com" target="_blank" rel="noopener noreferrer">${data.visitAiBalkans}${icon('ExternalLink')}</a></div></section>
-      <section className="programme-participate"><div><h2>${data.participateTitle}</h2><p>${data.participateText}</p><div className="programme-actions"><a className="ainow-button" href=${sources.join} target="_blank" rel="noopener noreferrer">${data.joinLabel}${icon('ExternalLink')}</a><a className="ainow-button is-secondary" href="https://ainow.mk/contactus" target="_blank" rel="noopener noreferrer">${data.contactLabel}</a></div></div></section>
-      <nav className="programme-source" aria-label=${data.sourceLabel}><a className="platform-source-link" href=${sources.programme} target="_blank" rel="noopener noreferrer">${data.sourceLabel} · ainow.mk</a></nav>
-    </article>`;
-  }
+
   function PlatformApp(){
-    const {lang,setLang,t,isReady}=useLanguage(),[current,setCurrent]=useState(route),[menu,setMenu]=useState(false),[theme,setTheme]=useState(()=>{try{return localStorage.getItem('ainow-theme')||'light';}catch(_){return 'light';}});
-    AINOW['src/hooks'].useStorageSync(['ainow-theme','theme'],values=>setTheme((values['ainow-theme']||values.theme)==='dark'?'dark':'light'));
-    useEffect(()=>{const change=()=>{setCurrent(route());setMenu(false);};addEventListener('hashchange',change);return()=>removeEventListener('hashchange',change);},[]);
-    useEffect(()=>{document.documentElement.lang=lang;document.title=P.text(lang,page)+' · AINOW';},[lang]);
-    useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('dark',theme==='dark');try{localStorage.setItem('ainow-theme',theme);localStorage.setItem('theme',theme);}catch(_){}},[theme]);
-    useEffect(()=>{window.scrollTo(0,0);document.getElementById('platform-main')?.focus({preventScroll:true});},[current]);
-    const item=(url,label,mark,active)=>html`<a key=${url} href=${url} className=${'platform-menu-link '+(active?'active':'')} aria-current=${active?'page':undefined}>${icon(mark)}<span>${label}</span></a>`;
-    const aboutId=current.startsWith('page/')?current.slice(5):'about',bizId=current.startsWith('biz/')?current.slice(4):'intro';
-    let content;
-    if(!isReady)content=html`<p role="status">AINOW…</p>`;
-    else if(page==='about')content=aboutId==='programme'?html`<${Programme} lang=${lang}/>`:html`<${StaticPage} page=${aboutPages.some(x=>x[0]===aboutId)?aboutId:'about'}/>`;
-    else if(current==='edu'||current==='dev')content=html`<${WorkspaceHelp} lang=${lang} workspace=${current}/>`;
-    else if(current.startsWith('biz/')||current.startsWith('guide/')){const id=current.startsWith('guide/')?current.slice(6):bizId,Component=GUIDE_PAGES[id];content=['intro','getting-started','faq'].includes(id)||!Component?html`<${WorkspaceHelp} lang=${lang} workspace="biz" faqOnly=${id==='faq'}/>`:html`<div className="platform-biz-help"><${HelpHeading} title=${t('help.toc.'+id)} intro=${AINOW_HELP_CONTENT[lang].referenceIntro} mark=${({features:'Layers',shortcuts:'Keyboard',tools:'Globe'})[id]||'BookOpen'}/><${Component} t=${t} embedded=${true}/></div>`;}
-    else content=html`<${Overview} lang=${lang}/>`;
-    return html`<div className="platform-pages"><a className="platform-skip" href="#platform-main" onClick=${e=>{e.preventDefault();document.getElementById('platform-main')?.focus();}}>${({en:'Skip to content',mk:'Прескокни на содржината',sq:'Kalo te përmbajtja'})[lang]}</a><${Header} workspace="platform" labels=${{home:'AINOW',language:P.text(lang,'language'),theme:P.text(lang,'theme'),menu:P.text(lang,'menu')}} homeHref=${P.href('index.html')} languageControl=${{lang,setLang}} currentTheme=${theme} onThemeToggle=${()=>setTheme(theme==='dark'?'light':'dark')} onMenuClick=${()=>setMenu(true)}/><div className="platform-layout"><${SidebarWrapper} isOpen=${menu} onClose=${()=>setMenu(false)} showNavigation=${false} recentHistory=${false} platformLinks=${page!=='about'}><nav className="platform-menu" aria-label="AINOW">${item(P.href('index.html'),P.text(lang,'home'),'Home',false)}${item(P.href(page),P.text(lang,'overview'),'Home',current==='overview')}<div className="platform-menu-label">${P.text(lang,page==='help'?'start':'about')}</div>${page==='help'?html`${item('#/edu',P.text(lang,'education'),'GraduationCap',current==='edu')}${item('#/biz/intro',P.text(lang,'business'),'Briefcase',current.startsWith('biz/'))}${item('#/dev','DEV','Code',current==='dev')}`:aboutPages.map(([id,mark,key])=>item('#/page/'+id,['about','policies','programme'].includes(id)?P.text(lang,id):t('resources.nav.'+key),mark,aboutId===id))}</nav></${SidebarWrapper}><main id="platform-main" className="platform-content" tabIndex="-1">${content}</main></div><${Footer}/></div>`;
+    const {lang,setLang,t}=useLanguage(),ui=AINOWUi.create(React.createElement,lang),main=useRef(null);
+    const [current,setCurrent]=useState(address),[menu,setMenu]=useState(false),[theme,setTheme]=useState(storedTheme),[outcome,setOutcome]=useState('');
+    const topic=page==='help'&&findTopic(current),aboutId=[...aboutPages.keys()].find(id=>current==='page/'+id)||'about';
+    const aboutName=id=>aboutPages.get(id)?t(aboutPages.get(id)):P.text(lang,id);
+    const title=topic?AINOW_HELP_CONTENT[lang].topics[topic.id].title:page==='about'?aboutName(aboutId):P.text(lang,page);
+    const left=useRef(null),places=useRef({});
+    useStorageSync(themes,values=>setTheme(themes.map(key=>values[key]).find(Boolean)==='dark'?'dark':'light'));
+    useEffect(()=>{
+      if('scrollRestoration' in history)history.scrollRestoration='manual';
+      const change=()=>{places.current[left.current]=scrollY;setCurrent(address());setMenu(false);};
+      addEventListener('hashchange',change);return()=>removeEventListener('hashchange',change);
+    },[]);
+    useEffect(()=>{document.documentElement.lang=lang;document.title=title+' · AINOW';},[lang,title]);
+    useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('dark',theme==='dark');},[theme]);
+    useEffect(()=>{
+      const from=left.current,question=topic&&document.getElementById('question-'+topic.question);left.current=current;
+      const back=from&&page==='help'&&!topic&&[...main.current.querySelectorAll('a')].find(link=>link.getAttribute('href')==='#/'+from);
+      const target=question||back||from&&main.current.querySelector('h1');
+      if(!target)return;
+      if(target!==back)target.tabIndex=-1;
+      if(question)question.scrollIntoView();else scrollTo(0,back?places.current[current]||0:0);
+      target.focus({preventScroll:true});
+    },[current]);
+    useEffect(()=>{
+      const link=document.querySelector('.ainow-sidebar-context [aria-current=page]'),panel=link?.closest('.ainow-sidebar-scroll');
+      if(panel)panel.scrollTop+=link.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight/2;
+    },[current]);
+    const changeLanguage=value=>setOutcome(setLang(value)===false?'failed':'saved');
+    const changeTheme=value=>{setTheme(value);try{for(const key of themes)localStorage.setItem(key,value);setOutcome('saved');}catch(_){setOutcome('failed');}};
+    const groups=page==='settings'?[{title:ui.text('workspaces'),items:workspaces.map(([id,key,mark])=>({href:P.href(id+'/index.html'),icon:mark,label:P.text(lang,key)}))}]
+      :page==='help'?AINOW_HELP_CONTENT.sections.map(({id,topics})=>({title:sectionName(lang,id),items:topics.map(item=>({href:'#/'+item.id,label:AINOW_HELP_CONTENT[lang].topics[item.id].title,active:item.id===topic?.id}))}))
+      :[{title:P.text(lang,'about'),items:[...aboutPages.keys()].map(id=>({href:'#/page/'+id,label:aboutName(id),active:id===aboutId}))}];
+    const content=page==='settings'?html`<${AINOWSettings} lang=${lang} setLang=${changeLanguage} theme=${theme} setTheme=${changeTheme} outcome=${outcome}/>`
+      :topic?html`<${HelpTopic} lang=${lang} ui=${ui} t=${t} topic=${topic}/>`
+      :page==='help'?html`<${HelpContents} lang=${lang} ui=${ui}/>`
+      :html`<${AINOW['src/StaticPages'].StaticPage} page=${aboutId}/>`;
+    return html`<div className="ainow-app platform-pages">
+      <${Header} workspace="platform" homeHref=${P.href('index.html')} languageControl=${{lang,setLang:changeLanguage}} currentTheme=${theme} onThemeToggle=${()=>changeTheme(theme==='dark'?'light':'dark')} onMenuClick=${()=>setMenu(true)}/>
+      <div className="ainow-app-body">
+        <${SidebarWrapper} isOpen=${menu} onClose=${()=>setMenu(false)} showNavigation=${false} active=${page}>
+          ${groups.map(group=>html`<${Fragment} key=${group.title}>${ui.linkGroup(group)}<//>`)}
+        <//>
+        <main ref=${main} id="platform-main" className="ainow-main" tabIndex="-1">${content}</main>
+      </div>
+      <${Footer}/>
+    </div>`;
   }
   ReactDOMClient.createRoot(document.getElementById('root')).render(html`<${PlatformApp}/>`);
 })();

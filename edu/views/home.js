@@ -1,28 +1,19 @@
-window.VIEWS = window.VIEWS || {};
-
-window.VIEWS.home = `
-<div class="home-page">
-
-    <div class="home-hero">
-        <h1 class="hero-heading">
-            <span data-i18n="home.hero.pre">Добредојдовте во</span> <span class="accent">AINOW</span>
-        </h1>
-        <p data-i18n="home.hero.subtitle" class="home-hero-sub">Your digital assistant for modern education.</p>
-        <p id="home-stat-bar" class="home-hero-stats"></p>
-    </div>
-
-    <div id="home-task-start"></div>
-
-    <section class="home-band">
-        <h2 class="home-band-title" data-i18n="home.band.learn">Учете и истражувајте</h2>
-        <div class="home-grid" id="home-grid-learn"></div>
-    </section>
-
-    <section class="home-band">
-        <h2 class="home-band-title" data-i18n="home.band.create">Направете материјали</h2>
-        <p class="home-band-note" data-i18n="home.band.create.note">Сите отвораат Материјали — изберете формат.</p>
-        <div class="home-grid home-grid--compact" id="home-grid-create"></div>
-    </section>
-
-</div>
-`;
+window.HomeView = {
+    draw() {
+        const ui = App.ui(), t = key => I18n.t('home.' + key), name = key => AINOWNavigation.text(I18n.lang, key);
+        const place = (id, icon, count, noun) => ({ href: '#/' + id, icon, title: name(id), text: t(id), note: noun ? AINOWUi.count(I18n.lang, noun, count) : AINOWPlatform.number(I18n.lang, count) });
+        document.getElementById('view-home').innerHTML = String(ui.overview({
+            title: t('title'),
+            intro: t('intro'),
+            question: { title: t('ask'), items: AINOWNavigation.utilities.edu.map(({ id, label, icon }) => ({ href: '#/for/' + id.slice(4), icon, title: name(label), text: t(label) })) },
+            startTitle: t('direct'),
+            starts: [
+                place('guide', 'BookOpen', Router.guideIds().length, 'chapters'),
+                place('prompts', 'MessageSquare', PromptsView.all().length),
+                place('tools', 'Cpu', TOOLS_DATA.tools.length),
+                place('resources', 'FileText', ResourcesView.levels.length + HOMEWORK_DATA.length + LESSON_DATA.length, 'materials'),
+                place('glossary', 'BookA', GLOSSARY_DATA.terms.length)
+            ]
+        }));
+    }
+};

@@ -1,11 +1,11 @@
 {
   "name": "AINOW Business",
-  "short_name": "AINOW",
+  "short_name": "Business",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fdfcfa",
-  "theme_color": "#0f766e",
-  "description": "Practical AI templates, reusable assistant instructions and workflows for work.",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "Готови промптови, агенти и совети за секојдневна работа",
   "icons": [
     {
       "src": "../edu/assets/logo.svg",
@@ -18,7 +18,15 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "../edu/assets/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
-  "scope": "./"
+  "scope": "./",
+  "lang": "mk",
+  "dir": "ltr"
 }

@@ -1,4 +1,3 @@
-/* Public web dependency and shared-header checks. No browser, native build or packages needed. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -40,22 +39,25 @@ test('public entry documents resolve local scripts, styles and CSS assets withou
 
 test('shared header renders translated, labelled controls and one icon source in EN/MK/SQ', () => {
   for (const lang of ['en','mk','sq']) {
-    const s={URL,document:{currentScript:{src:'https://example.test/sub/assets/platform.js'}},location:{protocol:'file:'}};
-    s.window=s;s.self=s;vm.createContext(s);vm.runInContext(read('assets/platform.js'),s);vm.runInContext(read('assets/platform-navigation.js'),s);vm.runInContext(read('biz/libs/htm.js'),s);
+    const s={URL,document:{currentScript:{src:'https://example.test/sub/assets/platform.js'}},location:{protocol:'file:'},AINOWQuickSearch:{}};
+    s.window=s;s.self=s;vm.createContext(s);vm.runInContext(read('assets/platform.js'),s);vm.runInContext(read('assets/platform-navigation.js'),s);vm.runInContext(read('assets/ui.js'),s);vm.runInContext(read('biz/libs/htm.js'),s);
     s.React={useState:x=>[x,()=>{}],useRef:()=>({current:null}),useEffect:()=>{},createElement:(type,props,...children)=>typeof type==='function'?type(props||{}):({type,props:props||{},children})};
     s.AINOW={'src/hooks':{useLanguage:()=>({lang,setLang:()=>{},t:()=>s.AINOWPlatform.text(lang,'notes')})}};
     vm.runInContext(read('biz/src/components/layout/Header.js'),s);
     const tree=s.AINOW['src/components/layout/Header'].Header({currentTheme:'light',onThemeToggle:()=>{},onMenuClick:()=>{}});
     const flatten=x=>Array.isArray(x)?x.flatMap(flatten):x&&typeof x==='object'?[x,...flatten(x.children)]:[];
     const controls=flatten(tree).filter(x=>x.props['data-header-control']);
-    assert.deepEqual(controls.map(x=>x.props['data-header-control']),['language','theme','about','home','menu']);
+    assert.deepEqual(controls.map(x=>x.props['data-header-control']),['search','workspaces','language','theme','about','menu']);
     for(const control of controls) {
       assert.ok(control.props['aria-label']&&control.props.title);
+      if(control.props['data-header-control']==='language')assert.ok(control.props['aria-label'].endsWith(': '+lang.toUpperCase()),control.props['aria-label']);
       assert.doesNotMatch(control.props['aria-label'],/^(?:nav|help|header)\./);
       const svg=flatten(control).find(x=>x.props.dangerouslySetInnerHTML)?.props.dangerouslySetInnerHTML.__html;
       assert.ok(svg?.includes('stroke-width="2"'));
     }
-    assert.equal(controls.find(x=>x.props['data-header-control']==='home').props.href,'https://example.test/sub/index.html');
+    const links=flatten(tree).filter(x=>x.type==='a').map(x=>x.props.href);
+    for(const page of ['edu/index.html','biz/index.html','dev/index.html','index.html'])assert.ok(links.includes('https://example.test/sub/'+page),page);
+    assert.ok(!flatten(tree).some(x=>x.props.dangerouslySetInnerHTML?.__html===s.AINOWPlatform.icon('Home')));
   }
 });
 

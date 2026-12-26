@@ -1,7 +1,33 @@
 {
-  "id":"./", "name":"AINOW DEV", "short_name":"AINOW DEV",
-  "description":"Guided AI learning, skills, MCP and building workflows",
-  "start_url":"./index.html", "scope":"./", "display":"standalone",
-  "background_color":"#faf9f7", "theme_color":"#554a9e", "lang":"mk",
-  "icons":[{"src":"../edu/assets/logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "id": "./",
+  "name": "AINOW Development",
+  "short_name": "Development",
+  "description": "Водич, skills, connectors и работни процеси за градење со ВИ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "mk",
+  "icons": [
+    {
+      "src": "../edu/assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "../edu/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../edu/assets/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "dir": "ltr"
 }

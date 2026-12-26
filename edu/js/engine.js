@@ -1,47 +1,24 @@
 const Engine = {
-
-    init() {},
-
-    processContent(htmlContent) {
-        if (htmlContent.includes('{{WIDGET:TOOL_TOKENS}}')) {
-            htmlContent = htmlContent.replace('{{WIDGET:TOOL_TOKENS}}', this.getToolHTML('tokens'));
-        }
-        return htmlContent;
+    counter(ui) {
+        const t = key => I18n.t('widget.token.' + key);
+        return AINOWUi.markup('div', { className: 'guide-counter' },
+            AINOWUi.markup('h2', null, t('title')),
+            ui.input({ id: 'token-text', label: t('label'), hint: t('desc'), placeholder: t('placeholder'), rows: 3 }),
+            AINOWUi.markup('p', { id: 'token-result', role: 'status' }, this.result('')));
     },
 
-    getToolHTML(type) {
-        if (type === 'tokens') {
-            const t = (k) => (typeof I18n !== 'undefined') ? I18n.t(k) : k;
-
-            const esc = (typeof escapeHtml === 'function')
-                ? escapeHtml
-                : (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-            return `
-                <div class="interactive-card tool-widget">
-                    <div class="card-badge" style="background:#d97757">${esc(t('widget.token.badge'))}</div>
-                    <h3>🧮 ${esc(t('widget.token.title'))}</h3>
-                    <p style="color: rgba(255,255,255,0.7)">${esc(t('widget.token.desc'))}</p>
-                    <textarea class="tool-input" id="token-input" rows="3" placeholder="${esc(t('widget.token.placeholder'))}" oninput="Engine.calculateTokens(this.value)"></textarea>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <span style="font-size: 2rem; font-weight: 800;" id="token-count">0</span>
-                            <span style="opacity: 0.7">${esc(t('widget.token.tokens'))}</span>
-                        </div>
-                        <div style="text-align: right;">
-                            <span style="font-size: 1.2rem; font-weight: 700;" id="word-count">0</span>
-                            <span style="opacity: 0.7">${esc(t('widget.token.words'))}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
+    estimate(text) {
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        return { words, tokens: Math.round(words * 1.5 + text.length * .1) };
     },
 
-    calculateTokens(text) {
-        const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
-        const charCount = text.length;
-        const estimatedTokens = Math.round(wordCount * 1.5 + (charCount * 0.1));
-        document.getElementById('token-count').innerText = estimatedTokens;
-        document.getElementById('word-count').innerText = wordCount;
+    result(text) {
+        const { words, tokens } = this.estimate(text), form = new Intl.PluralRules(I18n.lang);
+        const count = (key, value) => I18n.t('widget.token.' + key).split('|')[form.select(value) === 'one' ? 0 : 1].replace('{n}', AINOWUi.number(I18n.lang, value));
+        return I18n.t('widget.token.result').replace('{words}', count('words', words)).replace('{tokens}', count('tokens', tokens));
+    },
+
+    count(text) {
+        document.getElementById('token-result').textContent = this.result(text);
     }
 };

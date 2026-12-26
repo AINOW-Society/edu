@@ -1,385 +1,97 @@
 <!DOCTYPE html>
-<html lang="mk">
+<html lang="mk" data-accent="edu">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>AINOW — Платформа за ВИ писменост за наставници</title>
-    <meta name="description" content="AINOW: бесплатна платформа за ВИ писменост за наставници. Интерактивен водич, 1.106 промптови, 57 ВИ алатки и поимник. Работи офлајн, на МК, SQ и EN. Отворен код.">
-    <meta name="author" content="Suad Seferi">
-    <meta name="organization" content="AINOW Society">
-    <meta name="theme-color" content="#d97757">
+    <title>AINOW Education: ВИ за настава и учење</title>
+    <meta name="description" content="Водич, готови промптови, ВИ алатки, тестови, домашни задачи и речник за училишта и универзитети. Работи офлајн, без регистрација.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://edu.ainow.mk/edu/">
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="apple-touch-icon" href="assets/logo.png">
-    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=95">
-    <link rel="stylesheet" href="css/styles.css?v=95">
-    <link rel="stylesheet" href="../biz/assets/prompt-reader.css?v=95">
-
-    <script>
-        window._pwaPrompt = null;
-        window.triggerPWAInstall = function() {
-            if (window.App && App.triggerInstall) App.triggerInstall();
-        };
-</script>
-
-    <link rel="canonical" href="https://edu.ainow.mk/edu/">
-
     <meta property="og:type" content="website">
-    <meta property="og:title" content="AINOW — Платформа за ВИ писменост за наставници">
-    <meta property="og:description" content="Бесплатен водич за ВИ писменост и библиотека со промптови за наставници. Работи офлајн, без сметка и без следење. Отворен код.">
+    <meta property="og:site_name" content="AINOW Society">
+    <meta property="og:title" content="AINOW Education: ВИ за настава и учење">
+    <meta property="og:description" content="Водич, готови промптови, ВИ алатки, тестови, домашни задачи и речник за училишта и универзитети. Работи офлајн, без регистрација.">
+    <meta property="og:url" content="https://edu.ainow.mk/edu/">
     <meta property="og:locale" content="mk_MK">
     <meta property="og:locale:alternate" content="sq_AL">
     <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:url" content="https://edu.ainow.mk/edu/">
-    <meta property="og:site_name" content="AINOW Society">
     <meta property="og:image" content="https://edu.ainow.mk/edu/assets/ainow.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AINOW — Платформа за ВИ писменост за наставници">
-    <meta name="twitter:description" content="Бесплатен водич за ВИ писменост и библиотека со промптови за наставници. Работи офлајн, без сметка и без следење. Отворен код.">
-    <meta name="twitter:image" content="https://edu.ainow.mk/edu/assets/ainow.png">
+    <meta name="author" content="Suad Seferi">
+    <meta name="organization" content="AINOW Society">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=96">
+    <link rel="stylesheet" href="css/styles.css?v=96">
+    <script>try{const theme=localStorage.getItem('ainow-theme')||localStorage.getItem('theme');document.documentElement.dataset.theme=theme==='dark'?'dark':'light';document.documentElement.classList.toggle('dark',theme==='dark');}catch(_){}</script>
 
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="AINOW EDU">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 233.52 233.52'><rect fill='%23d97757' width='233.52' height='233.52' rx='46'/><path fill='white' d='M0 116.95c0 64.15 52.06 116.58 116.58 116.58 64.52 0 116.95-52.43 116.95-116.58 0-64.52-52.42-116.95-116.95-116.95-64.52 0-116.58 52.42-116.58 116.95zm23.46 0c0-51.69 41.79-93.48 93.12-93.48 51.69 0 93.12 41.79 93.12 93.48 0 26.03-10.63 49.49-27.86 66.35l0-66.72c0-35.93-29.33-64.89-65.26-64.89-35.93 0-65.26 28.96-65.26 64.89 0 36.29 29.33 65.25 65.26 65.26l0-25.3c-21.99 0-39.59-17.96-39.59-39.96 0-21.63 17.6-39.59 39.59-39.59 22 0 39.59 17.96 39.59 39.59l0 52.06 0 32.63c-11.73 5.5-25.3 8.8-39.59 8.8-51.32 0-93.12-41.79-93.12-93.12z'/></svg>">
-
-<link rel="stylesheet" href="../assets/workspaces.css?v=95">
-<script src="../assets/platform.js?v=95"></script><script src="../assets/prompt-actions.js?v=95"></script><script src="../assets/platform-navigation.js?v=95"></script>
-    <script src="../assets/prompt-text.js?v=95"></script>
-<link rel="stylesheet" href="../assets/platform.css?v=95">
-<link rel="stylesheet" href="../assets/design-system.css?v=95">
+    
+    <script src="../assets/platform.js?v=96"></script><script src="../assets/prompt-actions.js?v=96"></script><script src="../assets/platform-navigation.js?v=96"></script><script src="../assets/ui.js?v=96"></script><script src="../assets/quick-search.js?v=96"></script><script src="../assets/search.js?v=96"></script><script src="../assets/prompt-text.js?v=96"></script>
+    <link rel="stylesheet" href="../assets/platform.css?v=96">
+    <link rel="stylesheet" href="../assets/design-system.css?v=96">
 </head>
 
-<body class="edu-unified" data-theme="light" style="opacity: 0;">
+<body>
+    <div class="ainow-app">
+        <header class="ainow-header no-print" id="header"></header>
 
-    <noscript>
-        <div style="max-width:720px;margin:60px auto;padding:32px;font-family:system-ui,sans-serif;color:#1e1d1b;background:#fdfcfa;border:1px solid #e8e6e1;border-radius:16px;line-height:1.6;">
-            <h1 style="margin:0 0 12px;color:#d97757;font-size:22px;">JavaScript is required</h1>
-            <p style="margin:0 0 8px;">AINOW is an interactive platform that needs JavaScript to load lessons, prompts and tools.</p>
-            <p style="margin:0;color:#5a5550;font-size:14px;">AINOW е интерактивна платформа и потребен е JavaScript за да се вчитаат лекциите, промптовите и алатките.<br>AINOW është një platformë interaktive dhe kërkon JavaScript për të ngarkuar mësimet, promptet dhe mjetet.</p>
-            <p style="margin:16px 0 0;">Please enable JavaScript in your browser settings and reload the page.</p>
+        <div class="ainow-app-body">
+            <div class="ainow-shade no-print" id="sidebar-overlay"></div>
+            <div class="ainow-sidebar ainow-sidebar-desktop no-print" role="complementary" id="sidebar"></div>
+            <main class="ainow-main" id="main-content" tabindex="-1">
+                <noscript>AINOW Education needs JavaScript. / За AINOW Education е потребен JavaScript. / AINOW Education kërkon JavaScript.</noscript>
+                <div id="load-problem"></div>
+                <div id="view-home"></div>
+                <div id="view-for" hidden></div>
+                <div id="view-guide" hidden></div>
+                <div id="view-prompts" hidden></div>
+                <div id="view-tools" hidden></div>
+                <div id="view-resources" hidden></div>
+                <div id="view-glossary" hidden></div>
+            </main>
         </div>
-    </noscript>
 
-    <a href="#main-content" class="skip-to-main" data-i18n="a11y.skip">Skip to main content</a>
-
-    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-    <div class="app-layout">
-
-        <header class="app-header ainow-header">
-          <div class="ainow-header-inner">
-            <button type="button" class="ainow-brand" onclick="App.switchView('home')" data-i18n-aria-label="nav.home" aria-label="Home">
-              <span class="ainow-brand-logo" data-platform-logo></span><span class="ainow-workspace-label">EDU</span>
-            </button>
-            <div class="header-actions ainow-header-actions">
-              <span id="offline-indicator" aria-live="polite" data-i18n="offline.label"></span>
-              <div class="ainow-language" id="lang-switcher">
-                <button type="button" class="ainow-icon-control ainow-language-trigger" data-header-control="language" onclick="App.toggleLangMenu()" data-i18n-aria-label="lang.change" data-i18n-title="lang.change" aria-expanded="false" aria-controls="lang-dropdown"><span class="ainow-ui-icon" data-platform-icon="Globe"></span><span class="ainow-language-code" id="header-language-code">MK</span></button>
-                <div class="ainow-language-popover" id="lang-dropdown" hidden></div>
-              </div>
-              <button type="button" class="ainow-icon-control" data-header-control="theme" onclick="App.toggleTheme()" data-i18n-title="theme.toggle" data-i18n-aria-label="theme.toggle"><span class="ainow-ui-icon" id="theme-icon"></span></button>
-              <a class="ainow-icon-control" data-header-control="about" data-platform-header="about" href="../about.html"><span class="ainow-ui-icon" data-platform-icon="Info"></span></a>
-              <a class="ainow-icon-control" data-header-control="home" data-platform-header="home" href="../index.html"><span class="ainow-ui-icon" data-platform-icon="Home"></span></a>
-              <button type="button" class="ainow-icon-control ainow-menu-trigger mobile-menu-toggle" data-header-control="menu" onclick="event.stopPropagation(); App.toggleMobileMenu()" data-i18n-aria-label="menu.open"><span class="ainow-ui-icon" data-platform-icon="Menu"></span></button>
-            </div>
-          </div>
-        </header>
-
-        <aside class="app-sidebar ainow-sidebar ainow-sidebar-desktop">
-            <div id="sidebar-content"></div>
-        </aside>
-
-        <main class="app-main" id="main-content">
-            <div id="view-home"    class="view-section"></div>
-            <div id="view-guide"   class="view-section hidden"></div>
-            <div id="view-prompts" class="view-section hidden"></div>
-            <div id="view-tools"   class="view-section hidden"></div>
-            <div id="view-resources" class="view-section hidden"></div>
-            <div id="view-glossary" class="view-section hidden"></div>
-
-            <footer class="platform-footer" id="platform-footer"></footer>
-        </main>
+        <footer class="platform-footer no-print" id="platform-footer"></footer>
     </div>
 
+    <div id="reader"></div>
+    <div id="toast" class="ainow-toast no-print" role="status" aria-live="polite"></div>
 
+    <script defer src="views/home.js?v=96"></script>
+    <script defer src="views/audience.js?v=96"></script>
+    <script defer src="views/guide.js?v=96"></script>
+    <script defer src="views/prompts.js?v=96"></script>
+    <script defer src="views/tools.js?v=96"></script>
+    <script defer src="views/resources.js?v=96"></script>
+    <script defer src="views/glossary.js?v=96"></script>
 
-    <div id="prompt-detail-modal" class="modal-overlay prompt-dialog-overlay" role="dialog" aria-modal="true"
-         aria-labelledby="prompt-detail-title" aria-hidden="true"
-         onclick="if(event.target === this) App.closePromptDetail()">
-        <div class="prompt-dialog-reader" tabindex="-1">
-            <div class="prompt-dialog-header">
-                <div class="pd-head-text">
-                    <h2 id="prompt-detail-title" class="pd-title"></h2>
-                </div>
-                <button class="prompt-dialog-close" onclick="App.closePromptDetail()" data-i18n-aria-label="prompts.close" aria-label="Close">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="prompt-dialog-body">
-                <div id="prompt-detail-meta" class="prompt-dialog-meta"></div>
-                <div id="prompt-detail-tools" class="ainow-prompt-tools"></div>
-                <div id="prompt-detail-body" class="prompt-dialog-source ainow-prompt-content"></div>
-                <label id="prompt-detail-editor" class="ainow-prompt-editor" hidden><span class="sr-only"></span><textarea id="prompt-detail-input" maxlength="100000" oninput="App._detailText=this.value"></textarea></label>
-
-            </div>
-
-            <div class="prompt-dialog-footer">
-                <div class="prompt-dialog-actions">
-                    <button type="button" class="ainow-button prompt-dialog-copy" onclick="App.copyDetailPrompt(this)" data-i18n-aria-label="prompts.copy" aria-label="Copy" data-i18n-title="prompts.copy" title="Copy">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        <span class="prompt-dialog-action-label" data-i18n="prompts.copy">Копирај</span>
-                    </button>
-                    <div id="prompt-detail-ai" class="prompt-dialog-apps"></div>
-                </div>
-                <p id="prompt-detail-hint"></p>
-            </div>
-        </div>
-    </div>
-
-    <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true" onclick="if(event.target === this) App.closePrivacyModal()">
-        <div class="modal-content" style="max-height: 85vh; width: 500px; display: flex; flex-direction: column;">
-            <div
-                style="padding: 24px 32px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
-                <h2 id="privacy-modal-title" data-i18n="privacy.title"
-                    style="font-size: 20px; font-weight: 700; color: var(--primary); margin: 0;">Приватност на Прво
-                    Место</h2>
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <span
-                        style="font-size: 11px; color: var(--text-tertiary); background: var(--bg-body); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border-light); font-family: monospace;">ESC</span>
-                    <button onclick="App.closePrivacyModal()" aria-label="Close"
-                        style="color: var(--text-tertiary); font-size: 28px; line-height: 1; background: transparent; border: none; cursor: pointer; padding: 0;">&times;</button>
-                </div>
-            </div>
-
-            <div style="overflow-y: auto; padding: 32px; flex: 1;">
-                <div
-                    style="background: var(--bg-body); padding: 20px; border-radius: 12px; margin-bottom: 24px; border: 1px solid var(--border-light);">
-                    <p data-i18n="privacy.intro"
-                        style="font-size: 14px; line-height: 1.6; color: var(--text-primary); margin: 0;">
-                        Оваа платформа е дизајнирана со цел да биде целосно безбедна и приватна. Ние веруваме дека
-                        едукацијата треба да биде достапна за секого, без потреба од следење или споделување лични
-                        информации. Податоците кои ги генерирате остануваат само кај вас.
-                    </p>
-                </div>
-
-                <div style="display: flex; flex-direction: column; gap: 28px;">
-                    <div style="display: flex; gap: 16px;">
-                        <div style="font-size: 24px;">🔒</div>
-                        <div>
-                            <h3 data-i18n="privacy.f1.title"
-                                style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary);">
-                                Без кориснички профили</h3>
-                            <p data-i18n="privacy.f1.desc"
-                                style="color: var(--text-secondary); line-height: 1.5; font-size: 14px; margin: 0;">
-                                Платформата е целосно отворена. Не собираме ваши лични податоци како име, е-пошта или
-                                телефон.</p>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; gap: 16px;">
-                        <div style="font-size: 24px;">💾</div>
-                        <div>
-                            <h3 data-i18n="privacy.f2.title"
-                                style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary);">
-                                Локално зачувување</h3>
-                            <p data-i18n="privacy.f2.desc"
-                                style="color: var(--text-secondary); line-height: 1.5; font-size: 14px; margin: 0;">
-                                Вашиот напредок и претпочитани содржини се чуваат исклучиво во вашиот прелистувач
-                                (LocalStorage).</p>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; gap: 16px;">
-                        <div style="font-size: 24px;">🕵️</div>
-                        <div>
-                            <h3 data-i18n="privacy.f3.title"
-                                style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary);">
-                                Без следење</h3>
-                            <p data-i18n="privacy.f3.desc"
-                                style="color: var(--text-secondary); line-height: 1.5; font-size: 14px; margin: 0;">Не
-                                користиме колачиња (cookies) или надворешни алатки кои би можеле да го компромитираат
-                                вашиот идентитет.</p>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; gap: 16px;">
-                        <div style="font-size: 24px;">🔓</div>
-                        <div>
-                            <h3 data-i18n="privacy.f4.title"
-                                style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary);">
-                                Транспарентна сигурност</h3>
-                            <p data-i18n="privacy.f4.desc"
-                                style="color: var(--text-secondary); line-height: 1.5; font-size: 14px; margin: 0;">
-                                Кодот е јавен и достапен за проверка. Транспарентноста е најголема гаранција за вашата
-                                безбедност.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                style="padding: 24px 32px; border-top: 1px solid var(--border-light); flex-shrink: 0; background: var(--bg-card);">
-                <button onclick="App.closePrivacyModal()"
-                    style="width: 100%; background: var(--primary); color: white; padding: 14px; border-radius: 12px; font-weight: 700; transition: all 0.2s; border: none; cursor: pointer; font-size: 16px;"
-                    onmouseover="this.style.opacity='0.9'; this.style.transform='translateY(-1px)';"
-                    onmouseout="this.style.opacity='1'; this.style.transform='none'">
-                    <span data-i18n="privacy.btn">Разбрав</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div id="onboarding-modal" class="modal-overlay onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="onboarding-modal-title" aria-hidden="true" onclick="if(event.target === this) App.closeOnboardingModal()">
-        <div class="modal-content onboarding-modal-panel">
-            <div class="onboarding-accent" aria-hidden="true"></div>
-            <header class="onboarding-header">
-                <div class="onboarding-header-text">
-                    <h2 id="onboarding-modal-title" class="onboarding-welcome-title" data-i18n="onboarding.title">Добредојдовте</h2>
-                    <p class="onboarding-welcome-sub" data-i18n="onboarding.subtitle">Платформа за ВИ-писменост AINOW</p>
-                    <div class="onboarding-progress-block">
-                        <p id="onboarding-progress" class="onboarding-progress-label" aria-live="polite"></p>
-                        <div class="onboarding-progress-track" aria-hidden="true">
-                            <div class="onboarding-progress-fill"></div>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" class="onboarding-close" onclick="App.closeOnboardingModal()" data-i18n-aria-label="onboarding.close" aria-label="Затвори вовед">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <path d="M18 6L6 18M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </header>
-            <div class="onboarding-body">
-                <div data-onboarding-step="0" class="onboarding-slide">
-                    <div class="onboarding-slide-inner">
-                        <div class="onboarding-slide-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 2v20"/></svg>
-                        </div>
-                        <div class="onboarding-slide-panel">
-                            <p class="onboarding-slide-title" data-i18n="onboarding.slide.1.title">Што е оваа платформа?</p>
-                            <p class="onboarding-slide-body" data-i18n="onboarding.slide.1.body">Платформата за ВИ-писменост AINOW е бесплатна за наставници и училишта: водич, промптови, алатки и материјали за печатење на едно место. Откако ќе се вчита еднаш, многу од содржините работат и без интернет. Нема кориснички профили и нема регистрација — промптовите што ги копирате и поставките што ги зачувува прелистувачот остануваат кај вас, не на сервер.</p>
-                        </div>
-                    </div>
-                </div>
-                <div data-onboarding-step="1" class="onboarding-slide" hidden aria-hidden="true">
-                    <div class="onboarding-slide-inner">
-                        <div class="onboarding-slide-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                        </div>
-                        <div class="onboarding-slide-panel">
-                            <p class="onboarding-slide-title" data-i18n="onboarding.slide.2.title">Како се движите низ апликацијата?</p>
-                            <p class="onboarding-slide-body" data-i18n="onboarding.slide.2.body">Долу на екранот се главните копчиња: Почетна, Водич, Промптови, Алатки, Ресурси и За нас. Клик на логото и името AINOW Society горе лево секогаш ве враќа на почетната страница. На Почетна има картички за брз пристап до домашни, тестови и други делови од платформата.</p>
-                        </div>
-                    </div>
-                </div>
-                <div data-onboarding-step="2" class="onboarding-slide" hidden aria-hidden="true">
-                    <div class="onboarding-slide-inner">
-                        <div class="onboarding-slide-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </div>
-                        <div class="onboarding-slide-panel">
-                            <p class="onboarding-slide-title" data-i18n="onboarding.slide.3.title">Водич, промптови и алатки</p>
-                            <p class="onboarding-slide-body" data-i18n="onboarding.slide.3.body">Водич ги води основите и напредните теми по поглавја (основи, напредно, референци). Промптови се поделени по наставници и администрација; изберете категорија, отворете картичка и копирајте го текстот во ChatGPT, Claude или друг сервис. Алатки е каталог на проверени ВИ алатки со кратки описи и директни линкови — корисно кога брзо ви треба алатка за час, материјали или комуникација.</p>
-                        </div>
-                    </div>
-                </div>
-                <div data-onboarding-step="3" class="onboarding-slide" hidden aria-hidden="true">
-                    <div class="onboarding-slide-inner">
-                        <div class="onboarding-slide-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-                        </div>
-                        <div class="onboarding-slide-panel">
-                            <p class="onboarding-slide-title" data-i18n="onboarding.slide.4.title">Ресурси и печатење</p>
-                            <p class="onboarding-slide-body" data-i18n="onboarding.slide.4.body">Ресурси ги собира алатките за материјали: тестови по теми од водичот, домашни по поглавја со печатење или PDF, прирачници и извоз на листи со промпти. Можете да печатите од прелистувач или да зачувате како PDF за ученици. За домашни постои опција „Насоки“ за кратки насоки при оценување — само за наставник, не за ученик.</p>
-                        </div>
-                    </div>
-                </div>
-                <div data-onboarding-step="4" class="onboarding-slide" hidden aria-hidden="true">
-                    <div class="onboarding-slide-inner">
-                        <div class="onboarding-slide-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        </div>
-                        <div class="onboarding-slide-panel">
-                            <p class="onboarding-slide-title" data-i18n="onboarding.slide.5.title">Јазик, речник и Помош</p>
-                            <p class="onboarding-slide-body" data-i18n="onboarding.slide.5.body">Горе десно: глобус за јазик (македонски, албански, англиски), месечина за светла или темна тема, икона за речник на поими со пребарување. Копчето Помош (?) отвора цел страница со чекори, совети и ЧПП. На телефон користете го менито за брзи врски; Escape затвора модални прозорци и панели.</p>
-                        </div>
-                    </div>
-                </div>
-                <div data-onboarding-step="5" class="onboarding-slide" hidden aria-hidden="true">
-                    <div class="onboarding-slide-inner">
-                        <div class="onboarding-slide-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        </div>
-                        <div class="onboarding-slide-panel">
-                            <p class="onboarding-slide-title" data-i18n="onboarding.slide.6.title">Приватност и одговорна употреба</p>
-                            <p class="onboarding-slide-body" data-i18n="onboarding.slide.6.body">Во подножјето „Приватност на прво место“ е објаснето како се чуваат податоците. Не се најавувате на сервер; ажурирањата на апликацијата понекогаш бараат освежување на страницата. Препорака: прочитајте ги безбедноста и етиката во Водичот пред да споделувате излез од ВИ со ученици. Потоа истражете ја Почетна или отворете го Водичот од долното мени.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <footer class="onboarding-footer">
-                <div class="onboarding-footer-actions">
-                    <button type="button" class="onboarding-btn onboarding-btn--secondary" id="onboarding-btn-back" onclick="App.onboardingGoBack()" hidden data-i18n-aria-label="onboarding.back" aria-label="Назад">
-                        <span class="onboarding-btn-label" data-i18n="onboarding.back">Назад</span>
-                        <svg class="onboarding-btn-icon onboarding-btn-icon-only" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"></path></svg>
-                    </button>
-                    <button type="button" class="onboarding-btn onboarding-btn--primary" id="onboarding-btn-next" onclick="App.onboardingGoNext()" data-i18n-aria-label="onboarding.next" aria-label="Следно">
-                        <span class="onboarding-btn-label" data-i18n="onboarding.next">Следно</span>
-                        <svg class="onboarding-btn-icon onboarding-btn-icon-only" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"></path></svg>
-                    </button>
-                    <button type="button" class="onboarding-btn onboarding-btn--primary" id="onboarding-btn-done" onclick="App.closeOnboardingModal()" hidden data-i18n-aria-label="onboarding.done" aria-label="Заврши">
-                        <span class="onboarding-btn-label" data-i18n="onboarding.done">Заврши</span>
-                        <svg class="onboarding-btn-icon onboarding-btn-icon-only" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"></path></svg>
-                    </button>
-                </div>
-            </footer>
-        </div>
-    </div>
-
-    <div id="sidebar-overlay" class="modal-overlay" onclick="App.toggleMobileMenu()"></div>
-
-    <script defer src="views/home.js?v=95"></script>
-    <script defer src="views/guide.js?v=95"></script>
-    <script defer src="views/prompts.js?v=95"></script>
-    <script defer src="views/tools.js?v=95"></script>
-    <script defer src="views/resources.js?v=95"></script>
-    <script defer src="views/glossary.js?v=95"></script>
-
-    <script defer src="js/glossary-data.js?v=95"></script>
-    <script defer src="js/i18n.js?v=95"></script>
-    <script defer src="js/engine.js?v=95"></script>
-    <script defer src="js/router.js?v=95"></script>
-    <script defer src="js/app.js?v=95"></script>
+    <script defer src="js/sheet-texts.js?v=96"></script>
+    <script defer src="js/test-maker.js?v=96"></script>
+    <script defer src="js/sheets.js?v=96"></script>
+    <script defer src="../assets/zip.js?v=96"></script>
+    <script defer src="js/word-file.js?v=96"></script>
+    <script defer src="js/sheet-printer.js?v=96"></script>
+    <script defer src="js/tools-data.js?v=96"></script>
+    <script defer src="js/glossary-data.js?v=96"></script>
+    <script defer src="js/i18n.js?v=96"></script>
+    <script defer src="js/engine.js?v=96"></script>
+    <script defer src="js/router.js?v=96"></script>
+    <script defer src="js/app.js?v=96"></script>
 
     <script>
-        if (window.location.protocol !== 'file:') {
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = 'manifest.json';
-            document.head.appendChild(manifestLink);
-
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('./service-worker.js').then(reg => {
-                        reg.addEventListener('updatefound', () => {
-                            const newWorker = reg.installing;
-                            newWorker.addEventListener('statechange', () => {
-                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                    if (window.App) App.showUpdateBanner();
-                                }
-                            });
-                        });
-                    });
-                });
-            }
+        if (location.protocol !== 'file:') {
+            const manifest = document.createElement('link');
+            manifest.rel = 'manifest';
+            manifest.href = 'manifest.json';
+            document.head.append(manifest);
+            if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
         }
-</script>
+    </script>
 </body>
 
 </html>

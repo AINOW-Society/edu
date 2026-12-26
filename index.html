@@ -3,265 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AINOW — Платформа за ВИ писменост</title>
-<meta name="description" content="AINOW: ВИ писменост за образование, бизнис и развој. Работи офлајн, без сметка и без следење. Отворен код.">
-<meta name="author" content="Suad Seferi">
-<meta name="theme-color" content="#d97757">
+<title>AINOW: научете да користите ВИ на час, на работа и во проекти</title>
+<meta name="description" content="Бесплатни водичи, готови промптови и ВИ алатки за образование, бизнис и развој. Работи офлајн, без регистрација.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://edu.ainow.mk/">
 <link rel="icon" type="image/svg+xml" href="edu/assets/logo.svg">
 <link rel="icon" type="image/png" href="edu/assets/logo.png">
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=95">
-<link rel="stylesheet" href="landing.css?v=95">
-<link rel="manifest" href="manifest.json">
-
-<meta property="og:title" content="AINOW — ВИ писменост и промпт алатки">
-<meta property="og:description" content="Бесплатна платформа за ВИ писменост за наставници, плус промпт алатки за бизнис. Работи офлајн и е со отворен код.">
+<link rel="apple-touch-icon" href="edu/assets/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://edu.ainow.mk/">
 <meta property="og:site_name" content="AINOW Society">
+<meta property="og:title" content="AINOW: научете да користите ВИ на час, на работа и во проекти">
+<meta property="og:description" content="Бесплатни водичи, готови промптови и ВИ алатки за образование, бизнис и развој. Работи офлајн, без регистрација.">
+<meta property="og:url" content="https://edu.ainow.mk/">
 <meta property="og:locale" content="mk_MK">
 <meta property="og:locale:alternate" content="sq_AL">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://edu.ainow.mk/edu/assets/ainow.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AINOW — ВИ писменост и промпт алатки">
-<meta name="twitter:description" content="Бесплатна платформа за ВИ писменост за наставници, плус промпт алатки за бизнис. Работи офлајн и е со отворен код.">
-<meta name="twitter:image" content="https://edu.ainow.mk/edu/assets/ainow.png">
+<meta name="author" content="Suad Seferi">
+<link rel="manifest" href="manifest.json">
 
 <script>
 (function () {
-
-    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
-                     || window.navigator.standalone === true;
-    if (standalone) { window.location.replace('./edu/index.html'); }
-
+    var page = document.documentElement;
+    page.classList.add('is-starting');
     try {
-        if (localStorage.getItem('ainow-theme') === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
+        if ((localStorage.getItem('ainow-theme') || localStorage.getItem('theme')) === 'dark') page.setAttribute('data-theme', 'dark');
     } catch (e) {}
+    window.addEventListener('load', function () { page.classList.remove('is-starting'); });
 })();
 </script>
-<script src="assets/platform.js?v=95"></script><script src="assets/platform-navigation.js?v=95"></script>
-<link rel="stylesheet" href="assets/platform.css?v=95">
-<link rel="stylesheet" href="assets/design-system.css?v=95">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=96">
+<link rel="stylesheet" href="assets/platform.css?v=96">
+<link rel="stylesheet" href="assets/design-system.css?v=96">
+<link rel="stylesheet" href="landing.css?v=96">
 </head>
-<body>
+<body class="start-page">
 
-<header class="topbar">
-    <div class="lang-row" role="group" aria-label="Language">
-        <button class="lang-btn" data-lang="mk" type="button">MK</button>
-        <button class="lang-btn" data-lang="sq" type="button">SQ</button>
-        <button class="lang-btn" data-lang="en" type="button">EN</button>
+<header class="ainow-header" id="start-header"></header>
+
+<main id="start">
+    <div class="start-page">
+        <header class="start-intro">
+            <h1>За што сакате да користите ВИ?</h1>
+            <p>Бесплатни водичи и готови барања за ВИ од AINOW Society. AINOW работи без интернет, без регистрација и без следење. За ChatGPT и за другите ВИ апликации треба интернет, а за некои и најава.</p>
+            <nav aria-label="Изберете каде да почнете">
+                <a class="ainow-button" href="edu/index.html">Образование</a>
+                <a class="ainow-button" href="biz/index.html">Бизнис</a>
+                <a class="ainow-button" href="dev/index.html">Развој</a>
+            </nav>
+        </header>
     </div>
-    <div class="topbar-actions">
-    <button id="theme-btn" class="icon-btn" type="button" data-t-aria="theme" aria-label="Theme">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-    </button>
-    <a class="platform-header-link" data-platform-chooser="about" href="about.html" aria-label="About"></a>
-    </div>
-</header>
-
-<main class="wrap">
-
-    <div class="intro">
-        <div class="intro-mark" data-platform-logo></div>
-        <h1 class="ainow-visually-hidden">AINOW Society</h1>
-        <p class="tag" data-t="tagline">Изберете платформа</p>
-        <p class="note" data-t="note">Три простори за учење. Офлајн, без сметка и без следење. Отворен код.</p>
-    </div>
-
-    <div class="cards">
-
-        <a class="card card--edu" href="./edu/index.html">
-            <div class="card-core">
-                <div class="card-head">
-                    <span class="card-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                    </span>
-                    <h2 data-t="edu.title">Образование</h2>
-                    <span class="badge" data-t="edu.badge">Бесплатно</span>
-                </div>
-                <p class="card-desc" data-t="edu.desc">Водич за ВИ писменост, промптови, алатки и материјали за наставници.</p>
-                <ul class="card-stats">
-                    <li><b>1.106</b> <span data-t="edu.f1">промптови</span></li>
-                    <li><b>19</b> <span data-t="edu.f2">поглавја</span></li>
-                    <li><b>60</b> <span data-t="edu.f3">поими</span></li>
-                    <li><b>57</b> <span data-t="edu.f4">алатки</span></li>
-                </ul>
-                <span class="card-go"><span data-t="edu.cta">Отвори</span> <i aria-hidden="true">&rarr;</i></span>
-            </div>
-        </a>
-
-        <a class="card card--biz" href="./biz/index.html">
-            <div class="card-core">
-                <div class="card-head">
-                    <span class="card-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-                    </span>
-                    <h2 data-t="biz.title">Бизнис</h2>
-                    <span class="badge badge--biz" data-t="biz.badge">Бесплатно</span>
-                </div>
-                <p class="card-desc" data-t="biz.desc">Промптови, агенти и сценарија за професионална употреба.</p>
-                <ul class="card-stats">
-                    <li><b>3.270</b> <span data-t="biz.f1">промптови</span></li>
-                    <li><b>2.190</b> <span data-t="biz.f2">агенти</span></li>
-                    <li><b>453</b> <span data-t="biz.f3">сценарија</span></li>
-                    <li><b>33</b> <span data-t="biz.f4">области</span></li>
-                </ul>
-                <span class="card-go"><span data-t="biz.cta">Отвори</span> <i aria-hidden="true">&rarr;</i></span>
-            </div>
-        </a>
-
-        <a class="card card--dev" href="./dev/index.html">
-            <div class="card-core">
-                <div class="card-head"><span class="card-icon" aria-hidden="true"><img src="dev/assets/workspace.svg" width="22" height="22" alt=""></span><h2 data-t="dev.title">Развој</h2><span class="badge badge--dev" data-t="edu.badge">Бесплатно</span></div>
-                <p class="card-desc" data-t="dev.desc">Научете ВИ алатки, вештини, конектори и практични текови за развој.</p>
-                <ul class="card-stats"><li><b>13</b><span data-t="edu.f2">поглавја</span></li><li><b>1.000</b><span data-t="dev.skills">вештини</span></li><li><b>1.000</b><span>MCP</span></li><li><b>200</b><span data-t="dev.workflows">текови</span></li></ul>
-                <span class="card-go"><span data-t="edu.cta">Отвори</span><i aria-hidden="true">&rarr;</i></span>
-            </div>
-        </a>
-    </div>
-
 </main>
 
 <footer class="platform-footer" id="platform-footer"></footer>
 
-<script>
-(function () {
-    var T = {
-        mk: {
-            title: 'AINOW — Платформа за ВИ писменост',
-            tagline: 'Изберете платформа',
-            'dev.title': 'Развој', 'dev.desc': 'Научете ВИ алатки, вештини, конектори и практични текови за развој.', 'dev.skills': 'вештини', 'dev.workflows': 'текови',
-            'edu.title': 'Образование', 'edu.badge': 'Бесплатно', 'edu.cta': 'Отвори',
-            'edu.desc': 'Водич за ВИ писменост, промптови, алатки и материјали за наставници.',
-            'edu.f1': 'промптови',
-            'edu.f2': 'поглавја',
-            'edu.f3': 'поими',
-            'edu.f4': 'алатки',
-            'biz.title': 'Бизнис', 'biz.badge': 'Бесплатно', 'biz.cta': 'Отвори',
-            'biz.desc': 'Промптови, агенти и сценарија за професионална употреба.',
-            'biz.f1': 'промптови',
-            'biz.f2': 'агенти',
-            'biz.f3': 'сценарија',
-            'biz.f4': 'области',
-            note: 'Три простори за учење. Офлајн, без сметка и без следење. Отворен код.',
-            theme: 'Смени тема',
-            footer: '© 2026 AINOW Society · GPLv3'
-        },
-        sq: {
-            title: 'AINOW — Platformë për shkrim-leximin e IA',
-            tagline: 'Zgjidhni platformën',
-            'dev.title': 'Zhvillimi', 'dev.desc': 'Mësoni mjetet IA, aftësitë, lidhësit dhe rrjedhat praktike të ndërtimit.', 'dev.skills': 'aftësi', 'dev.workflows': 'rrjedha',
-            'edu.title': 'Arsimi', 'edu.badge': 'Falas', 'edu.cta': 'Hap',
-            'edu.desc': 'Udhëzues për shkrim-leximin e IA, prompte, mjete dhe materiale për mësimdhënësit.',
-            'edu.f1': 'prompte',
-            'edu.f2': 'kapituj',
-            'edu.f3': 'terma',
-            'edu.f4': 'mjete',
-            'biz.title': 'Biznesi', 'biz.badge': 'Falas', 'biz.cta': 'Hap',
-            'biz.desc': 'Prompte, agjentë dhe skenarë për përdorim profesional.',
-            'biz.f1': 'prompte',
-            'biz.f2': 'agjentë',
-            'biz.f3': 'skenarë',
-            'biz.f4': 'fusha',
-            note: 'Tri hapësira mësimi. Offline, pa llogari dhe pa gjurmim. Kod i hapur.',
-            theme: 'Ndrysho temën',
-            footer: '© 2026 AINOW Society · GPLv3'
-        },
-        en: {
-            title: 'AINOW — AI literacy and prompt tools',
-            tagline: 'Choose a platform',
-            'dev.title': 'Development', 'dev.desc': 'Learn AI tools, skills, connectors and practical building workflows.', 'dev.skills': 'skills', 'dev.workflows': 'workflows',
-            'edu.title': 'Education', 'edu.badge': 'Free', 'edu.cta': 'Open',
-            'edu.desc': 'AI literacy guide, prompts, tools and classroom materials for teachers.',
-            'edu.f1': 'prompts',
-            'edu.f2': 'chapters',
-            'edu.f3': 'terms',
-            'edu.f4': 'tools',
-            'biz.title': 'Business', 'biz.badge': 'Free', 'biz.cta': 'Open',
-            'biz.desc': 'Prompts, agents and situations for professional use.',
-            'biz.f1': 'prompts',
-            'biz.f2': 'agents',
-            'biz.f3': 'situations',
-            'biz.f4': 'fields',
-            note: 'Three learning workspaces. Offline, with no account and no tracking. Open source.',
-            theme: 'Toggle theme',
-            footer: '© 2026 AINOW Society · GPLv3'
-        }
-    };
-
-    function syncThemeIcon() {
-        document.getElementById('theme-btn').innerHTML=AINOWPlatform.icon(document.documentElement.getAttribute('data-theme')==='dark'?'Sun':'Moon');
-    }
-
-    function apply(lang) {
-        var dict = T[lang] || T.mk;
-        syncThemeIcon();
-        document.querySelectorAll("[data-platform-logo]").forEach(el=>{el.innerHTML=AINOWPlatform.logo();});
-        document.documentElement.lang = lang;
-        document.getElementById('platform-footer').innerHTML=AINOWPlatform.footer(lang);
-        document.querySelectorAll('[data-platform-chooser]').forEach(link=>{const key=link.dataset.platformChooser;link.innerHTML=AINOWPlatform.icon(key==='help'?'CircleHelp':'Info');link.setAttribute('aria-label',AINOWPlatform.text(lang,key));link.title=AINOWPlatform.text(lang,key);});
-        if (dict.title) { document.title = dict.title; }
-        document.querySelectorAll('[data-t]').forEach(function (el) {
-            var k = el.getAttribute('data-t');
-            if (dict[k]) el.textContent = dict[k];
-        });
-        document.querySelectorAll('[data-t-aria]').forEach(function (el) {
-            var k = el.getAttribute('data-t-aria');
-            if (dict[k]) el.setAttribute('aria-label', dict[k]);
-        });
-        document.querySelectorAll('.lang-btn').forEach(function (b) {
-            b.classList.toggle('active', b.dataset.lang === lang);
-        });
-
-        try {
-            localStorage.setItem('ainow-lang', lang);
-            localStorage.setItem('ainow_lang', lang);
-            localStorage.setItem('language', lang);
-        } catch (e) {}
-    }
-
-    var saved = 'mk';
-    try {
-        saved = localStorage.getItem('ainow-lang')
-             || localStorage.getItem('ainow_lang')
-             || localStorage.getItem('language')
-             || 'mk';
-    } catch (e) {}
-    if (!T[saved]) { saved = 'mk'; }
-
-    document.querySelectorAll('.lang-btn').forEach(function (b) {
-        b.addEventListener('click', function () { apply(b.dataset.lang); });
-    });
-
-    document.getElementById('theme-btn').addEventListener('click', function () {
-        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (dark) { document.documentElement.removeAttribute('data-theme'); }
-        else { document.documentElement.setAttribute('data-theme', 'dark'); }
-        syncThemeIcon();
-        try { localStorage.setItem('ainow-theme', dark ? 'light' : 'dark'); localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-    });
-
-    apply(saved);
-    function syncPreferences() {
-        try {
-            var language = localStorage.getItem('ainow-lang') || localStorage.getItem('ainow_lang') || localStorage.getItem('language');
-            if (T[language] && document.documentElement.lang !== language) apply(language);
-            var theme = (localStorage.getItem('ainow-theme') || localStorage.getItem('theme')) === 'dark' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', theme);
-            syncThemeIcon();
-        } catch (_) {}
-    }
-    ['storage','pageshow','focus'].forEach(function(type) { window.addEventListener(type, syncPreferences); });
-})();
-</script>
-
-
-
+<script src="assets/platform.js?v=96"></script>
+<script src="assets/platform-navigation.js?v=96"></script>
+<script src="assets/ui.js?v=96"></script>
+<script src="assets/quick-search.js?v=96"></script>
+<script src="assets/prompt-text.js?v=96"></script>
+<script src="assets/prompt-actions.js?v=96"></script>
+<script src="dev/core.js?v=96"></script>
+<script src="assets/platform-start.js?v=96"></script>
 </body>
 </html>

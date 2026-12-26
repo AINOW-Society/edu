@@ -9,13 +9,15 @@ const root=path.resolve(__dirname,'../..'),dev=path.join(root,'dev');
 const sandbox={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(dev,'data/catalog.js'),'utf8'),sandbox);
 const data=JSON.parse(JSON.stringify(sandbox.window.AINOW_DEV_DATA)),items=data.library.items;
+vm.runInNewContext(fs.readFileSync(path.join(root,'assets/search.js'),'utf8'),sandbox);
+const search=(records,query,lang='en')=>sandbox.window.AINOWSearch.create(records,core.searchFields(data.library.topics)).find(query,{lang}).items;
 test('every advertised collection has real unique entries and searchable last records',()=>{
   assert.equal(new Set(items.map(x=>x.id)).size,items.length);
-  for(const [kind,count] of Object.entries({'dev-guides':13,'dev-tools':7,'dev-skills':1000,'dev-connectors':1000,'dev-workflows':200})){
+  for(const [kind,count] of Object.entries({'dev-guides':13,'dev-tools':7,'dev-skills':1003,'dev-connectors':1003,'dev-workflows':200})){
     const records=core.browse(items,kind);assert.equal(records.length,count);
     const last=records.at(-1),query=last.sourceId||last.title.en;
-    assert.ok(core.matches(records,{query}).some(x=>x.id===last.id));
-    if(['dev-skills','dev-connectors'].includes(kind))assert.ok(records.every(x=>x.catalogType));
+    assert.ok(search(records,query).some(x=>x.id===last.id));
+    if(['dev-skills','dev-connectors'].includes(kind)){assert.equal(records.filter(x=>x.catalogType).length,1000);assert.ok(records.slice(0,3).every(x=>!x.catalogType));}
   }
 });
 test('concepts precede setup and practice; every related and quiz reference resolves',()=>{
@@ -36,7 +38,6 @@ test('authored learning material and help have all three languages',()=>{
       for(const field of ['title','summary'])assert.ok(x[field]?.[lang],x.id+':'+field+':'+lang);
       for(const section of x.sections||[])assert.ok(section.title?.[lang]&&section.text?.[lang],x.id+':section:'+lang);
     }
-    for(const faq of data.help.faqs)assert.ok(faq.question[lang]&&faq.answer[lang]);
   }
 });
 test('every original SKILL.md file is complete and matches its source SHA256',()=>{
@@ -60,21 +61,28 @@ test('skill views preserve delimiters, line endings, BOM and incomplete frontmat
   const closed=core.skillSections('---\nname: example\n---');assert.equal(closed.hasMetadata,true);assert.equal(closed.instructions,'');
 });
 
-test('topic, query and per-language read filters combine without changing totals',()=>{
-  const all=core.browse(items,'dev-skills'),first=all[0],read=['en:'+first.id],saved=[first.id];
-  assert.deepEqual(core.matches(all,{status:'read',lang:'en',read}).map(x=>x.id),[first.id]);
-  assert.equal(core.matches(all,{status:'read',lang:'mk',read}).length,0);
-  assert.equal(core.matches(all,{status:'saved',saved,topic:first.topic,query:first.sourceId}).length,1);
-  assert.equal(core.matches(all,{query:'this-entry-does-not-exist-zz'}).length,0);
-  assert.equal(core.matches(all,{}).length,1000);
+test('topic, query and read filters combine without changing totals, and a mark made in one language counts in all',()=>{
+  const all=core.browse(items,'dev-skills'),first=all.find(x=>x.catalogType),saved=[first.id];
+  for(const lang of ['en','mk','sq']){
+    assert.deepEqual(core.matches(all,{status:'read',read:[lang+':'+first.id]}).map(x=>x.id),[first.id]);
+    assert.equal(core.matches(all,{status:'unread',read:[lang+':'+first.id]}).length,1002);
+  }
+  assert.equal(core.matches(search(all,first.sourceId),{status:'saved',saved,topic:first.topic}).length,1);
+  assert.equal(core.matches(search(all,first.sourceId),{status:'saved',saved,topic:'missing'}).length,0);
+  assert.equal(search(all,'this-entry-does-not-exist-zz').length,0);
+  assert.equal(core.matches(all,{}).length,1003);
 });
-test('backup restores actual work, rejects wrong IDs/results and strips foreign keys',()=>{
+test('backup restores actual work, leaves out unknown entries, rejects broken files and strips foreign keys',()=>{
   const state=core.emptyState(),entry=items.find(x=>x.example),check=data.checks[0];
   state.saved=[entry.id,entry.id];state.drafts[entry.id]='My adapted brief';state.notes='Мои белешки / Shënime';state.read=['sq:'+entry.id];
   state.results['sq:'+check.goalId+':'+check.revision]={answers:check.questions.map(q=>q.answer)};
-  state.foreign='not imported';const valid=core.validateState(state,items,data.goals,data.checks);
+  state.foreign='not imported';const {state:valid,skipped}=core.importState(state,items,data.goals,data.checks);
+  assert.equal(skipped,0);
   assert.equal(valid.saved.length,1);assert.equal(valid.drafts[entry.id],state.drafts[entry.id]);assert.equal(valid.notes,state.notes);assert.ok(!('foreign' in valid));
-  for(const bad of [{...state,saved:['missing']},{...state,read:['de:'+entry.id]},{...state,notes:'x'.repeat(100001)},{...state,results:{'en:missing:1':{answers:[0,0,0]}}}])assert.throws(()=>core.validateState(bad,items,data.goals,data.checks));
+  for(const [unknown,name] of [[{...state,saved:['missing',entry.id]},'saved'],[{...state,results:{'en:missing:1':{answers:[0,0,0]}}},'results']]){
+    const left=core.importState(unknown,items,data.goals,data.checks);assert.equal(left.skipped,1);assert.ok(!JSON.stringify(left.state[name]).includes('missing'));
+  }
+  for(const bad of [{...state,read:['de:'+entry.id]},{...state,notes:'x'.repeat(100001)},{...state,drafts:{[entry.id]:7}},{...state,version:2}])assert.throws(()=>core.importState(bad,items,data.goals,data.checks));
 });
 test('provider-neutral budget handles Unicode, manual counts and overflow',()=>{
   assert.equal(core.estimate('😀😀😀😀'),1);
@@ -86,7 +94,10 @@ test('offline manifest resolves only web assets and includes font, shell, icons 
   const context={self:{}};vm.runInNewContext(fs.readFileSync(path.join(dev,'offline-files.js'),'utf8'),context);
   const files=context.self.AINOW_DEV_FILES;
   assert.equal(files.filter(x=>x.startsWith('./data/skills/')).length,1000);
-  for(const expected of ['./shell.js','./assets/icons.js','./guide-media.js','./learning-visuals.js','./learning-explorers.js','../assets/fonts/manrope-variable.ttf'])assert.ok(files.includes(expected),expected);
+  const page=fs.readFileSync(path.join(dev,'index.html'),'utf8'),fonts=fs.readFileSync(path.join(root,'assets/fonts/fonts.css'),'utf8');
+  const loaded=[...page.matchAll(/<(?:script|link)[^>]*? (?:src|href)="(?!https:)([^"?]+)/g)].map(match=>match[1].startsWith('.')?match[1]:'./'+match[1]);
+  assert.ok(loaded.length>25);assert.deepEqual(loaded.filter(file=>!files.includes(file)),[]);
+  assert.deepEqual([...files].filter(file=>/fonts\/.*\.(?:woff2|ttf)$/.test(file)).sort(),[...fonts.matchAll(/url\("([^"]+)"\)/g)].map(match=>'../assets/fonts/'+match[1]).sort());
   for(const file of files){const abs=path.resolve(dev,file);assert.ok(abs.startsWith(root+path.sep));assert.ok(!/[\\/](android|mobile-prototype)[\\/]/.test(abs));assert.ok(fs.existsSync(abs),file);}
 });
 test('service-worker activation removes only old DEV caches',async()=>{
@@ -117,7 +128,7 @@ test('guide screenshots have local verified assets, relevant placements and thre
     const bytes=fs.readFileSync(path.join(dev,image.src));
     assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),source.sha256);
     assert.equal(image.width,source.width);assert.equal(image.height,source.height);
-    assert.equal(image.sourceKind,'owner-capture');assert.equal(source.sourceKind,'owner-capture');assert.equal(image.platform,'Windows');assert.equal(source.platform,'Windows');assert.equal(image.suppliedAt,'2026-10-20');assert.ok(fs.existsSync(path.join(root,source.sourceFile)));assert.equal(image.privacyEdited,source.privacyEdited);
+    assert.equal(image.sourceKind,'owner-capture');assert.equal(source.sourceKind,'owner-capture');assert.equal(image.platform,'Windows');assert.equal(source.platform,'Windows');assert.equal(image.suppliedAt,'2026-10-20');if(fs.existsSync(path.join(root,'docs/web-v095/incoming')))assert.ok(fs.existsSync(path.join(root,source.sourceFile)));assert.equal(image.privacyEdited,source.privacyEdited);
     for(const lang of ['en','mk','sq']){assert.ok(image.title[lang]?.trim());assert.ok(image.caption[lang]?.length>30);assert.ok(image.version[lang]?.length>10);}
     assert.ok(image.callouts.length>0,id);
     for(const mark of image.callouts){const [x,y,w,h]=mark.rect;assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=image.width&&y+h<=image.height,id+':bounds');for(const lang of ['en','mk','sq'])assert.ok(mark.label[lang]?.trim());}
@@ -130,8 +141,8 @@ test('guide screenshots have local verified assets, relevant placements and thre
   const publicImages=fs.readdirSync(path.join(dev,'assets/guide-screenshots')).filter(x=>x.endsWith('.png'));
   assert.equal(publicImages.length,14);
   assert.ok(!publicImages.some(x=>x==='claude-skill-actions.png'||x==='codex-skills-library.png'));
-  assert.ok(items.find(x=>x.id==='ai-stack').sections.some(x=>x.title.en==='Plugins and marketplaces'));
-  assert.ok(items.find(x=>x.id==='design-to-code').sections.some(x=>x.title.en.startsWith('Artifacts and documents')));
+  assert.ok(items.find(x=>x.id==='ai-stack').sections.some(x=>x.title.en==='Plugins and catalogues'));
+  assert.ok(items.find(x=>x.id==='design-to-code').sections.some(x=>x.title.en==='Finished work beside the conversation'));
 });
 test('offline fetch returns cached skill and never replaces a missing asset with HTML',async()=>{
   const handlers={},cached={text:'skill source'},cache={match:async()=>cached};

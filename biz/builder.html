@@ -1,18 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mk" data-accent="biz">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Builder · AINOW Business</title>
-  <link rel="icon" href="assets/logo-placeholder.png" type="image/png">
-
+  <title>Создавач · AINOW Business</title>
+  <meta name="description" content="Опишете ја задачата, изберете како да изгледа одговорот и копирајте ги готовите насоки во вашата ВИ апликација.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://edu.ainow.mk/biz/builder.html">
+  <link rel="icon" type="image/svg+xml" href="../edu/assets/logo.svg">
+  <link rel="icon" type="image/png" href="../edu/assets/logo.png">
+  <link rel="apple-touch-icon" href="../edu/assets/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AINOW Society">
+  <meta property="og:title" content="Создавач · AINOW Business">
+  <meta property="og:description" content="Опишете ја задачата, изберете како да изгледа одговорот и копирајте ги готовите насоки во вашата ВИ апликација.">
+  <meta property="og:url" content="https://edu.ainow.mk/biz/builder.html">
+  <meta property="og:locale" content="mk_MK">
+  <meta property="og:locale:alternate" content="sq_AL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://edu.ainow.mk/edu/assets/ainow.png">
+  <meta name="twitter:card" content="summary_large_image">
+
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "AI Agent Builder",
+      "name": "Builder · AINOW Business",
       "operatingSystem": "Any",
       "applicationCategory": "ProductivityApplication",
       "url": "https://edu.ainow.mk/biz/builder.html",
@@ -30,78 +44,18 @@
         "@type": "Person",
         "name": "Suad Seferi"
       },
-      "description": "Visually design, audit, and export custom AI agent instructions. Professional-grade prompt engineering tool for building custom intelligence assets."
+      "description": "Опишете ја задачата, изберете како да изгледа одговорот и копирајте ги готовите насоки во вашата ВИ апликација."
     }
 </script>
-  <meta name="description"
-    content="Visually design, audit, and export custom AI agent instructions. Professional-grade prompt engineering tool for building custom intelligence assets.">
-  <meta name="keywords"
-    content="prompt builder, agent generator, system instruction maker, ai tools, prompt engineering, custom ai, AINOW">
   <meta name="author" content="Suad Seferi - AINOW Society">
 
-  <meta property="og:title" content="AI Agent Builder | AINOW OS">
-  <meta property="og:description"
-    content="Design your own specialized AI agents with our visual prompt engineering IDE.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/logo-placeholder.png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=96">
+  <link rel="stylesheet" href="assets/style.css?v=96">
+<script src="../assets/platform.js?v=96"></script><script src="../assets/prompt-actions.js?v=96"></script><script src="../assets/platform-navigation.js?v=96"></script><script src="../assets/ui.js?v=96"></script><script src="../assets/quick-search.js?v=96"></script><script src="../assets/search.js?v=96"></script>
+    <script src="../assets/prompt-text.js?v=96"></script>
 
-  <script src="libs/tailwindcss.js?v=95"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            opal: {
-              bg: '#FAF9F7',
-              surface: '#FFFFFF',
-              sidebar: '#F7F5F2',
-              'sidebar-hover': '#F0EDE9',
-              DEFAULT: '#FAF9F7'
-            },
-            coral: {
-              DEFAULT: '#0F766E',
-              light: 'rgba(15, 118, 110, 0.15)',
-              hover: '#0D5C56',
-            },
-            purple: {
-              warm: '#8B7CFF',
-            },
-            charcoal: {
-              DEFAULT: '#2D2D2D',
-            },
-            stone: {
-              DEFAULT: '#6B6662',
-              light: '#9B9791',
-            },
-            mist: {
-              DEFAULT: '#EEEBE8',
-            }
-          },
-          fontFamily: {
-            sans: ['Manrope', 'system-ui', 'sans-serif'],
-            display: ['Manrope', 'system-ui', 'sans-serif'],
-          },
-          boxShadow: {
-            'level-1': '0 1px 3px rgba(0,0,0,0.03)',
-            'level-2': '0 4px 20px rgba(0,0,0,0.08)',
-            'level-3': '0 12px 48px rgba(0,0,0,0.12)',
-          },
-          backgroundImage: {
-            'gradient-gold-amber': 'linear-gradient(135deg, #FFD700 0%, #FFB347 100%)',
-          }
-        }
-      }
-    }
-</script>
-  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=95">
-  <link rel="stylesheet" href="assets/style.css?v=95">
-<link rel="stylesheet" href="../assets/workspaces.css?v=95">
-<script src="../assets/platform.js?v=95"></script><script src="../assets/prompt-actions.js?v=95"></script><script src="../assets/platform-navigation.js?v=95"></script>
-    <script src="../assets/prompt-text.js?v=95"></script>
-
-<link rel="stylesheet" href="../assets/platform.css?v=95">
-<link rel="stylesheet" href="../assets/design-system.css?v=95">
+<link rel="stylesheet" href="../assets/platform.css?v=96">
+<link rel="stylesheet" href="../assets/design-system.css?v=96">
 </head>
 
 <body class="biz-workspace ">
@@ -117,26 +71,25 @@
         }
       })();
 </script>
-  <script src="libs/vendor.js?v=95"></script>
-  <script src="libs/htm.js?v=95"></script>
-  <script src="libs/fuse.js?v=95"></script>
-  <script src="src/runtime.js?v=95"></script>
+  <script src="libs/vendor.js?v=96"></script>
+  <script src="libs/htm.js?v=96"></script>
+  <script src="src/runtime.js?v=96"></script>
 
-  <script src="locales/locales-en.js?v=95"></script>
-  <script src="locales/locales-mk.js?v=95"></script>
-  <script src="locales/locales-sq.js?v=95"></script>
-  <script src="locales/locales.js?v=95"></script>
-  <script src="src/config.js?v=95"></script>
-  <script src="src/hooks.js?v=95"></script>
-  <script src="src/components/layout/Footer.js?v=95"></script>
+  <script src="locales/locales-en.js?v=96"></script>
+  <script src="locales/locales-mk.js?v=96"></script>
+  <script src="locales/locales-sq.js?v=96"></script>
+  <script src="locales/locales.js?v=96"></script>
+  <script src="src/config.js?v=96"></script>
+  <script src="src/hooks.js?v=96"></script>
+  <script src="src/components/layout/Footer.js?v=96"></script>
 
-  <script src="src/components/layout/Header.js?v=95"></script>
-  <script src="src/components/layout/Sidebar.js?v=95"></script>
-  <script src="src/utils.js?v=95"></script>
-  <script src="src/components.js?v=95"></script>
-  <link rel="stylesheet" href="assets/builder.css?v=95">
-  <script src="src/builder-core.js?v=95"></script>
-  <script src="src/builder.js?v=95"></script>
+  <script src="src/components/layout/Header.js?v=96"></script>
+  <script src="src/components/layout/Sidebar.js?v=96"></script>
+  <script src="src/utils.js?v=96"></script>
+  <script src="src/components.js?v=96"></script>
+  <link rel="stylesheet" href="../assets/builder.css?v=96">
+  <script src="src/builder-core.js?v=96"></script>
+  <script src="src/builder.js?v=96"></script>
 </body>
 
 </html>

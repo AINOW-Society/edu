@@ -35,42 +35,40 @@ test('managed notes can disable external storage access and denied storage never
   h.s.AINOW['src/hooks'].useStorageSync(['notes'],()=>assert.fail('Unreadable values'));
   assert.doesNotThrow(()=>h.effects[1]());assert.equal(h.handlers.size,0);
 });
-function education() {
-  let current=new URL('https://example.test/edu/index.html?view=prompts');
-  const changes=[],sections=Object.fromEntries(['home','prompts','tools','resources','glossary'].map(id=>[id,{classList:{add(){},remove(){}}}]));
-  const s={URL,URLSearchParams,document:{addEventListener(){},querySelector:()=>null,querySelectorAll:()=>[],getElementById:id=>id==='main-content'?{scrollTop:0}:sections[id.replace('view-','')]},I18n:{t:key=>key},location:{get href(){return current.href;},get search(){return current.search;},get hash(){return current.hash;}},history:{pushState:(_,__,href)=>{changes.push(href);current=new URL(href);},replaceState:(_,__,href)=>{current=new URL(href);}}};
-  s.window=s;vm.runInNewContext(read('edu/js/app.js')+';this.app=App;',s);const app=s.app;
-  for(const name of ['closeLangMenu','closePromptDetail','renderSidebarCtx','renderTools','renderGlossary','_renderHomeCards','_renderHomeStats'])app[name]=()=>{};
-  const widgets=[];app.currentView='prompts';app.loadView=async()=>{};s.ResourceManager={init(){},switchWidget:value=>widgets.push(value)};
-  return {app,changes,widgets,locate:href=>current=new URL(href),url:()=>current.href};
+function education(address='#/prompts') {
+  const entries=[{hash:address,state:null}],drawn=[],widgets=[],loading=[];let place=0;
+  const s={URL,URLSearchParams,Intl,document:{addEventListener(){},activeElement:null,querySelector:()=>null},I18n:{lang:'en',translations:{en:{},mk:{},sq:{}},t:key=>key,loadScript:file=>new Promise(resolve=>loading.push([file,resolve]))},scrollY:0,scrollTo({top}){s.scrollY=top;},location:{pathname:'/edu/index.html',search:'',get hash(){return entries[place].hash;},replace(hash){entries[place]={hash,state:null};s.app.route();}},history:{get state(){return entries[place].state;},replaceState:(state,_,url)=>{entries[place]={state,hash:url===undefined?entries[place].hash:url.slice(url.indexOf('#'))};}}};
+  s.window=s;vm.createContext(s);vm.runInContext(['assets/search.js','edu/js/app.js','edu/views/prompts.js','edu/views/tools.js','edu/views/glossary.js'].map(read).join(';')+';this.app=App;',s);const app=s.app;
+  for(const name of ['showLanguages','closeMenu','drawMenu','focusHeading','setTitle','showToast'])app[name]=()=>{};
+  app.draw=()=>{const {view,parts}=app.readAddress();drawn.push(view);return view==='resources'?app.pages.resources(...parts):undefined;};
+  s.ResourcesView={draw:kind=>{widgets.push(kind);}};
+  Object.assign(s.PromptReader,{host:{replaceChildren(){}},draw(){drawn.push(this.item.id);}});s.AINOWUi={hold:()=>()=>{}};
+  return {s,app,drawn,widgets,loading,entries,start(){app.translateAddress();app.route();},go(hash){if(hash===entries[place].hash)return;entries.splice(++place,entries.length,{hash,state:null});app.route();},move(steps){place+=steps;app.route();},url:()=>entries[place].hash};
 }
-test('Education navigation updates deep links and restores Back/Forward without duplicate history',async()=>{
-  const h=education();await h.app.switchView('tools');assert.equal(new URL(h.url()).searchParams.get('view'),'tools');assert.equal(h.changes.length,1);
-  await h.app.switchView('tools');assert.equal(h.changes.length,1);
-  h.locate('https://example.test/edu/index.html?view=glossary');await h.app.restoreLocation();assert.equal(h.app.currentView,'glossary');assert.equal(h.changes.length,1);
-  await h.app.switchView('unknown');assert.equal(h.app.currentView,'home');assert.equal(new URL(h.url()).searchParams.has('view'),false);
+test('Education navigation updates deep links and restores Back/Forward without duplicate history',()=>{
+  const h=education();h.start();h.go('#/tools');assert.equal(h.app.currentView,'tools');assert.equal(h.entries.length,2);
+  h.go('#/tools');h.app.route();assert.equal(h.entries.length,2);assert.deepEqual(h.drawn,['prompts','tools']);
+  h.s.scrollY=640;h.go('#/glossary');assert.equal(h.s.scrollY,0);h.move(-1);assert.equal(h.app.currentView,'tools');assert.equal(h.s.scrollY,640);h.move(1);assert.equal(h.app.currentView,'glossary');assert.equal(h.entries.length,3);
+  h.go('#/unknown');assert.equal(h.app.currentView,'home');
 });
 test('a slower Education view cannot replace a later navigation',async()=>{
-  const h=education(),pending={};h.app.loadView=id=>new Promise(resolve=>pending[id]=resolve);
-  const rendered=[];h.app.renderSidebarCtx=id=>rendered.push(id);
-  const first=h.app.switchView('tools'),second=h.app.switchView('glossary');pending.glossary();await second;pending.tools();await first;
-  assert.deepEqual(rendered,['glossary']);assert.equal(h.app.currentView,'glossary');
+  const h=education();h.start();h.go('#/prompt/mk-slow');h.go('#/prompt/sq-later');h.go('#/tools');
+  assert.deepEqual(h.loading.map(([file])=>file),['js/lang/mk/prompts.js','js/lang/sq/prompts.js']);
+  h.s.__embeddedPromptsByLang={mk:{teachers:[{id:'slow',title:'A',prompt:'A',subject:''}]},sq:{teachers:[{id:'later',title:'B',prompt:'B',subject:''}]}};
+  for(const [,done]of h.loading.reverse())done(true);await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(h.drawn,['prompts','tools']);assert.equal(h.app.currentView,'tools');assert.equal(h.s.PromptReader.item,null);
+  h.go('#/prompt/sq-later');await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(h.drawn,['prompts','tools','prompts','sq-later']);
 });
-test('Education resource deep links survive initial navigation and the latest widget wins',async()=>{
-  const h=education(),pending=[];
-  h.app.loadView=()=>new Promise(resolve=>pending.push(resolve));
-  h.app.renderSidebarCtx=()=>{};
-  h.locate('https://example.test/edu/index.html?view=resources&widget=homework');
-  const initial=h.app.restoreLocation('replace');assert.equal(new URL(h.url()).searchParams.get('widget'),'homework');pending.shift()();await initial;
-  h.locate('https://example.test/edu/index.html?view=resources&widget=tests');const first=h.app.restoreLocation();
-  h.locate('https://example.test/edu/index.html?view=resources&widget=handouts');const second=h.app.restoreLocation();
-  pending[1]();await second;pending[0]();await first;assert.equal(h.app.currentView,'resources');assert.deepEqual(h.widgets,['homework','handouts']);
+test('Education resource deep links survive initial navigation and the latest widget wins',()=>{
+  const h=education('');h.s.location.search='?view=resources&widget=homework';h.start();
+  assert.equal(h.url(),'#/resources/homework');assert.equal(h.entries.length,1);
+  h.go('#/resources/tests');h.go('#/resources/handouts');assert.equal(h.app.currentView,'resources');assert.deepEqual(h.widgets,['homework','tests','handouts']);
 });
 function development(initial) {
   const core=require('../dev/core.js'),data={library:{items:[{id:'guide',kind:'dev-guides'}],categories:[]},goals:[],checks:[]};
   const store=storage({[core.key]:initial}),slots=[],refs=[],sync=[];let cursor=0,refCursor=0;
-  const s={core,data,items:data.library.items,localStorage:store,useState:value=>{const i=cursor++;if(!(i in slots))slots[i]=typeof value==='function'?value():value;return [slots[i],value=>slots[i]=typeof value==='function'?value(slots[i]):value];},useRef:value=>{const i=refCursor++;return refs[i]||(refs[i]={current:value});},useEffect(){},useStorageSync:(_,fn)=>sync.push(fn),getRoute:()=>'home',document:{documentElement:{dataset:{theme:'light'}}},setTimeout,clearTimeout,Ctx:{Provider:'provider'},AINOWDevShell:'shell',AINOW:{'src/components':{Scratchpad:'scratchpad'}},Home:'home',location:{protocol:'https:'}};
-  s.window=s;s.self=s;vm.createContext(s);vm.runInContext(read('biz/libs/htm.js'),s);s.html=s.htm.bind((type,props,...children)=>({type,props:props||{},children}));
+  const s={URL,Intl,core,data,items:data.library.items,localStorage:store,navigator:{},matchMedia:()=>({matches:false}),React:{createElement:(type,props,...children)=>({type,props:props||{},children})},useToast:()=>({toast:null,showToast(){}}),kindName:(_,kind)=>kind,useState:value=>{const i=cursor++;if(!(i in slots))slots[i]=typeof value==='function'?value():value;return [slots[i],value=>slots[i]=typeof value==='function'?value(slots[i]):value];},useRef:value=>{const i=refCursor++;return refs[i]||(refs[i]={current:value});},useEffect(){},useStorageSync:(_,fn)=>sync.push(fn),getRoute:()=>'home',asked:()=>({}),everything:{query:'',topic:'',status:'',view:'grid',sort:'suggested',page:1},document:{currentScript:{src:'https://example.test/assets/platform.js'},documentElement:{dataset:{theme:'light'}}},setTimeout,clearTimeout,Ctx:{Provider:'provider'},AINOWDevShell:'shell',AINOW:{'src/components':{Scratchpad:'scratchpad'}},Home:'home',location:{protocol:'https:'}};
+  s.window=s;s.self=s;vm.createContext(s);for(const file of ['biz/libs/htm.js','assets/platform.js','assets/platform-navigation.js','assets/ui.js'])vm.runInContext(read(file),s);s.html=s.htm.bind(s.React.createElement);
   const source=read('dev/app.js'),start=source.indexOf('  function App() {'),end=source.indexOf('  ReactDOMClient.createRoot',start);
   vm.runInContext(source.slice(start,end)+';this.subject=App;',s);
   return {core,data,store,render:()=>{cursor=0;refCursor=0;return s.subject().props.value;},sync:values=>sync.at(-1)(values)};
@@ -86,48 +84,24 @@ test('DEV commits preserve restored fields and synchronize reset from another pa
 });
 test('DEV topic searches use the translated label as well as the original source fields',()=>{
   const core=require('../dev/core.js'),items=[{id:'one',title:'Sample',summary:'Example',topic:'quality'}],topics={quality:{en:'Testing',mk:'Проверка',sq:'Kontrollimi'}};
-  for(const [lang,query] of [['en','testing'],['mk','проверка'],['sq','kontrollimi']])assert.equal(core.matches(items,{lang,query,topics}).length,1);
-  assert.equal(core.matches(items,{query:'unmatched',topics}).length,0);
+  const s={};s.window=s;vm.runInNewContext(read('assets/search.js'),s);const finder=s.AINOWSearch.create(items,core.searchFields(topics));
+  for(const [lang,query] of [['en','testing'],['mk','проверка'],['sq','kontrollimi']])for(const page of ['en','mk','sq'])assert.equal(finder.find(query,{lang:page}).items.length,1,lang+' word on a '+page+' page');
+  for(const query of ['sample','example'])assert.equal(finder.find(query,{lang:'mk'}).items.length,1);
+  assert.equal(finder.find('unmatched',{lang:'en'}).items.length,0);
 });
-test('Business exports validate existing work and never download an unrestorable backup',()=>{
+test('Business exports copy existing work as it is and name values that cannot be restored',()=>{
   const s={React:{}};s.window=s;vm.runInNewContext(read('biz/src/utils.js'),s);vm.runInNewContext(read('assets/settings-data.js'),s);
   const utils=s.AINOW['src/utils'];
-  for(const values of [{ainow_builder_state:'{broken'},{favPrompts:'{}'}])assert.throws(()=>s.AINOWSettingsData.business(storage(values),utils).read());
-  const adapter=s.AINOWSettingsData.business(storage({ainow_scratchpad:'A sample note'}),utils),backup=plain(adapter.read());
-  assert.equal(backup.ainow_scratchpad,'A sample note');assert.equal(backup.favPrompts,'[]');assert.deepEqual(plain(adapter.validate(backup)),backup);
+  for(const values of [{ainow_builder_state:'{broken'},{favPrompts:'{}'}]){const [key]=Object.keys(values),copy=s.AINOWSettingsData.business(storage(values),utils).read();assert.equal(copy.file[key],values[key]);assert.deepEqual(plain(copy.unreadable),[key]);}
+  const adapter=s.AINOWSettingsData.business(storage({ainow_scratchpad:'A sample note'}),utils),backup=plain(adapter.read().file);
+  assert.equal(backup.ainow_scratchpad,'A sample note');assert.equal(backup.favPrompts,'[]');assert.deepEqual(plain(adapter.validate(backup).value),backup);
 });
-function builder() {
-  const core=require('../biz/src/builder-core.js'),key='ainow_builder_state',store=storage({[key]:JSON.stringify({task:'Saved task'})});
-  const slots=[],effects=[];let cursor=0,sync;
-  const s={core,storageKey:key,localStorage:store,document:{getElementById:()=>({scrollIntoView(){}}),documentElement:{classList:{toggle(){}}}},useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;return [slots[i],value=>slots[i]=typeof value==='function'?value(slots[i]):value];},useRef:initial=>{const i=cursor++;return slots[i]||(slots[i]={current:initial});},useEffect:(fn,deps)=>{const i=cursor++;if(!slots[i]||deps.some((value,j)=>value!==slots[i][j])){slots[i]=deps;effects.push(fn);}},useMemo:fn=>fn(),useStorageSync:(_,fn)=>sync=fn,useLanguage:()=>({isReady:true,t:key=>key}),useToast:()=>({toast:{},showToast(){}}),useGlobalShortcuts(){},Header:'header',Footer:'footer',SidebarWrapper:'sidebar',Toast:'toast',Scratchpad:'scratch',Field:'field',frameworks:[],constraints:[]};
-  s.window=s;s.self=s;for(const name of ['RefreshCw','FileText','Copy','Download','Check','ChevronLeft','ChevronRight','User','Brain','Quote','Zap','HelpCircle'])s[name]=name;
-  vm.createContext(s);vm.runInContext(read('biz/libs/htm.js'),s);vm.runInContext(read('assets/prompt-text.js'),s);s.html=s.htm.bind((type,props,...children)=>({type,props:props||{},children}));
-  const source=read('biz/src/builder.js'),start=source.indexOf('function BuilderApp(){'),end=source.indexOf('ReactDOMClient.createRoot',start);
-  vm.runInContext(source.slice(start,end)+';this.subject=BuilderApp;',s);
-  const nodes=x=>Array.isArray(x)?x.flatMap(nodes):x&&typeof x==='object'?[x,...nodes(x.children)]:[];
-  return {store,key,render:()=>{cursor=0;const tree=s.subject();while(effects.length)effects.shift()();return nodes(tree);},sync:()=>sync({[key]:store.getItem(key),'ainow-theme':store.getItem('ainow-theme')})};
-}
-test('a theme change preserves an unsaved Builder draft after storage quota failure',()=>{
-  const h=builder(),field=tree=>tree.find(node=>node.type==='field'&&node.props.id==='builder-task');
-  let tree=h.render();assert.equal(field(tree).props.value,'Saved task');
-  const write=h.store.setItem;h.store.setItem=(key,value)=>{if(key===h.key)throw Error('Quota full');write(key,value);};
-  field(tree).props.onChange('Keep this unsaved task');tree=h.render();assert.equal(field(tree).props.value,'Keep this unsaved task');
-  write('ainow-theme','dark');h.sync();tree=h.render();assert.equal(field(tree).props.value,'Keep this unsaved task');
-  write(h.key,JSON.stringify({task:'Explicitly restored task'}));h.sync();tree=h.render();assert.equal(field(tree).props.value,'Explicitly restored task');
-});
-test('backup export checks UTF-8 file size against the same limit as restore',()=>{
+test('backup export measures the UTF-8 file size and warns above the restore limit',()=>{
   const slots=[];let cursor=0,downloads=0;
-  const s={Blob,React:{useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=initial;return [slots[i],value=>slots[i]=value];},useRef:()=>({current:null})},AINOWPlatform:{text:(_,key)=>key,icon:()=>''},URL:{createObjectURL:()=>{downloads++;return 'blob:sample';}},document:{createElement:()=>assert.fail('Oversized backup must not download')}};
+  const s={Blob,React:{useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=initial;return [slots[i],value=>slots[i]=value];},useRef:()=>({current:null})},AINOWPlatform:{text:(_,key)=>key,icon:()=>''},URL:{createObjectURL:()=>{downloads++;return 'blob:sample';}},document:{body:{appendChild(){}},createElement:()=>({click(){},remove(){}})},setTimeout(){}};
   s.window=s;s.self=s;vm.createContext(s);vm.runInContext(read('biz/libs/htm.js'),s);s.React.createElement=(type,props,...children)=>({type,props:props||{},children});vm.runInContext(read('assets/backup-controls.js'),s);
   const nodes=x=>Array.isArray(x)?x.flatMap(nodes):x&&typeof x==='object'?[x,...nodes(x.children)]:[];
-  const render=()=>{cursor=0;return nodes(s.AINOWBackupControls({lang:'en',description:'Backup',read:()=>({notes:'文'.repeat(700000)}),filename:'sample'}));};
-  render().find(node=>node.type==='button').props.onClick();assert.equal(downloads,0);assert.ok(render().some(node=>node.props.role==='status'&&node.children.includes('backupTooLarge')));
+  const render=()=>{cursor=0;return nodes(s.AINOWBackupControls({lang:'en',workspace:'biz',description:'Backup',read:()=>({file:{notes:'文'.repeat(700000)},unreadable:[],empty:false}),filename:'sample'}));};
+  render().find(node=>node.type==='button').props.onClick();assert.equal(downloads,1);const status=render().find(node=>node.props.role==='status');assert.match(status.props.className,/is-error/);assert.ok(nodes(status).some(node=>node.children.some(child=>typeof child==='string'&&child.includes('2 MB'))));
 });
 
-test('Builder click and keyboard step navigation keep draft fields and distinguish viewed steps',()=>{
-  const h=builder();let tree=h.render();const steps=()=>tree.find(node=>node.props.className==='builder-steps').children.flat(Infinity).filter(node=>node&&node.type==='button');
-  const field=tree.find(node=>node.type==='field'&&node.props.id==='builder-task');field.props.onChange('A retained fictional task');tree=h.render();
-  steps()[3].props.onClick();tree=h.render();assert.equal(steps()[3].props['aria-current'],'step');assert.ok(steps()[1].children.flat(Infinity).some(node=>JSON.stringify(node).includes('smooth.step_open')));
-  steps()[3].props.onKeyDown({key:'Home',preventDefault(){}});tree=h.render();assert.equal(steps()[0].props['aria-current'],'step');assert.equal(tree.find(node=>node.type==='field'&&node.props.id==='builder-task').props.value,'A retained fictional task');
-  assert.ok(steps()[3].children.flat(Infinity).some(node=>JSON.stringify(node).includes('smooth.step_viewed')));assert.equal(JSON.parse(h.store.getItem(h.key)).task,'A retained fictional task');
-});

@@ -2,836 +2,1157 @@
     {
         id: "intro",
         title: "Hyrje",
+        text: "Pse shkollat duhet ta kuptojnë IA-në, për kë është udhëzuesi dhe si ta përdorni.",
         items: [
             {
                 id: "importance",
-                title: "Pse është i rëndësishëm ky udhëzues?",
-                content: `
-                    <h2>Pse është i rëndësishëm ky udhëzues?</h2>
-                    <p>Sistemi arsimor në Maqedoni, ashtu si sistemet arsimore në mbarë botën, përballet me sfida dhe mundësi të mëdha lidhur me integrimin e inteligjencës artificiale. Mësimdhënësit, nxënësit, prindërit dhe administrata shpesh ndihen të hutuar dhe të papërgatitur për këto ndryshime të shpejta.</p>
-                    <p>Ky Udhëzues është krijuar për të mbushur këto boshllëqe dhe për të ofruar udhëzime praktike për të gjithë pjesëmarrësit në procesin arsimor. Rëndësia e tij qëndron në nevojën për të demistifikuar teknologjinë që tashmë është e pranishme në klasat dhe shtëpitë tona.</p>
-                `
+                title: "Pse e shkruam këtë udhëzues?",
+                content: `<h2>Pse e shkruam këtë udhëzues?</h2>
+                    <p>Inteligjenca artificiale (IA) ka hyrë edhe në shkolla. Shumë mësues, nxënës dhe prindër janë të hutuar dhe nuk dinë nga t’ia fillojnë.</p>
+                    <p>Ky udhëzues shpjegon çfarë është IA-ja, si ta përdorni për orët e mësimit dhe për çfarë të keni kujdes. Nuk ju duhen njohuri paraprake.</p>`
             },
             {
                 id: "goals",
-                title: "Qëllimet Kryesore",
-                content: `
-                    <h2>Qëllimet Kryesore</h2>
-                    <p>Ky udhëzues ka disa qëllime parësore që synojnë përmirësimin e procesit edukativ:</p>
-                    <ul>
-                        <li><strong>Alfabetizimi IA:</strong> Të ndihmojë përdoruesit të kuptojnë çfarë është IA, si funksionon dhe cilat janë kufizimet e saj.</li>
-                        <li><strong>Zbatimi Praktik:</strong> Të ofrojë teknika konkrete për inxhinierinë e prompteve dhe shembuj për përdorimin e mjeteve IA në mësimdhënie.</li>
-                        <li><strong>Siguria dhe Etika:</strong> Të edukojë përdoruesit për mbrojtjen e privatësisë, ndershmërinë akademike dhe përdorimin e përgjegjshëm.</li>
-                        <li><strong>Mendimi Kritik:</strong> Të inkurajojë zhvillimin e aftësive për vlerësimin e informacionit të gjeneruar nga IA.</li>
-                    </ul>
-                `
+                title: "Çfarë do të mësoni?",
+                content: `<h2>Çfarë do të mësoni?</h2>
+                    <ul><li>Çfarë është IA-ja, si punon dhe çfarë nuk mund të bëjë.</li><li>Si të shkruani një prompt të mirë, me shembuj për mësimin.</li><li>Si t’i mbroni të dhënat personale dhe ta përdorni IA-në me ndershmëri në shkollë.</li><li>Si të kontrolloni nëse është e vërtetë ajo që ka shkruar IA-ja.</li></ul>`
             },
             {
                 id: "target-audience",
-                title: "Për kë është ky udhëzues",
-                content: `
-                    <h2>Për kë është ky udhëzues</h2>
-                    <p>Ky udhëzues është strukturuar me kujdes për të përmbushur nevojat e tre grupeve kryesore:</p>
-                    <p><strong>1. Mësimdhënësit (Stafi Mësimor)</strong><br>
-                    Të cilët duan të integrojnë IA në planet e tyre mësimore, të përmirësojnë procesin e vlerësimit dhe të reduktojnë punën administrative.</p>
-                    <p><strong>2. Bashkëpunëtorët Profesionalë</strong><br>
-                    Pedagogët, psikologët dhe defektologët që duhet të ofrojnë mbështetje dhe udhëzime për të gjithë procesin arsimor dhe të përballen me sfidat e sjella nga teknologjia e re.</p>
-                    <p><strong>3. Nxënësit</strong><br>
-                    Të cilët duhet të mësojnë se si të përdorin IA si një mjet të fuqishëm për të mësuar dhe hulumtuar, jo si një zëvendësim për punën e tyre intelektuale.</p>
-                `
+                title: "Për kë është ky udhëzues?",
+                content: `<h2>Për kë është ky udhëzues?</h2>
+                    <ul><li><strong>Mësuesit</strong> që duan t’i përgatitin më lehtë orët dhe testet dhe të harxhojnë më pak kohë me punë administrative.</li><li><strong>Pedagogët, psikologët dhe edukatorët specialë</strong> që i ndihmojnë nxënësit, prindërit dhe kolegët me teknologjinë e re.</li><li><strong>Nxënësit</strong> që duan t’i ndihmojë IA-ja në mësim, por të mendojnë vetë.</li></ul>`
             },
             {
                 id: "actuality",
-                title: "Aktualiteti i problematikës",
-                content: `
-                    <h2>Aktualiteti i problematikës</h2>
-                    <p>Inteligjenca artificiale nuk është e ardhmja - është e tashmja. Mjete si ChatGPT, Gemini, Claude dhe të tjerë tashmë janë të disponueshme dhe përdoren gjerësisht, shpesh pa mbikëqyrje ose kuptim të duhur.</p>
-                    <p>Edukimi duhet të përshtatet për të mbetur i rëndësishëm. Injorimi i këtyre teknologjive nuk është një opsion, pasi do t'i linte nxënësit të papërgatitur për tregun e punës dhe për një shoqëri ku bashkëpunimi me IA do të jetë një aftësi kyçe.</p>
-                `
+                title: "Pse pikërisht tani?",
+                content: `<h2>Pse pikërisht tani?</h2>
+                    <p>Nxënësit tashmë përdorin ChatGPT, Gemini dhe Claude, shpesh pa ua shpjeguar askush si punojnë këto aplikacione.</p>
+                    <p>Ndalimi nuk u mëson shumë. Ndihmon më tepër kur e provojnë IA-në bashkë me ju, shohin ku gabon dhe mësojnë kur të mos e përdorin.</p>`
             },
             {
                 id: "how-to-use",
-                title: "Si të përdorni këtë udhëzues?",
-                content: `
-                    <h2>Si të përdorni këtë udhëzues?</h2>
-                    <p>Udhëzuesi është dizajnuar në mënyrë modulare për lundrim dhe përdorim të lehtë:</p>
-                    <ul>
-                        <li><strong>Lexim vijues:</strong> Për ata që duan kuptim të plotë, rekomandojmë leximin nga fillimi deri në fund.</li>
-                        <li><strong>Si referencë:</strong> Përdorni menunë për të gjetur shpejt tema specifike (psh. Inxhinieria e Prompteve) kur është e nevojshme.</li>
-                        <li><strong>Për planifikim mësimi:</strong> Mësimdhënësit mund t'i përdorin shembujt dhe ushtrimet drejtpërdrejt në klasat e tyre.</li>
-                    </ul>
-                `
+                title: "Si ta përdorni këtë udhëzues?",
+                content: `<h2>Si ta përdorni këtë udhëzues?</h2>
+                    <ul><li><strong>Nëse IA-ja është e re për ju,</strong> lexojini kapitujt me radhë. Janë të shkurtër.</li><li><strong>Nëse kërkoni diçka të caktuar,</strong> zgjidhni temën nga përmbajtja ose përdorni kërkimin.</li><li><strong>Nëse përgatitni një orë mësimi,</strong> merrni shembujt nga kapitujt dhe materialet e gatshme nga “Burime”.</li></ul>`
             }
         ]
     },
     {
         id: "literacy",
-        title: "Alfabetizimi IA",
+        title: "Shkrim-lexim për IA",
+        text: "Çfarë duhet të dini për IA-në dhe për çfarë të bisedoni së pari me nxënësit.",
         items: [
             {
                 id: "what-is-literacy",
-                title: "Çfarë është Alfabetizimi IA?",
-                content: `
-                    <h2>Çfarë është Alfabetizimi IA?</h2>
-                    <p><strong>Alfabetizimi IA</strong> përfaqëson një sërë njohurish, aftësish dhe qëndrimesh teknike që u mundësojnë individëve të funksionojnë me sukses në një botë të formësuar nga inteligjenca artificiale.</p>
-                    <p>Kjo nuk do të thotë që të gjithë duhet të jenë programues ose të dinë të kodojnë. Përkundrazi, alfabetizimi IA nënkupton kuptimin e parimeve bazë të mënyrës se si funksionojnë sistemet IA, aftësinë për t'i përdorur ato në mënyrë efektive dhe një konsideratë kritike të ndikimit të tyre në shoqëri.</p>
-                `
+                title: "Çfarë do të thotë shkrim-lexim për IA-në?",
+                content: `<p>Kush di të lexojë dhe të shkruajë, orientohet lehtë me tekstet. Me IA-në është njësoj.</p>
+                    <p>Kush e njeh IA-në:</p>
+                    <ul>
+                        <li>e di afërsisht si punon ajo</li>
+                        <li>di ta përdorë për punën e vet</li>
+                        <li>i kontrollon përgjigjet</li>
+                        <li>e di kur është më mirë të mos e përdorë</li>
+                    </ul>
+                    <p>Nuk keni nevojë të dini të programoni.</p>`
             },
             {
                 id: "youth-needs",
-                title: "Të rinjtë eksperimentojnë me IA",
-                content: `
-                    <h2>Të rinjtë eksperimentojnë me IA dhe kanë nevojë për udhëzime</h2>
-                    <p>Gjeneratat e reja janë "vendas dixhitalë" dhe natyrisht janë të prirur për të provuar teknologji të reja. Ata tashmë po eksperimentojnë me mjete gjeneruese IA për argëtim, komunikim, madje edhe punë shkollore.</p>
-                    <p>Megjithatë, pa udhëzime të duhura, ata ekspozohen ndaj rreziqeve:</p>
+                title: "Nxënësit tashmë e përdorin",
+                content: `<p>Shumë nxënës tashmë e përdorin IA-në për argëtim, për mesazhe dhe për detyra shtëpie. Shpesh askush nuk u ka treguar për çfarë të kenë kujdes.</p>
+                    <p>Më së shpeshti ndodhin këto:</p>
                     <ul>
-                        <li>Pranimi i gabimeve të IA (halucinacionet) si fakte të sakta.</li>
-                        <li>Shkelje e paqëllimshme e të drejtës së autorit ose e ndershmërisë akademike.</li>
-                        <li>Ndarja e të dhënave personale me sistemet IA pa e ditur se si përdoren ato të dhëna.</li>
+                        <li>I besojnë një përgjigjeje të gabuar, sepse është shkruar bukur. IA-ja mund të shpikë edhe një citat ose një autor.</li>
+                        <li>Dorëzojnë një detyrë që nuk e kanë bërë vetë.</li>
+                        <li>Fusin emra, foto dhe nota, dhe nuk e dinë se aplikacioni mund t'i ruajë dhe t'i përdorë.</li>
                     </ul>
-                `
+                    <p>Prandaj së pari bisedoni me ta për këtë, dhe vetëm pastaj për rregullat.</p>`
             },
             {
                 id: "educational-priority",
-                title: "Prioritet Arsimor",
-                content: `
-                    <p>Alfabetizimi IA duhet të bëhet një prioritet arsimor. Kjo përfshin:</p>
+                title: "Çfarë duhet të mësojnë nxënësit?",
+                content: `<p>Për fillim mjaftojnë katër gjëra:</p>
                     <ol>
-                        <li><strong>Të kuptuarit:</strong> Çfarë është IA dhe si përpunon informacionin?</li>
-                        <li><strong>Përdorimi:</strong> Si të përdorim IA për zgjidhjen e problemeve?</li>
-                        <li><strong>Vlerësimi:</strong> Vlerësim kritik i përgjigjeve nga IA.</li>
-                        <li><strong>Etika:</strong> Ndërgjegjësim mbi paragjykimet dhe përgjegjësitë e IA.</li>
-                    </ol>
-                `
+                        <li><strong>Të kuptojnë:</strong> çfarë është IA-ja dhe nga çfarë ka mësuar.</li>
+                        <li><strong>Të përdorin:</strong> si t'i kërkojnë ndihmë për një detyrë të vërtetë.</li>
+                        <li><strong>Të kontrollojnë:</strong> nëse përgjigjja është e saktë.</li>
+                        <li><strong>Të vendosin:</strong> çfarë është e ndershme, çfarë është e sigurt dhe çfarë duhet të bëjnë vetë.</li>
+                    </ol>`
             }
         ]
     },
     {
         id: "definition",
-        title: "Çfarë është IA?",
+        title: "Çfarë është IA-ja?",
+        text: "Çfarë është IA-ja me fjalë të thjeshta, çfarë mund të bëjë sot dhe çfarë është ende vetëm një ide.",
         items: [
             {
                 id: "def-ai",
-                title: "Përkufizimi i IA",
-                content: `
-                    <p><strong>Inteligjenca Artificiale (IA)</strong> është një degë e shkencave kompjuterike e dedikuar për krijimin e sistemeve dhe makinerive të afta për të kryer detyra që tradicionalisht kërkojnë inteligjencë njerëzore.</p>
-                    <p>Këto detyra përfshijnë, por nuk kufizohen në:</p>
-                    <ul>
-                        <li>Të mësuarit nga përvoja (Machine Learning).</li>
-                        <li>Kuptimi i gjuhës natyrore (Natural Language Processing).</li>
-                        <li>Njohja e objekteve dhe imazheve (Computer Vision).</li>
-                        <li>Zgjidhja e problemeve komplekse dhe vendimmarrja.</li>
-                    </ul>
-                `
+                title: "IA-ja me fjalë të thjeshta",
+                content: `<p>Inteligjenca artificiale (IA), ashtu siç e përdorim sot, është një program që ka mësuar nga shumë shembuj. Prej tyre ka mbajtur mend çfarë shkon zakonisht bashkë dhe kështu hamendëson: cila fjalë vjen më pas, çfarë ka në një foto, cila këngë do t'ju pëlqente.</p>
+                    <p>Ajo nuk mendon si njeri dhe nuk ka përvojë të vetën. Nuk e njeh klasën, shkollën dhe qytetin tuaj, përveç nëse i tregoni.</p>
+                    <div class="ainow-note">
+                        <p><strong>Si një koleg i ri që ka lexuar shumë</strong></p>
+                        <p>Mendoni një koleg që ka lexuar mijëra libra, por nuk ka mbajtur kurrë një orë mësimi. Ai ju shkruan shpejt një plan mësimi, por ju e dini nëse do të funksionojë me nxënësit tuaj.</p>
+                    </div>`
             },
             {
                 id: "types-capability",
-                title: "Llojet e IA sipas aftësive",
-                content: `
-                    <p>Inteligjenca artificiale zakonisht kategorizohet në tre lloje kryesore sipas nivelit të inteligjencës dhe aftësive që posedon.</p>
-                `
+                title: "Tri fjalë që do t'i dëgjoni",
+                content: `<p>Për IA-në shpesh flitet sikur mund të bëjë gjithçka. Prandaj është mirë të njihni tri fjalë: IA e ngushtë, IA e përgjithshme dhe super-IA.</p>
+                    <p>Ekziston vetëm e para. Dy të tjerat janë ide për të ardhmen.</p>`
             },
             {
                 id: "narrow-ai",
-                title: "Narrow IA",
-                content: `\n                    <h2>1. IA i Ngushtë (Inteligjencë Specifike e Domenit)</h2>
-<p>Kjo është e vetmja shtresë e Inteligjencës Artificiale aktualisht në funksion. Ajo është e projektuar për të shkëlqyer brenda një grupi rreptësisht të përcaktuar parametrash operativë.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Niveli i Inteligjencës: Jo më i zgjuar se njeriu.</strong> Ndërsa përpunon llogaritje më shpejt se ne, ajo posedon zero të kuptuar të pavarur ose intelekt të vërtetë jashtë softuerit të saj të programuar.</li>
-  <li><strong>Aftësitë:</strong> Kryen operacione thellësisht komplekse si diagnostikimi mjekësor me imazheri, tregtia algoritmike ose gjenerimi i tekstit (p.sh., ChatGPT).</li>
-  <li><strong>Kufizimet:</strong> I mungon përshtatshmëria kryq-domene. Një IA diagnostikues nuk mund të përdoret për të parashikuar tregjet financiare, dhe një model gjuhësor nuk mund të llogarisë në mënyrë të pavarur ekuacionet e fizikës.</li>
-  <li><strong>Analogjia:</strong> Merrni në konsideratë një skaner mjekësor MRI të teknologjisë fundit. Është një kryevepër për imazheri të brendshme, por është thelbësisht i paaftë për të kryer detyra jashtë skanimit. IA i Ngushtë operon njëlloj: i patëmetë brenda domenit të tij, por i kufizuar strukturisht.</li>
-</ul>\n                `
+                title: "IA e ngushtë: ajo që kemi",
+                content: `<p>IA e ngushtë është bërë për punë të caktuara. Të tilla janë të gjitha aplikacionet që përdorim sot.</p>
+                    <ul>
+                        <li><strong>Çfarë mund të bëjë:</strong> të shkruajë një tekst, të përkthejë, të njohë një bimë në foto ose të propozojë një rrugë.</li>
+                        <li><strong>Çfarë nuk mund të bëjë:</strong> një punë që nuk e ka mësuar. Një aplikacion që ka mësuar vetëm nga fotot e bimëve do të gabojë te zogjtë.</li>
+                        <li><strong>Po chatbotët si ChatGPT, Gemini ose Claude?</strong> Chatboti është një aplikacion të cilit i shkruani dhe që ju përgjigjet. Shkruan për shumë tema, por nuk i kupton si njeri. Prandaj përgjigjet duhen kontrolluar.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Krahasojeni me një peshore</strong></p>
+                        <p>Peshorja e mat saktë peshën, por nuk mund t'ju tregojë sa është ora. Nuk është e keqe, thjesht është bërë për diçka tjetër.</p>
+                    </div>`
             },
             {
                 id: "general-ai",
-                title: "General IA (AGI)",
-                content: `\n                    <h2>2. IA i Përgjithshëm (Ekuivalenca Njohëse)</h2>
-<p>Inteligjenca Artificiale e Përgjithshme (AGI) është një paradigmë teorike që përfaqëson një makinë me përshtatshmëri njohëse ekuivalente me intelektin njerëzor.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Niveli i Inteligjencës: Njësoj si inteligjenca njerëzore.</strong> Ajo do të zotëronte kapacitetin për të arsyetuar, mësuar dhe zbatuar njohuri në mënyrë të pavarur në çdo disiplinë, ashtu si truri i një njeriu.</li>
-  <li><strong>Aftësitë:</strong> Do të mund të nxirrte parime nga një disiplinë (p.sh., inxhinieria) dhe t'i zbatonte në mënyrë të përkryer në skenarë të rinj (p.sh., biologjia).</li>
-  <li><strong>Statusi:</strong> Nuk ekziston aktualisht. Arritja e AGI kërkon zbulime të shumëfishta në arkitekturën e harduerit dhe në shkencat kompjuterike teorike.</li>
-  <li><strong>Analogjia:</strong> E krahasueshme me një studiues njerëzor multidisiplinar. Ndërsa një kalkulator mund të procesojë vetëm numra, një kërkues mund të lexojë një tekst historik, të ndërtojë një model statistikor prej tij dhe të prezantojë gjetjet operacionalisht. AGI përfaqëson këtë nivel të arsyetimit holistik.</li>
-</ul>\n                `
+                title: "IA e përgjithshme: ende nuk ekziston",
+                content: `<p>IA e përgjithshme (në anglisht AGI) do të ishte një makineri që mund të mësojë çdo lloj pune, si njeriu.</p>
+                    <ul>
+                        <li><strong>Çfarë do të mund të bënte:</strong> sot të mësonte biologji, nesër të ndreqte një biçikletë dhe pasnesër të drejtonte një klub, pa u ndërtuar veçmas për secilën punë.</li>
+                        <li><strong>A ekziston?</strong> Shumica e ekspertëve thonë se jo. Disa firma thonë se ajo tashmë ekziston, por nuk ka një mënyrë të pranuar nga të gjithë për ta vërtetuar.</li>
+                        <li><strong>Për çfarë të keni kujdes:</strong> kur një reklamë thotë se IA-ja e saj “mendon si mësues” dhe “i di të gjitha lëndët”, kjo është e tepruar.</li>
+                    </ul>`
             },
             {
                 id: "super-ai",
-                title: "Super IA",
-                content: `\n                    <h2>3. Super IA (Superinteligjenca)</h2>
-<p>Superinteligjenca Artificiale (ASI) konceptualizon një intelekt që tejkalon në mënyrë drastike mendjet më të mira njerëzore në pothuajse çdo fushë respektive.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Niveli i Inteligjencës: Shumë përtej inteligjencës njerëzore.</strong> Ajo përfaqëson një entitet njohës që do të tejkalonte kapacitetin intelektual kolektiv mbarë njerëzimit.</li>
-  <li><strong>Aftësitë:</strong> Ajo mund të procesonte menjëherë të dhëna multidimensionale për të zgjidhur probleme komplekse globale, të shpikte teknologji të papara ndonjëherë dhe të optimizonte infrastrukturën matematikisht.</li>
-  <li><strong>Statusi:</strong> Spekulim i pastër teknologjik. Mbetet pika qendrore e debateve të forta akademike dhe etike mbi kontrollin institucional dhe sigurinë.</li>
-  <li><strong>Analogjia:</strong> Mendoni sikur të mbushni intelektin e mendjeve më të mëdha shkencore të njerëzimit—si Albert Einstein, Nikola Tesla dhe Marie Curie—të shumëzoni shpejtësinë e tyre njohëse një milion herë dhe ta bashkoni dijen e tyre në një intelekt të vetëm e të unifikuar. ASI përfaqëson një qenie të aftë për të zgjidhur mijëra kriza të ndërlikuara globale njëkohësisht me asnjë lodhje.</li>
-</ul>\n                `
+                title: "Super-IA: vetëm një ide",
+                content: `<p>Super-IA (në anglisht ASI) do të ishte më e zgjuar se të gjithë njerëzit bashkë.</p>
+                    <ul>
+                        <li><strong>A ekziston?</strong> Jo. E hasim në filma, në libra dhe në diskutimet e shkencëtarëve.</li>
+                        <li><strong>Pse flitet për të?</strong> Njerëzit pyesin kush do ta drejtonte një makineri të tillë dhe si do të ishte e sigurt.</li>
+                        <li><strong>Çfarë t'u thoni nxënësve:</strong> aplikacionet që përdorim sot nuk janë të tilla. Ato gabojnë dhe ne duhet t'i kontrollojmë.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "functionality",
-        title: "Ndarja sipas funksionalitetit",
+        title: "Çfarë mban mend dhe kupton IA-ja",
+        text: "A e mban mend IA-ja atë që i keni thënë dhe a e kupton si ndiheni.",
         items: [
             {
                 id: "reactive-machines",
-                title: "Makineri Reaktive",
-                content: `\n                    <p>Ky është lloji më i vjetër dhe më bazik i Inteligjencës Artificiale. Siç e sugjeron emri, këto sisteme thjesht "reagojnë" para situatës aktuale me të cilën përballen, bazuar në rregulla strikte.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Nuk ka Kujtesë (Memorie):</strong> Ato nuk mund të përdorin përvojat nga e kaluara për të ndihmuar në vendimet e tanishme.</li>
-  <li><strong>E Tashmja Absolute:</strong> Ato trajtojnë çdo interaksion sikur të ishte duke ndodhur plotësisht për herë të parë.</li>
-  <li><strong>Shembull i Njohur:</strong> Deep Blue, superkompjuteri i IBM-së që mundi Garry Kasparov-in. Nuk analizoi lëvizjet e kaluara; thjesht zgjidhte lëvizjen më të mirë sekondare.</li>
-</ul>
-<div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; margin-bottom: 20px;">
-  <strong>Analogi: Makinë Llogaritëse</strong>
-  <p style="margin-top: 8px;">Imagjino një kalkulator. Sa herë që i shkruan "5 + 5", ai thjesht përgjigjet "10". Nuk i bëhet vonë nëse dje bëre të njëjtën pyetje. Atij i mungon kujtesa dhe as s'mundohet të "kuptoj" ty si individ; reagon tek mbypja e butonit.</p>
-</div>\n                `
+                title: "Programe pa kujtesë",
+                content: `<p>Programet më të vjetra shohin vetëm atë që kanë përpara. Nuk e mbajnë mend çfarë ka ndodhur më parë.</p>
+                    <ul>
+                        <li><strong>Si punojnë:</strong> në të njëjtën situatë bëjnë gjithmonë të njëjtën gjë.</li>
+                        <li><strong>Një shembull i njohur:</strong> në vitin 1997 kompjuteri Deep Blue e mundi kampionin e botës në shah, Garri Kasparovin. Ai llogariste miliona lëvizje të mundshme nga pozicioni në fushë.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Si një makinë llogaritëse</strong></p>
+                        <p>Kur shkruani 5 + 5, makina llogaritëse tregon gjithmonë 10. Nuk e di çfarë keni llogaritur dje.</p>
+                    </div>`
             },
             {
                 id: "limited-memory",
-                title: "Memoria e Kufizuar",
-                content: `\n                    <p>Kjo është klasa dominuese që ekziston në botën tonë sot (ku përfshihet ChatGPT, njohja e fytyrave, dhe makinat që vetë-drejtohen).</p>
-<p>Këto sisteme mund t'i hedhin një sy <em>të shkuarës së afërt</em> për një moment qe të sjellin vendimet e qarta sot.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Gjetja e Modeleve:</strong> Lexojnë sasi devijuese të dhënash të vjetra e të reja dhe i gjejnë vetë regullat (patterns).</li>
-  <li><strong>Përditësim:</strong> Monitorojnë mjedisin duke futur të dhëna "për dreq" për ta stabilizuar ngasjen apo ndihmën, ndonëse ajo nuk qëndron gjatë.</li>
-</ul>
-<div style="background: #eff6ff; padding: 20px; border-radius: 12px; border: 1px solid #bfdbfe; margin-bottom: 20px;">
-  <strong>Analogi: Një Shofer Fillestar</strong>
-  <p style="margin-top: 8px;">Mendo sikur një shofer po mban sytë nga pasqyrat kur ftoh këmbën. Ai përdor kujtesën e përkohshme si "Ua pash një fuoristradë", pret dhe ecën në korsi duke mos e humbur vetëkontrollin me ato sekonda memorie vëzhguese.</p>
-</div>\n                `
+                title: "Programe që mbajnë mend pak kohë",
+                content: `<p>Të tilla janë pothuajse të gjitha aplikacionet e sotme: chatbotët, harta që tregon ku ka bllokim trafiku ose makina që e mban vetë distancën.</p>
+                    <p>Kur i shkruani një chatboti “tani më shkurt”, ai e kupton çfarë doni të thoni, sepse sheh pjesën e mëparshme të bisedës.</p>
+                    <ul>
+                        <li><strong>E mësuar më parë:</strong> ajo që ka mbajtur mend nga shumë shembuj para se të fillonit ta përdornit.</li>
+                        <li><strong>E mbajtur mend tani:</strong> ajo që i keni shkruar në këtë bisedë. Në një bisedë shumë të gjatë mund ta humbasë fillimin. Disa aplikacione ruajnë edhe disa gjëra rreth jush për bisedat e ardhshme. Zakonisht mund t'i shihni dhe t'i fshini te cilësimet.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Si një shofer</strong></p>
+                        <p>Shoferi i ka mësuar rregullat prej kohësh. Ndërsa nget makinën, shikon në pasqyrë dhe mban mend për një çast se nga prapa po vjen një makinë.</p>
+                    </div>`
             },
             {
                 id: "theory-of-mind",
-                title: "Teoria e Mendjes",
-                content: `\n                    <p>Kjo fazë hyn totalisht në aspektin e kërkimit dhe inxhinierisë së ardhshme—që pritet në dekadat afërta. E sjellur si term psikologjik te teknologjia.</p>
-<p>"Teoria e Mendjes" arrihet atëherë kur makina ta marrë vesh që tek çdo individ ekziston gëzimi, zemërimi, dhe mendje e ndryshme tek njeriu ashtu edhe tek një makinë tjetër.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Inteligjencë Emocionale e Rëndë:</strong> Ky robot i ardhshëm do ia vlejë sepse do vëzhgojë tonin mjaft "depresiv" ose të ashpër që po e flisni dhe automatikisht i tjetërson reagimet e llogjikun.</li>
-  <li><strong>Shoqërie Harmonizuara:</strong> Makina që integrohen duke llogaritur emocioinin paraprakisht aty tek aty!</li>
-</ul>
-<div style="background: rgba(107, 91, 79, 0.1); padding: 20px; border-radius: 12px; border: 1px solid #fed7aa; margin-bottom: 20px;">
-  <strong>Analogi: Mësuesi Suprem Empatik</strong>
-  <p style="margin-top: 8px;">Deri tani makinat veç thonin "Përgjigje gabim!". Kur ky hap arrihet, IA do dëgjojë e shikojë nervozizmin e djaloshit tek pyetjet. Dhe si një profesor mendje-lehtë do propozoj: "Shoh që je tepër i lodhur, le ta mbyllim faqen e le të provojmë të qetësohemi, fitoje prap gjakftohtësinë e kthehu!".</p>
-</div>\n                `
+                title: "A i kupton IA-ja ndjenjat?",
+                content: `<p>Jo. Studiuesit përpiqen të bëjnë programe që dallojnë si ndihet njeriu, por të dallosh nuk është njësoj si të kuptosh.</p>
+                    <p>Kur një chatbot shkruan “E kuptoj si ndihesh”, ai ka vendosur bashkë fjalë që përshtaten. Vetë nuk ndien asgjë.</p>
+                    <ul>
+                        <li><strong>Çfarë mund të bëjë:</strong> të vërejë fjalë si “kam frikë” dhe të përgjigjet me mirësjellje.</li>
+                        <li><strong>Çfarë nuk mund të bëjë:</strong> të dijë çfarë po i ndodh vërtet fëmijës.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Në klasën tuaj</strong></p>
+                        <p>Një nxënës dorëzon një test bosh. Aplikacioni do t'i propozojë ta mësojë përsëri mësimin. Ju e shihni se ka emocione dhe së pari bisedoni me të.</p>
+                    </div>`
             },
             {
                 id: "self-awareness",
-                title: "Vetëdija",
-                content: `\n                    <p>Faza e Fundit Absolute ku bota zvarritet me mendime futuristike vetëm tek filmat Hollywood.</p>
-<p>Kjo inteligjencë jo vetëm "lexon" e "kupton" njerëz të tretë përgjatë teorisë së mendjes; ndërthur qenien e thellë <strong>për veten</strong>.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Njohje Vetevetje:</strong> Robotika me nevoja, ndjenja të ekzistencës apo frikës ndaj "Fikjes."</li>
-  <li><strong>Qëllime t'pavarura:</strong> Ai s'u bindet kërkesave më.. do ti refuzojë nga teket personale.</li>
-</ul>
-<div style="background: #fef2f2; padding: 20px; border-radius: 12px; border: 1px solid #fecaca; margin-bottom: 20px;">
-  <strong>Analogi: Zgjimi i Kukullave</strong>
-  <p style="margin-top: 8px;">Cdo IA aktual është gjithmonë kukulla me tela; ti e lëviz, ajo bën punë. Këtu arrijmë tek "Buratino": Kur druri fillon kërkon drejtësi e thekson, "Sot s'jam programuar t'të gjej fakte tek fjalori matematikor.. Unë veç po fle gjumë po shëtis jashtë".</p>
-</div>\n                `
+                title: "A ka IA-ja vullnet të vetin?",
+                content: `<p>Jo, kjo ndodh vetëm në filma. IA-ja e sotme nuk e di se ekziston, nuk ka dëshira dhe nuk bën asgjë sepse do vetë.</p>
+                    <ul>
+                        <li><strong>Pse na duket ndryshe:</strong> ka mësuar nga tekste që i kanë shkruar njerëzit, prandaj edhe ajo shkruan “mendoj” dhe “do të doja”.</li>
+                        <li><strong>Çfarë të përgjigjeni kur ju pyet një nxënës:</strong> “Ajo vetëm ndërton fjali. Njerëzit i thonë çfarë të bëjë.”</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Si një kukull me fije</strong></p>
+                        <p>Kukulla lëviz vetëm kur dikush i tërheq fijet. Edhe IA-ja fillon punën vetëm kur dikush i jep një detyrë.</p>
+                    </div>`
             }
         ]
     },
     {
         id: "history",
-        title: "Historia e IA",
+        title: "Historia e IA-së",
+        text: "Nga një pyetje e vitit 1950 te ChatGPT, në shtatë tregime të shkurtra.",
         items: [
-            { id: "early", title: "Fillimet e hershme", content: "<p>Ideja e qenieve artificiale daton që nga mitet e lashta, por baza shkencore u hodh në vitet 1940. Alan Turing, me pyetjen e tij 'A mund të mendojnë makinat?', vendosi kuadrin teorik.</p>" },
-            { id: "birth", title: "Lindja e IA", content: "<p>Termi 'Inteligjencë Artificiale' u miratua zyrtarisht në konferencën e Dartmouth në 1956. Kjo shënoi fillimin e IA si një disiplinë akademike.</p>" },
-            { id: "winter-1", title: "Dimri i parë i IA", content: `<p>Pas entuziazmit fillestar, përparimi ishte më i ngadalshëm se sa pritej. Qeveritë mbyllën buxhetet pas mungesës masive të inovacioneve komerciale.</p>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; margin-top: 20px;">
-  <strong>Analogjia: Flluska e Shpresave</strong>
-  <p style="margin-top: 8px;">Imagjinoni një start-up që premton makina fluturuese vitin e ardhshëm. Ata marrin miliona fonde, por kur e kuptojnë se teknologjia është dekada larg, investitorët pushtohen nga paniku dhe marrin paratë e tyre mbrapsht. Kjo është pikërisht ajo që i ndodhi IA në vitet '70 dhe '80.</p>
-</div>` },
-            { id: "expert-systems", title: "Sistemet e Ekspertëve", content: "<p>IA përjetoi një ringjallje me ardhjen e 'sistemeve të ekspertëve' - programe që imitonin vendimet e ekspertëve njerëzorë në fusha të caktuara (psh. diagnostikimi mjekësor).</p>" },
-            { id: "winter-2", title: "Dimri i dytë i IA", content: "<p>Sistemet e ekspertëve provuan se ishin rëndë të kushtueshme duke shkaktuar sërish ngritje fondesh.</p>" },
-            { id: "intelligent-agents", title: "Agjentët Inteligjentë", content: "<p>Interneti dhe shpejtësia kompjuterike ringjalli fushën, mundësoi lojëra grafike, kërkime semantike dhe kompjuterë shahistë ekspertë.</p>" },
-            { id: "ml-bigdata", title: "ML dhe Big Data", content: "<p>Pasuria masive e të dhënave mundësoi Rrjetet Nervore Artificiale ashtu si modelet gjeneruese e gjuhesore të quajtura Transformers - GPT (Krijuesit e Chatgpt e inovuan fushën në maksimum).</p>" }
+            {
+                id: "early",
+                title: "1950: A mund të mendojnë makineritë?",
+                content: `<p>Në vitin 1950 matematikani britanik <strong>Alan Turing</strong> pyeti: “A mund të mendojnë makineritë?” Ai propozoi edhe një provë: nëse nuk e dalloni dot a po ju shkruan një njeri apo një makineri, makineria e ka kaluar provën. Sot kjo quhet testi i Turingut.</p>`
+            },
+            {
+                id: "birth",
+                title: "1956: IA-ja merr emrin e saj",
+                content: `<p>Në verën e vitit 1956 një grup i vogël shkencëtarësh u mblodh në kolegjin Dartmouth në SHBA. Emrin për takimin e propozoi John McCarthy: <strong>inteligjencë artificiale</strong>. Shkencëtarët besonin se makineritë së shpejti do të ishin të zgjuara si njerëzit.</p>`
+            },
+            {
+                id: "winter-1",
+                title: "Vitet 1970: Zhgënjimi i parë",
+                content: `<p>Kompjuterët ishin të dobët dhe premtimet tepër të mëdha. Kur u pa se makineritë nuk mund të bënin atë që ishte premtuar, shtetet dhanë shumë më pak para për kërkime. Kjo kohë quhet <strong>dimri i IA-së</strong>.</p>
+                    <div class="ainow-note">
+                        <p><strong>Çfarë mund të mësojmë nga kjo</strong></p>
+                        <p>Edhe sot disa firma premtojnë se IA-ja e tyre do ta zëvendësojë një profesion të tërë brenda një viti. Pyetini çfarë mund të bëjë tani.</p>
+                    </div>`
+            },
+            {
+                id: "expert-systems",
+                title: "Vitet 1980: Programe me rregulla",
+                content: `<p>Njerëzit shkruanin rregulla një nga një, për shembull: “Nëse në porosi ka dy disqe, shto edhe një kabllo.” Programe të tilla quheshin <strong>sisteme eksperte</strong>. Firmat i përdornin, për shembull, për të kontrolluar nëse porosia për një kompjuter ishte e plotë.</p>`
+            },
+            {
+                id: "winter-2",
+                title: "Fundi i viteve 1980: Përsëri zhgënjim",
+                content: `<p>Programet me mijëra rregulla ishin të shtrenjta dhe vështirë ndryshoheshin. Sa herë ndryshonte diçka, dikush duhej të shkruante rregulla të reja. Firmat nuk paguanin më për to dhe për IA-në kishte përsëri më pak para.</p>`
+            },
+            {
+                id: "intelligent-agents",
+                title: "Vitet 1990: Makineritë mësojnë nga shembujt",
+                content: `<p>Kompjuterët u bënë më të shpejtë dhe interneti solli shumë të dhëna. Në vend që të shkruanin rregulla, studiuesit gjithnjë e më shpesh i linin programet ta gjenin vetë çfarë kanë të përbashkët shembujt. Në vitin 1997 kompjuteri Deep Blue e mundi kampionin e botës në shah. Por ai fitoi kryesisht duke llogaritur shumë shpejt, jo duke mësuar nga shembujt.</p>`
+            },
+            {
+                id: "ml-bigdata",
+                title: "Nga viti 2010 deri sot: IA-ja që shkruan dhe vizaton",
+                content: `<p>Programet e sotme të IA-së, të quajtura modele, mësojnë nga një numër i madh tekstesh, fotosh dhe regjistrimesh. Në vitin 2017 studiuesit e Google përshkruan një mënyrë të re për ndërtimin e tyre, <strong>transformerin</strong>. Prej tij vjen shkronja T te ChatGPT. ChatGPT doli në nëntor 2022. Që atëherë kushdo mund t'i kërkojë IA-së me fjalë të zakonshme një tekst ose një shpjegim.</p>`
+            }
         ]
     },
     {
         id: "applications",
-        title: "Aplikime në jetën e përditshme",
+        title: "Përdorimi në jetën e përditshme",
+        text: "Ku punon tashmë IA-ja rreth jush: shëndetësi, transport, media, banka, bujqësi dhe argëtim.",
         items: [
-            { id: "health", title: "Shëndetësi", content: "<p>IA mjekësor analizon X-rezet zbulon tumore e përcakton ilaçe inovative dhe medikamente me planifikim perfekt për terapinë individuale.</p>" },
-            { id: "transport", title: "Transport", content: "<p>Navigimi i integruar rregullon flukset me makina auto-pilota dhe parandalon përplasjet si tek ajri dhe faza tokësore.</p>" },
-            { id: "media", title: "Media", content: `<p>Algoritmet shfaqin saktësisht preferenca tuaja tek muzika film dhe rekomandime tjera argëtuese në Facebook/YouTube apo Spotify / Netflix.</p>
-<div style="background: #fdf4ff; padding: 20px; border-radius: 12px; border: 1px solid #f5d0fe; margin-top: 20px;">
-  <strong>Analogjia: Shërbëtori Dixhital</strong>
-  <p style="margin-top: 8px;">Mendoni për IA në mediat sociale si një shërbëtor jashtëzakonisht vëzhgues. Ata shikojnë saktësisht se sa sekonda kaloni duke parë një pikturë dhe në heshtje i ndërrojnë pikturat e tjera në shtëpi për të përshtatur saktësisht atë që ju tërhoqi vëmendjen.</p>
-</div>` },
-            { id: "finance", title: "Financa", content: "<p>Zulon aktivitete abuzive apo keqpërdorime të parave në sistemet e integruara bankare apo të kartelave elektronike globale.</p>" },
-            { id: "entertainment", title: "Argëtim", content: "<p>Karakteret jo te luajtshëm (NPC) veprojnë si të mençur në video lojëra ndërsa edhe filma dizajnohen e renderizohen me kompjuter nga IA në hollivud.</p>" },
-            { id: "agriculture", title: "Bujqësi", content: "<p>Ekuilifikon agrikulture preçize ose përdorimin e dronëve ku dedektojnë saktësisht lagështitë barojat a infektinet e kulturave mbi terren.</p>" }
+            {
+                id: "health",
+                title: "Shëndetësia",
+                content: `<p>IA-ja u ndihmon mjekëve të shohin shumë imazhe dhe të dhëna. Vendimin vazhdon ta marrë mjeku.</p>
+                    <ul>
+                        <li><strong>Radiografitë dhe imazhet e tjera:</strong> programi shënon vendet që mjeku duhet t'i shohë edhe një herë. Mund t'i shpëtojë diçka ose të shënojë diçka të padëmshme, prandaj çdo imazh e kontrollon një mjek.</li>
+                        <li><strong>Ilaçet e reja:</strong> IA-ja u ndihmon studiuesve të zgjedhin cilat substanca ia vlen të provohen. Provat me njerëz ende zgjasin me vite.</li>
+                    </ul>`
+            },
+            {
+                id: "transport",
+                title: "Trafiku",
+                content: `<p>IA-ja na ndihmon të arrijmë më shpejt dhe më sigurt, por rrugën vazhdon ta shikojë shoferi.</p>
+                    <ul>
+                        <li><strong>Harta në telefon:</strong> nga lëvizja e shumë telefonave kupton ku ka bllokim dhe propozon një rrugë tjetër.</li>
+                        <li><strong>Makina:</strong> ju paralajmëron kur dilni nga korsia ose frenon vetë. Makinat pa shofer deri tani qarkullojnë vetëm në disa qytete të botës.</li>
+                    </ul>`
+            },
+            {
+                id: "media",
+                title: "Videot dhe rrjetet sociale",
+                content: `<p>Aplikacioni vëren çfarë shikoni deri në fund dhe ju ofron edhe më shumë të tilla.</p>
+                    <ul>
+                        <li><strong>TikTok, Instagram dhe YouTube:</strong> një program vendos cila video vjen më pas. Qëllimi është të qëndroni sa më gjatë.</li>
+                        <li><strong>Netflix dhe Spotify:</strong> ju propozojnë atë që kanë zgjedhur njerëz me shije të ngjashme.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Si një shitës që mban mend gjithçka</strong></p>
+                        <p>Mendoni një shitës që sheh ku ndaleni në dyqan. Herën tjetër ju vë përpara vetëm gjëra të tilla. Është e volitshme, por të tjerat nuk i shihni më.</p>
+                    </div>`
+            },
+            {
+                id: "finance",
+                title: "Bankat dhe pagesat",
+                content: `<p>Me IA bankat e vërejnë shpejt kur diçka është e pazakontë.</p>
+                    <ul>
+                        <li><strong>Mbrojtja nga mashtrimi:</strong> nëse dikush paguan me kartën tuaj në një shtet tjetër, banka mund ta ndalë pagesën derisa ta konfirmoni.</li>
+                        <li><strong>Kreditë:</strong> një program mund të vlerësojë nëse dikush do ta kthejë kredinë. Mund të gabojë ose të jetë i padrejtë, prandaj kërkojini një njeriu në bankë t'jua shpjegojë vendimin.</li>
+                    </ul>`
+            },
+            {
+                id: "agriculture",
+                title: "Bujqësia",
+                content: `<p>Në disa ara IA-ja ndihmon të shihet më herët çfarë u duhet bimëve.</p>
+                    <ul>
+                        <li><strong>Fotografi nga ajri:</strong> një dron e fotografon arën. Programi tregon ku rriten barëra të këqija ose ku bimët janë të thata.</li>
+                        <li><strong>Dita e duhur për korrje:</strong> programi krahason parashikimin e motit me gjendjen e bimëve dhe propozon kur të korret. Fermeri e njeh arën e vet dhe vendos vetë.</li>
+                    </ul>`
+            },
+            {
+                id: "entertainment",
+                title: "Lojërat, muzika dhe filmi",
+                content: `<p>Në lojëra IA-ja i drejton kundërshtarët dhe personazhet rreth jush. Në muzikë dhe në film ndihmon të pastrohet zëri, të ndryshohet sfondi ose të krijohet një imazh. Kur diçka është bërë me IA, është e ndershme të thuhet.</p>`
+            }
         ]
     },
     {
         id: "prompts",
-        title: "Inxhinieria e Prompteve",
+        title: "Si shkruhet një prompt i mirë",
+        text: "Si të shkruani një prompt të qartë me katër pjesë që çojnë te një përgjigje më e mirë.",
         items: [
             {
                 id: "what-is-prompt",
                 title: "Çfarë është një prompt?",
-                content: `\n                    <p>Një <strong>prompt</strong> (udhëzim/komandë) është teksti që shtypni tek një një mjet i inteligjencës artificiale (si ChatGPT) për të kërkuar një përgjigje. Është në thelb njësoj "Timoni" i inteligjencës.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Parimi i Parë:</strong> Cilësia absolute e atyre rreshtave fjalësh gjenerues varet drejtpërdrejt nga kualiteti dhe saktësia e thellë e "prompt-it" tuaj.</li>
-  <li><strong>Rregulli i Artë:</strong> "Fusni Mbeturina, Merr Mbeturina". (Garbage in, Garbage Out!). Bëj paçavure tek e pyet dhe zije se po merr po atë paçavure prap tek të kthehet si zgjidhje!</li>
-</ul>
-<div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; margin-bottom: 20px;">
-  <strong>Analogi: Porosia e Ushqimit</strong>
-  <p style="margin-top: 8px;">Futeni në restorant: Nëse thatë "Du me ngran.. bëm diçka", banakieri po të jep një supë me arrëmyshk, kur në fakt alergjitë e tua ndalojnë erëzat. Me Prompte ideale bën si profesionist "Bëj një fileto të pulës super të lehtë pa lajthi dhe sille me djath kashkaval dhe në fund shoqëroje pa asnjë shpikje pikante!" - Atë që the, fiks këtë do jep IA mbrapa tek ty!</p>
-</div>\n                `
+                content: `<p><strong>Prompti</strong> është kërkesa ose pyetja që shkruani në një aplikacion me IA, për shembull ChatGPT. Sa më qartë të shkruani çfarë ju duhet, aq më e dobishme është përgjigjja.</p>
+                    <p>Megjithatë kontrollojeni përgjigjen, sepse IA-ja mund të gabojë edhe kur prompti është i mirë.</p>
+                    <div class="ainow-note"><p><strong>Si porosia në restorant</strong></p><p>Nëse i thoni kamerierit “Më sillni diçka për të ngrënë”, mund t’ju vijë një gjellë pikante, ndërsa ju donit sallatë. Nëse thoni “Nuk ha mish. Ju lutem, një sallatë të lehtë pa arra”, merrni atë që ju duhet. Kështu është edhe me IA-në.</p></div>`
             },
             {
                 id: "framework-structure",
-                title: "Korniza për një prompt perfekt",
-                content: `
-                    <p>Për rezultate superiore ndjekim (Karakter, Kontekst, Detyrë dhe Rregulla/Konstrainta):</p>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px;">
-                        <!-- PERSONA -->
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;">
-                            <div style="position: absolute; top: 10px; right: 10px; color: var(--border-hover); opacity: 0.08; pointer-events: none;">
-                                <svg viewBox="0 0 233.52 233.52" width="60" height="60" fill="currentColor"><path d="M0 116.95c0 64.15 52.06 116.58 116.58 116.58 64.52 0 116.95-52.43 116.95-116.58 0-64.52 -52.42 -116.95 -116.95 -116.95 -64.52 0 -116.58 52.42 -116.58 116.95zm23.46 0c0-51.69 41.79-93.48 93.12-93.48 51.69 0 93.12 41.79 93.12 93.48 0 26.03 -10.63 49.49 -27.86 66.35l0 -66.72c0-35.93 -29.33 -64.89 -65.26 -64.89 -35.93 0 -65.26 28.96 -65.26 64.89 0 36.29 29.33 65.25 65.26 65.26l0 -25.3c-21.99 0 -39.59 -17.96 -39.59 -39.96 0-21.63 17.6 -39.59 39.59 -39.59 22 0 39.59 17.96 39.59 39.59l0 52.06 0 32.63c-11.73 5.5 -25.3 8.8 -39.59 8.8 -51.32 0 -93.12 -41.79 -93.12 -93.12z" /></svg>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 12px; position: relative; z-index: 2;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(107, 91, 79, 0.1); color: #6b5b4f; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">1. PERSONA (Karakteri)</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; position: relative; z-index: 2;">Përcakto ekspertizën. <br><i style="background: #fef3c7; padding: 0 4px; border-radius: 4px;">Psh: "Kushto vëmendje si një studiues ose mësues..."</i></p>
+                title: "Katër pjesët e një prompti të mirë",
+                content: `<p>Një prompt i mirë zakonisht ka katër pjesë. Nuk ka nevojë t’i shkruani gjithmonë të gjitha, por ato ndihmojnë kur përgjigjja nuk është ajo që donit.</p>
+                    <div class="ainow-pairs">
+                        <div class="ainow-note">
+                            <p><strong>1. Situata</strong></p>
+                            <p>Tregoni për çfarë bëhet fjalë dhe për kë është.</p>
+                            <p><em>Shembull: “Po planifikoj një orë për thyesat në klasën VI.”</em></p>
                         </div>
-
-                        <!-- CONTEXT -->
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;">
-                            <div style="position: absolute; top: 10px; right: 10px; color: var(--border-hover); opacity: 0.08; pointer-events: none;">
-                                <svg viewBox="0 0 233.52 233.52" width="60" height="60" fill="currentColor"><path d="M0 116.95c0 64.15 52.06 116.58 116.58 116.58 64.52 0 116.95-52.43 116.95-116.58 0-64.52 -52.42 -116.95 -116.95 -116.95 -64.52 0 -116.58 52.42 -116.58 116.95zm23.46 0c0-51.69 41.79-93.48 93.12-93.48 51.69 0 93.12 41.79 93.12 93.48 0 26.03 -10.63 49.49 -27.86 66.35l0 -66.72c0-35.93 -29.33 -64.89 -65.26 -64.89 -35.93 0 -65.26 28.96 -65.26 64.89 0 36.29 29.33 65.25 65.26 65.26l0 -25.3c-21.99 0 -39.59 -17.96 -39.59 -39.96 0-21.63 17.6 -39.59 39.59 -39.59 22 0 39.59 17.96 39.59 39.59l0 52.06 0 32.63c-11.73 5.5 -25.3 8.8 -39.59 8.8 -51.32 0 -93.12 -41.79 -93.12 -93.12z" /></svg>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 12px; position: relative; z-index: 2;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: #f0fdf4; color: #16a34a; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">2. CONTEXT (Konteksti)</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; position: relative; z-index: 2;">Përshkruaj situatën se çfarë nevoje po përpiqesh te mbulosh.</p>
+                        <div class="ainow-note">
+                            <p><strong>2. Roli</strong></p>
+                            <p>Tregoni në cilin rol duhet të përgjigjet IA-ja.</p>
+                            <p><em>Shembull: “Ti je mësues matematike me përvojë.”</em></p>
                         </div>
-
-                        <!-- TASK -->
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;">
-                            <div style="position: absolute; top: 10px; right: 10px; color: var(--border-hover); opacity: 0.08; pointer-events: none;">
-                                <svg viewBox="0 0 233.52 233.52" width="60" height="60" fill="currentColor"><path d="M0 116.95c0 64.15 52.06 116.58 116.58 116.58 64.52 0 116.95-52.43 116.95-116.58 0-64.52 -52.42 -116.95 -116.95 -116.95 -64.52 0 -116.58 52.42 -116.58 116.95zm23.46 0c0-51.69 41.79-93.48 93.12-93.48 51.69 0 93.12 41.79 93.12 93.48 0 26.03 -10.63 49.49 -27.86 66.35l0 -66.72c0-35.93 -29.33 -64.89 -65.26 -64.89 -35.93 0 -65.26 28.96 -65.26 64.89 0 36.29 29.33 65.25 65.26 65.26l0 -25.3c-21.99 0 -39.59 -17.96 -39.59 -39.96 0-21.63 17.6 -39.59 39.59 -39.59 22 0 39.59 17.96 39.59 39.59l0 52.06 0 32.63c-11.73 5.5 -25.3 8.8 -39.59 8.8 -51.32 0 -93.12 -41.79 -93.12 -93.12z" /></svg>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 12px; position: relative; z-index: 2;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">3. TASK (Detyra)</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; position: relative; z-index: 2;">Tash futi të dhënat mbi detyrën që po kërkon ta kryej programi psh 3 plane për hartim tekstesh.</p>
+                        <div class="ainow-note">
+                            <p><strong>3. Detyra</strong></p>
+                            <p>Tregoni saktë çfarë duhet të bëjë IA-ja.</p>
+                            <p><em>Shembull: “Krijo 3 ushtrime me shembuj nga jeta e përditshme.”</em></p>
                         </div>
-
-                        <!-- CONSTRAINTS -->
-                        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;">
-                            <div style="position: absolute; top: 10px; right: 10px; color: var(--primary); opacity: 0.05; pointer-events: none;">
-                                <svg viewBox="0 0 233.52 233.52" width="60" height="60" fill="currentColor"><path d="M0 116.95c0 64.15 52.06 116.58 116.58 116.58 64.52 0 116.95-52.43 116.95-116.58 0-64.52 -52.42 -116.95 -116.95 -116.95 -64.52 0 -116.58 52.42 -116.58 116.95zm23.46 0c0-51.69 41.79-93.48 93.12-93.48 51.69 0 93.12 41.79 93.12 93.48 0 26.03 -10.63 49.49 -27.86 66.35l0 -66.72c0-35.93 -29.33 -64.89 -65.26 -64.89 -35.93 0 -65.26 28.96 -65.26 64.89 0 36.29 29.33 65.25 65.26 65.26l0 -25.3c-21.99 0 -39.59 -17.96 -39.59 -39.96 0-21.63 17.6 -39.59 39.59 -39.59 22 0 39.59 17.96 39.59 39.59l0 52.06 0 32.63c-11.73 5.5 -25.3 8.8 -39.59 8.8 -51.32 0 -93.12 -41.79 -93.12 -93.12z" /></svg>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 12px; position: relative; z-index: 2;">
-                                <div style="width: 40px; height: 40px; border-radius: 10px; background: #fef2f2; color: #dc2626; display: flex; align-items: center; justify-content: center;">
-                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                                </div>
-                                <strong style="font-size: 16px; color: var(--text-primary);">4. CONSTRAINTS (Kufizimet)</strong>
-                            </div>
-                            <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; position: relative; z-index: 2;">A ka rregulla shtesë? "Përdor format me pika, fjalor shqip dhe mos devijo në historinë..."</p>
+                        <div class="ainow-note">
+                            <p><strong>4. Rregullat</strong></p>
+                            <p>Tregoni sa e gjatë, sa e thjeshtë dhe në çfarë forme të jetë përgjigjja.</p>
+                            <p><em>Shembull: “Përdor gjuhë të thjeshtë. Shkruaje si listë me pika.”</em></p>
                         </div>
-                    </div>
-                `
+                    </div>`
             },
             {
                 id: "what-is-token",
-                title: "Tokenet dhe kufijtë",
-                content: `\n                    <p>Modelet si ChatGPT nuk i lexojnë rreshtat fjalë për fjalë si njerëzit. Përkundrazi, ato e copëtojnë tekstin në pjesë matematikore të quajtura <strong>tokene</strong>.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Çfarë është një token?</strong> Zakonisht d.m.th 3-4 shkronja. Një fjalë e shkurtër si "Mollë" mund të jetë 1 token por një fjalë e gjatë mund të ndahet në 3 tokene.</li>
-  <li><strong>Kufiri i Dritares (Context Window):</strong> Çdo IA ka kufij rreth historikut të bisedës aktuale. Nëse ia kaloni atë "memorje afatshkurtër", ajo fillon dhe "harron" thelbin e fillimit të bisedës suaj!</li>
-</ul>
-{{WIDGET:TOOL_TOKENS}}\n                `
+                title: "Sa tekst nxë?",
+                content: `<p>IA-ja e ndan tekstin në pjesë të vogla që quhen <strong>tokenë</strong>. Një token është një fjalë e shkurtër ose një pjesë e një fjale më të gjatë. Sa më shumë tekst, aq më shumë tokenë.</p>
+                    <ul>
+                        <li><strong>Sa janë?</strong> Çdo aplikacion i ndan fjalët në mënyrën e vet. Fjalët maqedonase dhe shqipe zakonisht kanë më shumë tokenë se ato angleze.</li>
+                        <li><strong>Pse ka rëndësi?</strong> IA-ja mund të shohë njëherësh vetëm një sasi të kufizuar teksti. Në një bisedë shumë të gjatë mund ta humbasë atë që keni shkruar në fillim. Përsëritni atë që ka rëndësi ose filloni një bisedë të re.</li>
+                    </ul>
+                    {{WIDGET:TOOL_TOKENS}}`
             }
         ]
     },
     {
         id: "agents",
-        title: "Agjentët IA",
+        title: "Agjentët me IA",
+        text: "Si ndryshon një program që vetëm përgjigjet nga një program që edhe kryen punë.",
         items: [
             {
                 id: "what-is-agent",
-                title: "Çfarë janë Agjentët IA?",
-                content: `\n                    <p>Ndërsa modelet bazë (si ChatGPT) sillen si motorë kërkimi gjenialë që gjenerojnë tekste ashtu si një njeri, <strong>Agjentët e Inteligjencës Artificiale</strong> gëzojnë lirinë e veprimit (Autonominë). Ata marrin vendime dhe rreshtojnë <strong>veprime të njëpasnjëshme</strong> për të arritur qëllimet!</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Super Aftësitë:</strong> Një agjent mund të shfletojë në internet të hapur drejtpërdrejt, të bëjë llogari te ndërlikuara me kalkulator e t'ju hapë e lëvizë lirisht skedarë tek kompjuteri.</li>
-  <li><strong>Pavarësi absolute:</strong> Jepini vetëm një Komandë sipërfaqësore dhe roboti ndaj detyrat vetë pa ta drejtuar si skllav çdo dy sekonda.</li>
-</ul>
-<div style="background: #eef2ff; padding: 20px; border-radius: 12px; border: 1px solid #c7d2fe; margin-bottom: 20px;">
-  <strong>Analogi: Enciklopedia Përballë Praktikantit!</strong>
-  <p style="margin-top: 8px;">Imagjino të shohësh të vërtetën: Një IA klasik qoftë e çmendur mbetet thjesht një Enciklopedi shumë bindëse e ftohtë. I thua rreth Turqisë, e ta sjell të zbardhur faktin. IA-Agjent ndërkaq ëshë "Të paguhesh dikë" "Agjenit, Më ço në Stamboll e mi menaxho pushimet!" IA bën të pamundurën që t'ju hapi platforma avionesh automatikisht si praktikant perfekt i juaji e i blen online krejt itinerarin.</p>
-</div>\n                `
+                title: "Çfarë është një agjent me IA?",
+                content: `<p>Një chatbot i zakonshëm ju përgjigjet me tekst. <strong>Agjenti</strong> edhe bën diçka: hap faqe, plotëson një formular, dërgon një ftesë ose shkruan në kalendar.</p>
+                    <ul>
+                        <li><strong>Kur mjafton një chatbot:</strong> kur ju duhet një tekst, një ide ose një shpjegim.</li>
+                        <li><strong>Kur ju duhet një agjent:</strong> kur diçka duhet kryer, për shembull të gjendet një datë e lirë në tre kalendarë dhe të dërgohen ftesat.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Tregojini deri ku i lejohet</strong></p>
+                        <p>Agjenti mund edhe të rezervojë dhe të paguajë. Prandaj shtoni: “Më pyet para se të rezervosh ose të paguash.”</p>
+                    </div>`
             },
             {
                 id: "how-agents-work",
-                title: "Si funksionojnë?",
-                content: `\n                    <p>Agjenti IA jeton me një kod operativ "përsëritje loop". S'qëndron në heshtje veç pasi flet. Vazhdon punën fort si llogaritës dëgjues.</p>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-light); margin-bottom: 20px;">
-<ul style="display: flex; flex-direction: column; gap: 16px; margin: 0;">
-  <li>🧠 <strong style="color: #0369a1;">1. Analizë Synim:</strong> IA zbulon hapat logjik super kompleks të kërkesave tuaja mbi kodin.</li>
-  <li>🛠️ <strong style="color: #c2410c;">2. Veprimi/Shtegtim (Tools):</strong> Ai teston mjetet; hyn e blen vizitën, teston ujin etj automatikisht.</li>
-  <li>👁️ <strong style="color: #6d28d9;">3. Shikimi mbrapa për Korozion (Vetë-Feedback):</strong> Gjeti dështim apo link t'gabuar faqeje? Agjenti KTHSHET VETE pa t'the asgjë, përdor Google sërish dhe sjell punën të kryer perfekte pa u dorëzuar.</li>
-</ul>
-</div>\n                `
+                title: "Si punon agjenti?",
+                content: `<p>Agjenti nuk ndalet pas një përgjigjeje. I përsërit këta tre hapa derisa ta kryejë punën:</p>
+                    <ol>
+                        <li><strong>Planifikon:</strong> e ndan detyrën në hapa më të vegjël.</li>
+                        <li><strong>Punon:</strong> hap një faqe, kërkon ose shkruan diçka.</li>
+                        <li><strong>Kontrollon:</strong> sheh çfarë ka marrë. Nëse një faqe nuk hapet, kërkon diku tjetër.</li>
+                    </ol>
+                    <p>Kur të mbarojë, kontrollojeni punën e tij siç do ta kontrollonit punën e një kolegu të ri.</p>`
             }
         ]
     },
     {
         id: "glossary",
-        title: "Fjalori i Termave",
+        title: "Glosar",
+        text: "Tetë fjalë që do t'i hasni më shpesh.",
         items: [
             {
                 id: "glossary-list",
-                title: "Termat kyç të IA",
-                content: `<h2>Fjalori i Termave të IA</h2>
-                    <ul>
-                        <li><strong>LLM (Model i Madh i Gjuhës):</strong> Një model masiv i IA i trajnuar në sasi të mëdha teksti për të kuptuar dhe gjeneruar gjuhën njerëzore (p.sh. GPT-4).</li>
-                        <li><strong>Machine Learning (Mësimi i Makinerisë):</strong> Një degë e IA ku kompjuterët mësojnë nga të dhënat pa u programuar në mënyrë eksplicite.</li>
-                        <li><strong>Halucinacioni:</strong> Kur IA gjeneron me besim një përgjigje të pasaktë, të fabrikuar ose pa kuptim.</li>
-                        <li><strong>NLP (Përpunimi i Gjuhës Natyrore):</strong> Teknologji që ndihmon kompjuterët të kuptojnë, interpretojnë dhe manipulojnë gjuhën njerëzore.</li>
-                        <li><strong>Deep Learning (Mësimi i Thellë):</strong> Një nënbashkësi e mësimit të makinerisë bazuar në rrjete neurale artificiale me shumë shtresa.</li>
-                        <li><strong>RAG (Retrieval-Augmented Generation):</strong> Gjenerimi i Shtuar nga Rimarrja — kombinimi i rimarrjes së dokumentit me gjenerimin e IA.</li>
-                        <li><strong>Token:</strong> Njësia më e vogël e tekstit e përpunuar nga një model IA.</li>
-                        <li><strong>Embedding:</strong> Një përfaqësim vektor i tekstit i përdorur për kërkim semantik.</li>
+                title: "Fjalët më të rëndësishme",
+                content: `<ul>
+                        <li><strong>Model i madh gjuhësor (LLM):</strong> një program që ka mësuar nga shumë tekste dhe shkruan vetë tekst. Me modele të tilla punojnë ChatGPT, Gemini dhe Claude.</li>
+                        <li><strong>Mësim makinerik:</strong> kompjuteri mëson nga shembujt, prandaj askush nuk ka nevojë të shkruajë një rregull për çdo rast.</li>
+                        <li><strong>Mësim i thellë:</strong> mësim makinerik me shumë shtresa llogaritjesh.</li>
+                        <li><strong>Halucinacion:</strong> IA-ja ka shkruar diçka të shpikur, por tingëllon bindëse.</li>
+                        <li><strong>Përpunim i gjuhës natyrore (NLP):</strong> gjithçka që programet bëjnë me tekstin dhe me të folurin, për shembull përkthimi.</li>
+                        <li><strong>Token:</strong> një pjesë e vogël e tekstit, shpesh pjesë e një fjale.</li>
+                        <li><strong>RAG:</strong> IA-ja së pari e kërkon përgjigjen në dokumentet që i keni dhënë, pastaj shkruan.</li>
+                        <li><strong>Paraqitje vektoriale (embedding):</strong> kuptimi i tekstit i shkruar me numra. Prandaj kur kërkoni “shëtitje”, mund të gjeni edhe një tekst ku shkruhet vetëm “ekskursion”.</li>
                     </ul>
-                    <div style="background: #fdf2f8; padding: 20px; border-radius: 12px; border: 1px solid #fbcfe8; margin-top: 20px;">
-                      <strong>Analogjia: Fjalori i Përkthyesit</strong>
-                      <p style="margin-top: 8px;">Mendoni për fjalorin si fjalorin që ju nevojitet kur vizitoni një vend të huaj. IA ka gjuhën e vet (tokena, embedding, prompte). Kuptimi i këtyre termave kyç është dallimi midis të qenit një turist i hutuar dhe një vendas i rrjedhshëm që mund të lundrojë me besim në terrenin e ri.</p>
-                    </div>`
+                    <p>Te “Glosar” do të gjeni edhe shumë fjalë të tjera, secilën me një shpjegim të thjeshtë.</p>`
             }
         ]
     },
     {
         id: "roadmap",
-        title: "Plani i Punës për IA",
+        title: "Si ta sillni IA-në në klasë",
+        text: "Katër hapa për ta sjellë IA-në në klasë në mënyrë të sigurt.",
         items: [
             {
                 id: "roadmap-steps",
-                title: "Hapat për zbatimin në klasë",
-                content: `<h2>Plani i punës për IA në arsim</h2>
-                    <p>Për një integrim të suksesshëm dhe të sigurt të IA në mësimdhënie, ne rekomandojmë hapat e mëposhtëm:</p>
+                title: "Si të filloni në shkollë",
+                content: `<p>Ecni hap pas hapi. Nuk ka nevojë t'i bëni të gjitha brenda një muaji.</p>
                     <ol>
-                        <li><strong>Hapi 1: Kërkimi dhe Edukimi.</strong> Mësimdhënësit duhet së pari të njihen me bazat dhe të kuptojnë rreziqet (privatësia, halucinacionet).</li>
-                        <li><strong>Hapi 2: Eksperimentimi Personal.</strong> Përdorni mjetet e IA për të përgatitur planet e mësimeve, e-mailet dhe administrimin përpara se t'ua prezantoni ato nxënësve.</li>
-                        <li><strong>Hapi 3: Integrimi i Mbikëqyrur.</strong> Prezantoni IA në klasë si një "bashkë-pilot", ku nxënësit analizojnë në mënyrë kritike përgjigjet e IA.</li>
-                        <li><strong>Hapi 4: Vlerësimi Etik.</strong> Vendosni rregulla të qarta sa i përket integritetit akademik dhe plagjiaturës.</li>
+                        <li><strong>Njihuni me të:</strong> lexoni çfarë mund të bëjë IA-ja, ku gabon dhe çfarë nuk duhet të shkruhet.</li>
+                        <li><strong>Provojeni vetë:</strong> shkruani me të një plan mësimi ose një email para se ta përdorin nxënësit.</li>
+                        <li><strong>Pastaj me nxënësit:</strong> në orën e parë le të kërkojnë gabime në një përgjigje që e ka shkruar IA-ja.</li>
+                        <li><strong>Merruni vesh për rregullat:</strong> para çdo detyre thoni çfarë lejohet me IA dhe çfarë jo.</li>
                     </ol>
-                    <div style="background: #ecfdf5; padding: 20px; border-radius: 12px; border: 1px solid #a7f3d0; margin-top: 20px;">
-                      <strong>Analogjia: Të mësuarit për të notuar</strong>
-                      <p style="margin-top: 8px;">Integrimi i IA është saktësisht si të mësuarit për të notuar. Ju nuk hidheni menjëherë në pjesën e thellë. Ju filloni duke lexuar rregullat e sigurisë (Hapi 1), duke vendosur këmbët në ujin e cekët vetë (Hapi 2), duke u praktikuar me një trajner (Hapi 3), dhe përfundimisht duke kuptuar kufijtë e pishinës (Hapi 4).</p>
+                    <div class="ainow-note">
+                        <p><strong>Kontrolloni sa vjeç duhet të jetë nxënësi</strong></p>
+                        <p>Çdo aplikacion ka kushtet e veta për moshën, dhe për më të vegjlit shpesh duhet pëlqimi i prindit. Lexojini kushtet dhe pyetni në shkollë para se nxënësit të identifikohen vetë.</p>
                     </div>`
             }
         ]
     },
-
     {
         id: "architecture",
-        title: "Arkitektura & Si Funksionon IA",
+        title: "Si arrin IA-ja te një përgjigje",
+        text: "Çfarë ndodh nga pyetja juaj deri te përgjigjja dhe pse IA-ja mund të gabojë.",
         items: [
             {
                 id: "ai-architecture",
-                title: "Arkitektura e IA (Në Përgjithësi)",
-                content: `\n                    <p>Të kuptuarit e arkitekturës së Inteligjencës Artificiale nuk kërkon një diplomë në shkenca kompjuterike. Në thelb, bëhet fjalë se si sistemi merr informacion, kërkon modele (paterns) dhe jep një parashikim.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>1. Hyrja (Dëgjimi i pyetjes suaj):</strong> Këtu IA merr <strong>Prompt-in</strong> (Kërkesën) tuaj. Sistemi përkthen fjalët tuaja në të dhëna matematikore.</li>
-  <li><strong>2. Përpunimi (Mendimi & Kërkimi):</strong> IA ndan prompt-in në pjesë (tokensa), i kalon ato nëpër rrjetën e tij neurale dhe llogarit përgjigjen matematikisht më logjike.</li>
-  <li><strong>3. Dalja (Shkrimi i përgjigjes):</strong> IA përkthen matematikën e saj përsëri në tekst njerëzor (ose imazhe/kod) dhe jua paraqet.</li>
-</ul>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 20px;">
-  <strong>Analogjia: Bibliotekari i Zgjuar por i Verbër</strong>
-  <p style="margin-top: 8px;">Imagjinoni një bibliotekar jashtëzakonisht të shpejtë dhe shumë inteligjent në një bibliotekë masive, por ai është plotësisht i verbër dhe i izoluar nga bota e jashtme. Për t'i bërë një pyetje (Hyrja), ju rrëshqisni një letër nën derë. Ai lexon letrën, vrapon nëpër miliona libra në sekonda për të gjetur përgjigjen më të mirë (Përpunimi), shkruan një përgjigje dhe jua kthen nën derë (Dalja). Ai në thelb nuk "e di" sesi duket qielli; ai vetëm e di se çfarë thonë librat për këtë gjë.</p>
-</div>\n                `
+                title: "Nga pyetja te përgjigjja",
+                content: `<p>Kur shkruani një pyetje, ndodhin tri gjëra:</p>
+                    <ol>
+                        <li><strong>E merr tekstin:</strong> e ndan në pjesë të vogla (tokenë) dhe i kthen në numra.</li>
+                        <li><strong>Llogarit:</strong> sipas asaj që ka mësuar, gjen çfarë përshtatet më mirë.</li>
+                        <li><strong>Shkruan:</strong> e ndërton përgjigjen fjalë pas fjale. Ndër fjalët që përshtaten, nuk zgjedh gjithmonë të njëjtën.</li>
+                    </ol>
+                    <p>Prandaj për të njëjtën pyetje në dy biseda mund të merrni dy përgjigje të ndryshme.</p>
+                    <div class="ainow-note">
+                        <p><strong>Si një bibliotekar që nuk del nga biblioteka</strong></p>
+                        <p>Ka lexuar shumë dhe përgjigjet shpejt. Por çfarë ka ndodhur sot në mëngjes në qytetin tuaj, e di vetëm nëse i tregon dikush.</p>
+                    </div>`
             },
             {
                 id: "how-models-work",
-                title: "Si Funksionojnë Modelet IA",
-                content: `\n                    <p>Koncepti më thelbësor për t'u përvetësuar është ky: <strong>IA nuk 'di' fakte si një bazë të dhënash. Ai parashikon fjalë matematikisht.</strong></p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Faza e Trajnimit:</strong> Modelet lexojnë miliarda faqe teksti për të mësuar modelet statistikore të gjuhës njerëzore.</li>
-  <li><strong>Faza e Veprimit:</strong> Kur pyesni diçka, modeli llogarit: <em>"Në bazë të trajnimit tim, cila është fjala e radhës më e mundshme statistikisht?"</em></li>
-</ul>
-<div style="background: #fffbeb; padding: 20px; border-radius: 12px; border: 1px solid #fde68a; margin-bottom: 20px;">
-  <strong>Analogjia: Autokorrigjimi me Super-Fuqi</strong>
-  <p style="margin-top: 8px;">Imagjinoni autokorrigjimin në telefonin tuaj. Kur shkruani "Unë po shkoj në...", telefoni sugjeron "qendër" ose "shtëpi". IA funksionon me të njëjtin parim bazë, por në një shkallë miliona herë më të madhe dhe komplekse.</p>
-</div>\n                `
+                title: "IA-ja e hamendëson fjalën tjetër",
+                content: `<p>Kjo është gjëja më e rëndësishme në gjithë udhëzuesin: <strong>IA-ja nuk e kërkon përgjigjen në një libër. Ajo hamendëson cila fjalë e radhës përshtatet më mirë.</strong></p>
+                    <ul>
+                        <li><strong>Ndërsa mëson:</strong> modeli kalon nëpër një numër të madh tekstesh dhe mban mend cilat fjalë shkojnë bashkë.</li>
+                        <li><strong>Ndërsa përgjigjet:</strong> fjalë pas fjale shton atë që përshtatet më mirë me pyetjen tuaj.</li>
+                    </ul>
+                    <p>Prandaj një përgjigje mund të tingëllojë shkëlqyeshëm dhe të mos jetë e saktë.</p>
+                    <div class="ainow-note">
+                        <p><strong>Si tastiera e telefonit</strong></p>
+                        <p>Kur shkruani “Shihemi”, telefoni ju ofron fjalën “nesër”. IA-ja bën të njëjtën gjë, vetëm se shumë më mirë dhe për tekste të tëra.</p>
+                    </div>`
             },
             {
                 id: "model-types-detail",
-                title: "Llojet e Modeleve",
-                content: `\n                    <p>Modele të ndryshme IA janë arkitekturuar për të përpunuar lloje krejtësisht të ndryshme të dhënash.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">📚 Modele të Mëdha Gjuhësore (LLMs)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Përpunojnë tekst. <em>P.sh., ChatGPT, Claude.</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">👁️ Modele të Vizionit Kompjuterik</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Përpunojnë imazhe dhe video. <em>P.sh., Midjourney.</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">🧠 Modele Multimodale</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Përpunojnë hyrje të ndryshme njëkohësisht (tekst+imazh+zë). <em>P.sh., GPT-4o.</em></p>
-  </div>
-</div>\n                `
+                title: "Çfarë mund të bëjnë modelet e ndryshme?",
+                content: `<p>Çdo model është bërë për një material të caktuar: tekst, foto, zë ose disa prej tyre bashkë.</p>
+                    <h2>Modele për tekst</h2>
+                    <p>Lexojnë dhe shkruajnë tekst. Me modele të tilla punojnë ChatGPT, Gemini, Claude dhe Copilot.</p>
+                    <h2>Modele për foto dhe video</h2>
+                    <p>Disa dallojnë çfarë ka në foto, për shembull një bimë. Të tjerat bëjnë një foto të re sipas përshkrimit, për shembull Midjourney, dhe disa bëjnë edhe video të shkurtra. Këto janë dy detyra të ndryshme: një program që vetëm vizaton nuk mund t'ju tregojë cila bimë është në foton tuaj.</p>
+                    <h2>Modele për të folur dhe muzikë</h2>
+                    <p>E kthejnë të folurin në tekst, e lexojnë tekstin me zë ose bëjnë muzikë. Të tilla janë Whisper dhe Suno.</p>
+                    <h2>Modele për disa gjëra bashkë</h2>
+                    <p>Marrin tekst, foto dhe zë në të njëjtën bisedë. Mund ta fotografoni skemën nga dërrasa dhe të kërkoni një shpjegim. Quhen <strong>multimodale</strong>, dhe sot kështu punojnë shumica e aplikacioneve të njohura.</p>`
             },
             {
                 id: "core-concepts-detail",
-                title: "Konceptet Baza",
-                content: `\n                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">1. Tokens (Alfabeti i IA)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">IA nuk lexon fjalë por 'tokens'. Një token është rreth 3-4 shkronja.</p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">2. Dritarja e Kontekstit</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Limiti i kujtesës afatshkurtër të IA brenda një bisede të vetme.</p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">3. Temperatura</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Kontrollon nivelin e kreativitetit apo 'çmendurisë' së përgjigjeve (e lartë = kreative, e ulët = e saktë).</p>
-  </div>
-</div>\n                `
+                title: "Pse harron dhe pse e ndryshon përgjigjen?",
+                content: `<p>Këtë e shpjegojnë tri fjalë.</p>
+                    <h2>Tokenët</h2>
+                    <p>IA-ja e ndan tekstin në pjesë të vogla. Një token është një fjalë e shkurtër ose një pjesë e fjalës.</p>
+                    <h2>Dritarja e kontekstit</h2>
+                    <p>Është sasia e tekstit që IA-ja mund ta shohë njëherësh. Nëse biseda ose dokumenti është më i gjatë, një pjesë mbetet jashtë. Dokumentet e gjata jepini pjesë pas pjese dhe pyetni çdo herë vetëm për një pjesë.</p>
+                    <h2>Temperatura</h2>
+                    <p>Ky cilësim vendos sa mund të ndryshojnë përgjigjet. Kur temperatura është e ulët, përgjigjet janë të ngjashme, dhe kjo është e mirë për tabela dhe kod. Kur është e lartë, ato ndryshojnë më shumë, dhe kjo është e mirë për ide dhe tregime. Temperatura e ulët nuk do të thotë se përgjigjja është e saktë. Në shumicën e aplikacioneve ky cilësim nuk shihet.</p>`
             }
         ]
     },
     {
         id: "prompt-advanced",
-        title: "Prompt të Avancuara",
+        title: "Mënyra të tjera për një përgjigje më të mirë",
+        text: "Tri mënyra për përgjigje më të mira: jepini IA-së një rol, tregojini shembuj dhe kërkojini të shpjegojë hapat.",
         items: [
             {
                 id: "prompt-patterns",
-                title: "Teknikat e Prompt",
-                content: `\n                    <h2>Teknikat e Avancuara</h2>
-<div style="display: flex; flex-direction: column; gap: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary);">1. Prompt me Rol (Rolet)</h3>
-    <p>Thuaj IA-së të pretendojë se është një ekspert specifik. Kjo ndryshon totalisht vizionin dhe fjalorin e tij.</p>
-    <p><em>Shembull: "Vepro si një pedagog i lartë..."</em></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary);">2. Prompt me Shembull</h3>
-    <p>Thuajini IA-së 2 apo 3 shembuj konkret para se ajo të kryejë punën që t'ia mësoni si duhet fiks.</p>
-  </div>
-</div>\n                `
+                title: "Tri mënyra për një përgjigje më të mirë",
+                content: `<h2>Jepini një rol</h2>
+                    <p>Thoni kush duhet të jetë. Kështu ndryshojnë fjalët dhe toni, por nuk di më shumë se më parë.</p>
+                    <p><em>“Ti je një edukatore e dashur në kopsht. Shpjego çfarë është graviteti.”</em></p>
+                    <h2>Tregojini dy-tre shembuj</h2>
+                    <p>IA-ja e ndjek modelin që i tregoni. Nëse doni pyetje kuizi që u ngjajnë tuajave, tregojini dy-tri nga tuajat.</p>
+                    <p><em>“lumi: emër, vrapon: folje, i qetë: ?”</em></p>
+                    <h2>Kërkojini hapat</h2>
+                    <p>Kur ju jep vetëm rezultatin, nuk e shihni ku është gabimi. Kërkojini ta tregojë edhe llogaritjen.</p>
+                    <p><em>“Zgjidhe detyrën hap pas hapi dhe trego llogaritjen.”</em></p>`
             },
             {
                 id: "prompt-structure",
-                title: "Struktura Ekzakte",
-                content: `<h2>Ndërtimi i Stukturës perfekte</h2>
-                    <pre>Roli: Analist i Biznesit
-Qëllimi: Analizo kostot
-Konteksti: Ne jemi kompani e re
-Kufizime: Jo më shumë se 200 fjalë
-Formati: Listë</pre>`
+                title: "Një model që mund ta kopjoni",
+                content: `<p>Kur kërkesa është më e gjatë, shkruani çdo pjesë në një rresht të ri:</p>
+                    <pre>Roli: Ti je mësues i biologjisë.
+Situata: Klasa e tetë, 26 nxënës, mësojnë për qelizën.
+Detyra: Shkruaj pesë pyetje për përsëritje.
+Rregullat: Jo më shumë se dy fjali për pyetje. Në gjuhën shqipe.</pre>`
             }
         ]
     },
     {
         id: "memory-rag",
-        title: "Kujtesa dhe RAG",
+        title: "Kujtesa, dokumentet tuaja dhe mjetet",
+        text: "Çfarë mban mend IA-ja, si përgjigjet nga dokumenti juaj dhe çfarë tjetër mund të bëjë.",
         items: [
             {
                 id: "memory-types",
-                title: "Llojet e Kujtesës",
-                content: `\n                    <p>Konteksti ka nevojë për trurin: Kështu e asimilon Ai Inteligjencë me anë të historikut kohor.</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <li><strong>Kujtesa Afatshkurtër:</strong> Është fiks faqja apo qeliza në të cilën jeni në ChatGPT. Shtyp butonin *Chat i ri* dhe ajo ikën në harresë.</li>
-  <li><strong>Kujtesa Afatgjatë:</strong> Direktivat ku roboti detyrohet të sillet njëlloj tek ti sa herë qe ti i rinis gjërat tek account-i.</li>
-  <li><strong>Kujtesa Eksternale (Jashtme):</strong> Sirtarë privat dokumentash te bazave e quajtur Databaza Vektore kur agjenti i ndan rregullisht e ti s'i mbush përdit.</li>
-</ul>\n                `
+                title: "Çfarë mban mend aplikacioni?",
+                content: `<ul>
+                        <li><strong>Këtë bisedë:</strong> mban mend çfarë keni shkruar në të. Biseda e re zakonisht fillon nga e para.</li>
+                        <li><strong>Cilësimet tuaja:</strong> në disa aplikacione mund të shkruani një herë, për shembull, “Jap mësim në klasën e tretë”, dhe kjo vlen për çdo bisedë të re.</li>
+                        <li><strong>Bisedat e mëparshme:</strong> disa aplikacione mbajnë mend edhe gjëra rreth jush nga bisedat e mëparshme dhe i përdorin në bisedat e reja.</li>
+                        <li><strong>Dokumentet tuaja:</strong> disa aplikacione përgjigjen sipas dokumenteve që keni shtuar.</li>
+                    </ul>
+                    <p>Shikoni te cilësimet çfarë ruan aplikacioni dhe fshini atë që nuk duhet të mbetet.</p>`
             },
             {
                 id: "rag",
-                title: "RAG – Gjenerimi i bazuar drejtpërdrejt tek Arkivat",
-                content: `\n                    <p><strong>RAG (Retrieval-Augmented Generation)</strong> përfaqëson epokën madhore dhe thelbësore sot. Ajo e zgjidh totalisht sëmundjen e thellë t'Inteligjencës qe gjeneron "Halucinacione", pra rrena vizive si fakte llogjikuese që ngjajnë t'qarta!</p>
-<p>Me fjalë të tjera sa e lëndon modelin te mendohet gjëra rreth librave te vitit 2021 ashtu zbrazëti pa dit gje per vitin tend. Kjo i ofron modelit të KTHENET sigurtazi tek Dokumenti APO Pdf e firmes tënde dhe FLET veç MBI atë argument asnje devijim!</p>
-<div style="background: #fdf4ff; padding: 20px; border-radius: 12px; border: 1px solid #f5d0fe; margin-bottom: 20px;">
-  <strong>Analogi: Provimi "Libër Hapur" (Open-book)</strong>
-  <p style="margin-top: 8px;">Imagjibni studenti bëhet copë nga stresi provimit se "Mbajti MEND" krejt enciklopedinë jashtë me mendje po te ftohti i bllokoi testin e gabon fakte kot!! Normalitet Ky!! Por imagjino teknologjinë RAG: Ai ështe si Provimi "Libër hapur." Studenti po e morr pyetjen e nxjerr tekstin, e lexon sakt nga literatura bazë e merr pikët MAXIMALE me përgjigje origjinale t'sakt!! Pika fund! Skandalet marrin fund me këtë tek IA.</p>
-</div>\n                `
+                title: "Përgjigje nga dokumenti juaj",
+                content: `<p>Nëse pyetni si arsyetohen mungesat në shkollën tuaj, IA-ja do t'ju japë një këshillë të përgjithshme, sepse nuk e njeh rregulloren tuaj.</p>
+                    <p>Shtoni dokumentin dhe shkruani: “Përgjigju vetëm sipas këtij dokumenti dhe thuaj në cilën faqe shkruhet.” Atëherë IA-ja së pari kërkon vendin e duhur dhe pastaj shkruan. Kjo quhet <strong>RAG</strong>.</p>
+                    <div class="ainow-note">
+                        <p><strong>Si një test me libër hapur</strong></p>
+                        <p>Nxënësi nuk hamendëson nga kujtesa, por e gjen vendin në libër. Ka më pak përgjigje të gabuara, por atë që ka rëndësi kontrollojeni prapë.</p>
+                    </div>`
             },
             {
                 id: "tool-usage",
-                title: "Ofrimi i Qasjeve Mekanike (API Tools)",
-                content: `\n                    <p>Rasti kur t'thuash Robot, API domethënë "Brazda e jashtme lidhese" që një Agjent IA gëzon te barti forcën nga jasht mureve!!</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Mjete Hulumtuese:</strong> Marrin çmime valutorë, Skedarin Gjyqesor brenda gjysëm sekondi.. etj.</li>
-  <li><strong>Mjete Veprueese (Action API):</strong> Ndërrojna emra klientave te kompanisë tënde, fusin në Outlook axhenda kalendarike t'çmendura etj.</li>
-</ul>\n                `
+                title: "Kur IA-ja përdor programe të tjera",
+                content: `<p>Disa aplikacione mund edhe të hapin faqe dhe të përdorin programe të tjera.</p>
+                    <ul>
+                        <li><strong>Vetëm lexojnë:</strong> kërkojnë në internet ose krahasojnë çmime. Këtu rreziku është i vogël.</li>
+                        <li><strong>Ndryshojnë diçka:</strong> dërgojnë mesazhe, shkruajnë në kalendar ose fshijnë skedarë. Para një hapi të tillë lexoni çfarë do të dërgohet, të ndryshohet ose të fshihet, dhe vetëm pastaj lejojeni.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "safety-limits",
-        title: "Kufizimet & Siguria",
+        title: "Kufizimet dhe siguria",
+        text: "Çfarë nuk mund të bëjë IA-ja, cilat gabime janë të shpeshta dhe çfarë nuk duhet të shkruani kurrë.",
         items: [
             {
                 id: "limitations-detail",
-                title: "Kufizimet",
-                content: `<h2>Çfarë NUK Mund të bëjë IA</h2>
-<div style="background: #fef2f2; padding: 20px; border-radius: 12px; border: 1px solid #fca5a5; margin-bottom: 20px;">
-<ul style="display: flex; flex-direction: column; gap: 12px; margin: 0;">
-  <li><strong>Nuk ka 'Arsye të Shëndoshë':</strong> Mudn të të shkruajë një baladë të lotueshme për një mollë por nuk ndjen se si po bjen në tokë apo si ka erë e mollës.</li>
-  <li><strong>Nuk kontrollon llogjikisht realisht dot faktet:</strong> Bën fjalë sikur din gjashtë gjuhë në perfeksion bazuar nga fjlalët parashikuese, jo fakte absolute.</li>
-  <li><strong>Nuk ka vetëdije.</strong></li>
-</ul>
-</div>
-<div style="background: #fffbeb; padding: 20px; border-radius: 12px; border: 1px solid #fde68a; margin-bottom: 20px;">
-  <strong>Analogjia: Një Papagall Gjenial</strong>
-  <p style="margin-top: 8px;">Mendoni për IA si një papagall jashtëzakonisht të lexuar. Mund të recitojë Shekspirin pa të meta dhe ta përziejë me fizikën kuantike sepse ka "lexuar" gjithçka në internet. Por papagalli nuk e kupton vërtet se çfarë është dashuria ose atomet. Ai vetëm e di se cilat fjalë ndjekin statistikisht njëra-tjetrën në mënyrë të përsosur.</p>
-</div>`
+                title: "Çfarë nuk mund të bëjë IA-ja?",
+                content: `<ul>
+                        <li><strong>Nuk e di nëse diçka është e saktë:</strong> shkruan atë që tingëllon mirë. Disa aplikacione kërkojnë në internet, por edhe atëherë hapeni burimin.</li>
+                        <li><strong>Mund të gabojë kur llogarit:</strong> për mesataren e notave përdorni makinë llogaritëse ose tabelë në kompjuter.</li>
+                        <li><strong>Nuk e njeh ditën tuaj:</strong> si është klasa juaj dhe çfarë ka ndodhur sot, e di vetëm nëse i tregoni.</li>
+                        <li><strong>Nuk ka ndjenja:</strong> “Me kënaqësi do t'ju ndihmoj” është vetëm një fjali e sjellshme.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Si një nxënës që flet bukur, por nuk ka mësuar</strong></p>
+                        <p>Përgjigjja tingëllon bindëse. Vetëm kur e pyetni “Nga e di këtë?”, shihet nëse e di vërtet.</p>
+                    </div>`
             },
             {
                 id: "failure-modes",
-                title: "Rreziqet",
-                content: `\n                    <p>Kur përdorni IA në teknologji prisni rreziqet më poshtë:</p>
-<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light); border-left: 4px solid #ef4444;">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">1. Halucinacionet IA (Gënjeshtari i Sigurt)</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Ndonjëherë IA e humb fijen por s'do t'ju zhgënjejë prandaj SHPIK! Krijon referate false! <strong>Rregulli: Verifiko gjithmonë!</strong></p>
-  </div>
-  <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light); border-left: 4px solid #d97757;">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">2. Paragjykimi i Trashëguar</h3>
-    <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Ai merr gjërat që njerëzit mendojnë gabim e ti konfirmon i paaftë se pse si p.sh dallimet e minoriteteve apo racave njerëzore.</p>
-  </div>
-</div>\n                `
+                title: "Tri gabime të shpeshta",
+                content: `<h2>Shpik</h2>
+                    <p>Mund të përmendë një datë, një libër ose një citat që nuk ekziston. Të dhënat e rëndësishme kontrollojini diku tjetër. Ekspertët e quajnë këtë halucinacion.</p>
+                    <h2>Përsërit paragjykime</h2>
+                    <p>Ka mësuar nga tekste që i kanë shkruar njerëzit. Prandaj në tregimet e saj drejtorët shpesh janë burra dhe pastruesit gra. Thuajini çfarë doni të jetë ndryshe.</p>
+                    <h2>Pajtohet me ju</h2>
+                    <p>Nëse në pyetjen tuaj ka një gabim, ajo shpesh e pranon. Për pyetjen “Pse Liqeni i Ohrit është më i riu në Evropë?” mund të japë tri arsye, edhe pse është ndër më të vjetrit. Prandaj pyetni në mënyrë neutrale: “Sa i vjetër është Liqeni i Ohrit?”</p>`
             },
             {
                 id: "best-practices",
-                title: "Praktikat më të Mira",
-                content: `\n                    <h2>Praktikat më të Mira për IA</h2>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Ndajeni punën me pika:</strong> Pse me u mbyt ma me një letër 3 faqëshe theksi të shkruar në një lëvizje? Jepi tre hapa bazë t'ia gjenerosh një nga një.</li>
-  <li><strong>Kontrolloni vazhdimësisht mjetin:</strong> Skenari katastrofik për të rekrutuesit IA pa kontroll nga drejtori është si dështimi në punë.</li>
-</ul>\n                `
+                title: "Katër zakone të mira",
+                content: `<ul>
+                        <li><strong>Thoni saktësisht çfarë doni:</strong> për kë është teksti, sa i gjatë të jetë dhe në çfarë toni.</li>
+                        <li><strong>Ecni hap pas hapi:</strong> së pari kërkoni një plan, pastaj hyrjen, pastaj pjesën tjetër.</li>
+                        <li><strong>Lexojeni para se ta përdorni:</strong> çdo tekst nga IA-ja është draft. Poshtë tij qëndron emri juaj.</li>
+                        <li><strong>Për numrat përdorni një program tjetër:</strong> makina llogaritëse dhe tabela nuk hamendësojnë.</li>
+                    </ul>`
             },
             {
                 id: "safety-rules",
-                title: "Rregulla Sigurie",
-                content: `\n                    <div style="background: #fef2f2; padding: 20px; border-radius: 12px; border: 1px solid #fca5a5; margin-bottom: 20px;">
-  <strong>⚠️ Rregullore e Ashpër!</strong>
-  <ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
-    <li>Kurrë, NË ASNJË MËNYRË s'duhen dhënë passworde tek IA pasi ato ushqehen prej teje.</li>
-  </ul>
-</div>\n                `
+                title: "Siguria",
+                content: `<div class="ainow-note is-problem">
+                        <p><strong>Këto mos i shkruani kurrë</strong></p>
+                        <p>Emra të vërtetë nxënësish, numra amë (numra personalë), diagnoza, adresa, fjalëkalime dhe dokumente konfidenciale.</p>
+                    </div>
+                    <ul>
+                        <li><strong>Shëndeti, ligji dhe paratë:</strong> IA-ja mund ta shpjegojë një term, por vendimin merreni me një specialist.</li>
+                        <li><strong>Nxënësit:</strong> kontrolloni nga çfarë moshe lejohet aplikacioni dhe nëse duhet të pajtohet prindi.</li>
+                        <li><strong>Nëse diçka shkon keq:</strong> fotografojeni ekranin dhe tregojini personit përgjegjës në shkollë.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "performance-design",
-        title: "Dizajni & Performanca",
+        title: "Cilësia, shpejtësia dhe kostoja",
+        text: "Si ta vlerësoni një përgjigje, si ta merrni më shpejt dhe çfarë ndodh në aplikacion.",
         items: [
             {
                 id: "optimization",
-                title: "Optimizimi i Shpejtësisë",
-                content: `\n                    <p>Mendimi për përdorimin industrial e arkitektonik:</p>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li>Ulini maksimalisht "tokens", d.m.th bëni fjali shkurt se paguani per fjale të kota në rast të IA Biznes.</li>
-</ul>
-<div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; margin-top: 20px;">
-  <strong>Analogjia: Punësimi i një Korrieri</strong>
-  <p style="margin-top: 8px;">Çdo fjalë (token) që dërgoni tek një model IA kushton fuqi kompjuterike. Është si të punësosh një korrier që tarifon për çdo gram. Nëse dëshironi të dërgoni një letër, nuk dërgoni të gjithë librin me 1,000 faqe nga ka ardhur — grisni atë faqe të vetme dhe dërgoni atë. Kjo është saktësisht arsyeja pse ne përdorim RAG dhe embeddings!</p>
-</div>\n                `
+                title: "Më pak tekst, përgjigje më e mirë",
+                content: `<p>Sa më shumë tekst të dërgoni, aq më gjatë prisni. Te disa aplikacione atëherë ju mbeten edhe më pak pyetje, sepse ato e kufizojnë përdorimin brenda një periudhe të caktuar.</p>
+                    <ul>
+                        <li><strong>Dërgoni vetëm atë që duhet:</strong> për pyetje nga një mësim nuk ju duhet gjithë libri, por vetëm faqet me atë mësim.</li>
+                        <li><strong>Mos e pyetni dy herë të njëjtën gjë:</strong> përgjigjen e mirë ruajeni te shënimet.</li>
+                        <li><strong>Për një temë të re filloni një bisedë të re:</strong> kështu mesazhet e vjetra nuk pengojnë.</li>
+                    </ul>`
             },
             {
                 id: "evaluation",
-                title: "Matja e Inteligjencës",
-                content: `\n                    <h2>Çfarë tregon shkëlqimin në një API (Platformë IA)?</h2>
-<ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <li><strong>Kosto:</strong> OpenAI apo Anthropic marrin para bazuar në aftësinë komplekse kompjuterike. Modelet "Mini" dalin pothuajse falas!</li>
-</ul>\n                `
+                title: "Si ta vlerësoni një përgjigje?",
+                content: `<ul>
+                        <li><strong>A është e saktë?</strong> Emrat, numrat dhe datat kontrollojini në një burim tjetër.</li>
+                        <li><strong>A i përgjigjet pyetjes?</strong> Ndonjëherë gjithçka është e saktë, por nuk është ajo që keni pyetur.</li>
+                        <li><strong>Sa prisni?</strong> Në disa aplikacione mund të zgjidhni mes një modeli më të shpejtë dhe një modeli më të ngadaltë, por më të kujdesshëm. Për një detyrë të shkurtër mjafton më i shpejti.</li>
+                        <li><strong>Sa kushton?</strong> Versionet falas zakonisht e kufizojnë përdorimin. Modelet më të kujdesshme shpesh gjenden vetëm te versioni me pagesë.</li>
+                    </ul>
+                    <p>Kur krahasoni dy aplikacione, jepuni të njëjtën detyrë.</p>`
             },
             {
                 id: "system-design",
-                title: "Modelet e Rrjetës Inxhinierike",
-                content: `\n                    <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
-  <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid var(--border-light);">
-    <h3 style="margin-top:0; color:var(--primary); font-size: 16px;">Struktura Më Bazike Njeri-Bot (Chatbot)</h3>
-    <p style="font-family: monospace; font-size: 13px; background: white; padding: 8px; border-radius: 4px; border: 1px solid #e2e8f0; margin: 0; color: #475569;">Përdorues → API → Server Rrjeti → Model Mendor → Pergjigjia Ekran</p>
-  </div>
-</div>\n                `
+                title: "Çfarë ndodh në aplikacion?",
+                content: `<h2>Te një chatbot</h2>
+                    <ol>
+                        <li>Ju shkruani një pyetje.</li>
+                        <li>Aplikacioni ia dërgon modelit.</li>
+                        <li>Modeli ndërton një përgjigje.</li>
+                        <li>Ju e lexoni dhe e kontrolloni.</li>
+                    </ol>
+                    <h2>Te një agjent</h2>
+                    <ol>
+                        <li>Ju i jepni një qëllim.</li>
+                        <li>Ai bën një plan.</li>
+                        <li>Përdor një program dhe e shikon rezultatin.</li>
+                        <li>E përsërit këtë derisa ta arrijë qëllimin.</li>
+                    </ol>`
             }
         ]
     },
     {
         id: "agent-advanced",
-        title: "Sistemi Super Agjent",
+        title: "Si punon një agjent hap pas hapi",
+        text: "Një shembull nga fillimi në fund dhe në çfarë forme mund ta kërkoni përgjigjen.",
         items: [
             {
                 id: "agent-execution",
-                title: "Urgjenca Operacionale Agjent",
-                content: `\n                    <p>Kështu mendon super agjenti prapa skenave derisa gjen zgjidhjen:</p>
-<div style="background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 12px; font-family: monospace; font-size: 14px; margin-bottom: 20px;">
-  <div style="color: #60a5fa; margin-bottom: 8px;">NIS CIKLIN:</div>
-  1. Analizo qëllimin e hyrjes<br>
-  2. Kontrollo memorien dhe kontekstin<br>
-  3. Planifiko hapin e ardhshëm logjik<br>
-  4. <strong style="color: #60a5fa;">Ekzekuto veprimin</strong> (p.sh. kërko në web)<br>
-  5. <strong style="color: #60a5fa;">Vëzhgo rezultatin</strong><br>
-  6. Përditëso gjendjen e brendshme<br>
-  7. Përsërit deri në arritjen e qëllimit<br>
-  <div style="color: #60a5fa; margin-top: 8px;">MBYLLJA E CIKLIT: Kthe Rezultatin</div>
-</div>
-<div style="background: #eff6ff; padding: 20px; border-radius: 12px; border: 1px solid #bfdbfe; margin-bottom: 20px;">
-  <strong>Analogjia: Shefi i Kuzhinës</strong>
-  <p style="margin-top: 8px;">Një Chatbot standard është si një makinë shitëse (vending machine): shtypni një buton, merrni një rostiçeri. Një Agjent Autonom është si një Shef Kuzhine. Ata marrin një porosi (Qëllimi), kontrollojnë qilarin (Kujtesa), kuptojnë se u mungojnë domatet, vendosin të dërgojnë dikë në treg (Ekzekutimi), presin që domatet të mbërrijnë (Vëzhgimi) dhe më pas e mbarojnë gatimin e gjellës në perfeksion.</p>
-</div>\n                `
+                title: "Një shembull: tre autobusë për ekskursionin",
+                content: `<p>Ju shkruani: “Gjej tre autobusë me 50 vende nga Shkupi në Ohër për 12 maj, me çmime.” Agjenti punon kështu:</p>
+                    <ol>
+                        <li>E lexon qëllimin dhe shënon kur mbaron puna: kur ka tri oferta me çmime.</li>
+                        <li>Kërkon në internet dhe hap faqen e një kompanie transporti.</li>
+                        <li>E shënon ofertën e parë.</li>
+                        <li>Shikon çfarë mungon ende dhe planifikon hapin tjetër.</li>
+                        <li>Ndalet kur i ka të tria dhe jua tregon.</li>
+                    </ol>
+                    <p>Sa më i qartë qëllimi, aq më lehtë e di agjenti kur të ndalet. “Gjej diçka për ekskursionin” nuk është mjaft e qartë.</p>`
             },
             {
                 id: "output-formats",
-                title: "Formatet Jetike Të Daljes së të Dhënave (Output)",
-                content: `\n                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb;"><strong>JSON Tabela:</strong> Tabela e programimit inxhinierik. Çdo makinë ndërvepron me IA 100% permes strukturës thellësisht rradhe të JSON. Tekstet rrëmujë (shkrimet tona) nuk kalojnë direkt mes kodeve por ne Formë JSON!</div>
-</div>\n                `
+                title: "Si të duket përgjigjja?",
+                content: `<p>Mund të thoni çfarë forme doni:</p>
+                    <ul>
+                        <li><strong>Tekst i thjeshtë:</strong> për një letër, një mesazh ose një shpjegim.</li>
+                        <li><strong>Tabelë:</strong> për orar, krahasim ose listë.</li>
+                        <li><strong>Markdown:</strong> tekst me shenja. Yjet rreth një fjale do të thonë se ajo duhet të jetë me shkronja të trasha. Nëse i shihni në Word, fshijini.</li>
+                        <li><strong>JSON:</strong> të dhëna të renditura për një program tjetër. Rrallë do t'ju duhet.</li>
+                    </ul>`
             }
         ]
     },
     {
         id: "future-principles",
-        title: "Të Ardhmet dhe Parimet Rënjësore",
+        title: "E ardhmja dhe rregullat bazë",
+        text: "Çfarë vjen më pas dhe si t'i thoni IA-së të jetë ndihmëse e mirë.",
         items: [
             {
                 id: "future-directions",
-                title: "Të Ardhmet IA",
-                content: `\n                    <p>Për ku po shkon zhvillimi pas këtij viti?</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-  <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;"><strong>Agjentët plotësisht Autonomë (Të Varur):</strong> Do lulëzojnë "Zyrat virtuale agjentë" pa asnjë mbikqryrës! Punëtoret bëhen mbikqyrës direkt te 5 inteligjencave bashke punojnë një projekt masiv!</div>
-</div>
-<div style="background: rgba(107, 91, 79, 0.1); padding: 20px; border-radius: 12px; border: 1px solid #fed7aa; margin-top: 20px;">
-  <strong>Analogjia: Evolucioni i Smartfonëve</strong>
-  <p style="margin-top: 8px;">Tani për tani, IA është si ditët e para të telefonave celularë. Janë pajisje (faqe interneti) të veçanta që duhet t'i vizitoni për t'i përdorur. Në të ardhmen, IA do të jetë si një smartphone modern — e integruar në gjithçka. Nuk do të jetë thjesht një aplikacion që e hapni; do të jetë vetë sistemi operativ, duke menaxhuar jetën tuaj dixhitale në mënyrë të padukshme.</p>
-</div>\n                `
+                title: "Çfarë vjen më pas?",
+                content: `<p>Askush nuk e di saktësisht. Këto katër drejtime shihen tashmë:</p>
+                    <ul>
+                        <li><strong>IA-ja që kryen punë:</strong> jo vetëm përgjigjet, por edhe hap faqe, plotëson formularë dhe dërgon mesazhe. Programe të tilla quhen agjentë.</li>
+                        <li><strong>IA-ja në pajisjen tuaj:</strong> modelet më të vogla punojnë në telefon ose laptop pa internet. Atëherë teksti nuk ka nevojë të dërgohet te serveri i një firme.</li>
+                        <li><strong>Të flasësh dhe të tregosh:</strong> i flisni IA-së, i tregoni diçka me kamerë dhe ajo përgjigjet pothuajse menjëherë.</li>
+                        <li><strong>IA-ja në programe të tjera:</strong> e gjeni te emaili, te programet për shkrim dhe në telefon, jo vetëm në një aplikacion të veçantë.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Kujtoni telefonin</strong></p>
+                        <p>Dikur shërbente vetëm për të folur. Sot është edhe kamerë, edhe hartë, edhe bankë. Edhe IA-ja po bëhet dalëngadalë pjesë e shumë programeve, prandaj ia vlen të mësoni tani si ta kontrolloni.</p>
+                    </div>`
             },
             {
                 id: "strict-rules",
-                title: "Rregullat Inxhinierike Moderne Agjentësh!",
-                content: `\n                    <p>Kujdes! Si inxhinier gjithmonë jepni direktiva me "MOS RREJ":</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; margin-bottom: 20px;">
-  <div style="background: rgba(107, 91, 79, 0.1); padding: 12px; border-radius: 8px; border: 1px solid #ffedd5;"><strong>Një rregullore pa kompromis:</strong> Çdo devijim dënon modelin e e fundos inteligjencen me Halucinacione andaj theksoji t'nxisë mendime origjinale. </div>
-</div>\n                `
+                title: "Si sillet një ndihmës i mirë?",
+                content: `<p>Një ndihmës i mirë i bën këto katër gjëra. IA-ja nuk i bën gjithmonë vetë, prandaj kërkojani këtë:</p>
+                    <ul>
+                        <li><strong>I përmbahet kërkesës:</strong> nuk shton gjëra që nuk i keni kërkuar.</li>
+                        <li><strong>Pyet kur mungon diçka:</strong> nëse e keni harruar datën, ju pyet para se ta shkruajë letrën.</li>
+                        <li><strong>E kontrollon punën:</strong> e lexon përgjigjen edhe një herë para se t'jua japë.</li>
+                        <li><strong>E pranon kur nuk e di:</strong> “Nuk kam të dhëna të sigurta” është përgjigje e mirë.</li>
+                    </ul>
+                    <p>Shkruajini: “Nëse mungon diçka, më pyet. Nëse nuk je e sigurt, thuaje.” Edhe atëherë kontrolloni atë që ka rëndësi.</p>`
             },
             {
                 id: "system-template",
-                title: "Bazë Ekzakte Prompt-i nga Agjentë Zbulues IA!",
-                content: `\n                    <p>Sekreti më i fshehtë i sistemit IA prompt zbuluar i gjallë:</p>
-<div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-light); font-family: monospace; font-size: 13px; color: #334155; margin-bottom: 20px;">
-  Ju jeni një agjent i ndërtuar për saktësi absolute mos u lëndoni nga pyetjet, mbani mend thellë!<br>
-  - Jep vetë fakte të besueshme.<br>
-</div>\n                `
+                title: "Udhëzime që vlejnë gjithmonë",
+                content: `<p>Te cilësimet e shumë aplikacioneve mund të shkruani udhëzime që vlejnë për çdo bisedë. Për shembull:</p>
+                    <pre>Jap gjuhë shqipe në klasën e shtatë.
+Shkruaj shqip, me fjali të shkurtra.
+Nëse mungon diçka, më pyet para se të fillosh.
+Nëse nuk je e sigurt, thuaje.
+Mos shpik të dhëna dhe burime.</pre>`
             },
             {
                 id: "summary",
-                title: "Llogjika Fillestare",
-                content: `\n                    <div style="background: #eef2ff; padding: 20px; border-radius: 12px; border: 1px solid #c7d2fe; text-align: center;">
-  <p style="margin: 0; font-size: 18px; color: #3730a3;"><strong>IA NUK ËSHTË ZOT! IA ËSHTË NJË MAKINË E FUQISHME PËR PARASHIKIM FJALËSH BAZUAR NË MATEMATIKË!</strong></p>
-  <p style="margin-top: 8px; color: #4f46e5;">Cilësia maksimale = Të dhënat origjinale (që ti mban fshehur) + Drejtimi Udhëzimeve Të Tua</p>
-</div>\n                `
+                title: "Nëse mbani mend vetëm një gjë",
+                content: `<div class="ainow-note">
+                        <p><strong>IA-ja hamendëson. Ju vendosni.</strong></p>
+                        <p>Thuajini qartë çfarë doni, jepini të dhëna të sakta dhe kontrolloni çfarë ka shkruar.</p>
+                    </div>`
             }
         ]
     },
     {
         id: "school-context",
-        title: "Shkollat në Maqedoninë e Veriut dhe rajonin",
+        title: "Shkollat në Maqedoninë e Veriut dhe në rajon",
+        text: "Disa gjuhë në një klasë, të dhënat e nxënësve dhe ora e mësimit pa internet.",
         items: [
             {
                 id: "local-landscape",
-                title: "Gjuhët, barazia dhe aksesi",
-                content: `\n                    <h2>Mësimdhënie ku takohen disa gjuhë</h2>
-                    <p>Në Maqedoninë e Veriut dhe në Ballkanin Perëndimor, shkollat shërbejnë shpesh komunitete shumëgjuhëshe. IA mund të ndihmojë me plane dhe materiale, por <strong>nuk zëvendëson</strong> gjykimin tuaj profesional për akses të drejtë, gjuhë përfshirëse dhe të drejtën e çdo nxënësi të kuptojë detyrën.</p>
+                title: "Disa gjuhë në një shkollë",
+                content: `<p>Në shumë shkolla fëmijët në shtëpi flasin një gjuhë tjetër. IA-ja mund të ndihmojë, por ju e dini çfarë do të kuptojë secili fëmijë.</p>
                     <ul>
-                        <li>Përdorni IA për skicë, pastaj <strong>përshtatni</strong> formulimin me gjuhën e mësimit dhe nivelin e nxënësve.</li>
-                        <li>Kur familjet flasin një gjuhë tjetër në shtëpi, IA mund të ndihmojë me <strong>përmbledhje për prindërit</strong> — gjithmonë me rishikim njerëzor para komunikimit zyrtar.</li>
-                        <li>Shkollat rurale, ndërrimet dhe aksesi i pabarabartë në pajisje do të thotë se “e njëjta” detyrë me IA mund të thellojë hendeqet; parapëlqeni zgjidhje <strong>offline</strong> dhe me <strong>brez të ngushtë</strong> kur është e mundur.</li>
-                    </ul>
-                    <div class="tip-box"><strong>Këshillë:</strong> Specifikoni në prompt cilën gjuhë doni (p.sh. “Përgjigju në maqedonisht të përshtatshëm për klasën e VI”). Përsëriteni kufizimin edhe në mesazhin e sistemit nëse mjeti e lejon.</div>\n                `
+                        <li><strong>Shkruajeni gjuhën në kërkesë:</strong> “Përgjigju maqedonisht, për klasën e gjashtë.”</li>
+                        <li><strong>Përkthim për prindërit:</strong> para se ta dërgoni, jepjani dikujt që e di mirë gjuhën.</li>
+                        <li><strong>Pa internet në shtëpi:</strong> printoni një përgjigje nga IA-ja dhe jepeni detyrën në letër, për shembull të gjenden gabimet në të.</li>
+                    </ul>`
             },
             {
                 id: "prompting-cyrillic-latin",
-                title: "Promptimi në cirilik, latinisht dhe anglisht",
-                content: `\n                    <h2>Dalje të qëndrueshme në shqip, maqedonisht dhe anglisht</h2>
-                    <p>Modelet e mëdha të gjuhës ndonjëherë përziejnë shkronja ose kalojnë në anglisht nëse detyra është e paqartë. Ulni gabimet me një bllok të shkurtër <strong>CPTC</strong>: Roli, Konteksti (klasa, lënda, lloji i shkollës), Detyra (produkti i saktë), Kufizimet (gjuhë, gjatësi, ton, pa të dhëna personale).</p>
-                    <p><strong>Shembuj kufizimesh:</strong> “Përdor vetëm cirilikë.” “Përdor drejtshkrimin standard shqip.” “Mos shpik qarkullime të Ministrisë ose BNR-së — nëse nuk je i sigurt, thuaj se nuk e di.”</p>
-                    <p>Për letërsi ose histori, kërkoni <strong>referenca te libri ose autori</strong> që përdorni në klasë, që modeli të mbetet i lidhur me zgjedhjet tuaja kurrikulare.</p>\n                `
+                title: "Maqedonisht, shqip dhe anglisht",
+                content: `<p>IA-ja ndonjëherë i përzien alfabetet ose kalon në anglisht. Ndihmon nëse në kërkesë shkruani:</p>
+                    <ul>
+                        <li>“Shkruaj vetëm me alfabetin cirilik.”</li>
+                        <li>“Shkruaj në shqipen standarde.”</li>
+                        <li>“Përdor fjalë që i kupton një nxënës i klasës së katërt.”</li>
+                        <li>“Nëse nuk e di një rregullore, thuaj se nuk e di.”</li>
+                    </ul>
+                    <p>Në maqedonisht ndonjëherë përdor fjalë bullgare ose serbe. Në shqip ndonjëherë gabon te mbaresat ose i përkthen fjalitë fjalë për fjalë. Prandaj lexojeni tekstin para se ta jepni në klasë. Për letërsi dhe histori jepini tekstin nga libri me të cilin mësojnë nxënësit, sepse IA-ja mund të mos e dijë çfarë shkruhet në të.</p>`
             },
             {
                 id: "data-institutional-care",
-                title: "Të dhëna personale dhe kujdes institucional",
-                content: `\n                    <h2>Çfarë të mos ngjitet në një chatbot publik</h2>
-                    <p>Shmangni futjen e <strong>emrave të plotë me nota, diagnoza, adresa ose incidente të ndjeshme</strong> në shërbime IA konsumatori. Më mirë skenarë të anonimizuar (“Nxënësi A, klasa VIII”) ose shembuj sintetikë.</p>
-                    <p>Përputhni përdorimin me rregullat e shkollës, pritshmëritë për mbrojtjen e të dhënave dhe kodeve etike. Dalja e IA-së <strong>nuk është këshillë ligjore</strong> — verifikoni çdo gjë që prek rregulla, provime ose të drejta individuale me kolegë të kualifikuar ose tekste zyrtare.</p>
-                    <div class="tip-box"><strong>Privatësia:</strong> Platforma AINOW funksionon lokalisht në shfletues; kur hapni mjete të jashtme (ChatGPT etj.), zbatohen politikat e tyre — trajtojini si palë të treta.</div>\n                `
+                title: "Çfarë nuk duhet të shkruhet?",
+                content: `<p>Mos shkruani <strong>emër e mbiemër, nota, diagnozë, adresë ose përshkrim të një ngjarjeje</strong> nga i cili mund të njihet fëmija.</p>
+                    <ul>
+                        <li><strong>Në vend të kësaj shkruani:</strong> “Një nxënës i klasës së tetë që nga marsi ka munguar në shumë orë mësimi.”</li>
+                        <li><strong>Rregullat dhe të drejtat:</strong> IA-ja nuk është jurist. Shikoni tekstin zyrtar ose pyetni në shkollë.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Po AINOW?</strong></p>
+                        <p>Ajo që shkruani këtu mbetet në pajisjen tuaj. Sapo ta kopjoni në një aplikacion me IA, vlejnë rregullat e atij aplikacioni.</p>
+                    </div>`
             },
             {
                 id: "using-ainow-offline",
-                title: "Fletëpunime, teste dhe përdorim offline",
-                content: `\n                    <h2>Nga udhëzuesi në material klasor</h2>
-                    <p>Përdorni seksionin <strong>Burime</strong> për të paketuar pjesë të udhëzuesit, lista promptësh dhe teste sipas temës për shtyp ose PDF. Kjo i përshtatet shkollave me lidhje të çaktivizueshme dhe mban materialet nën rishikimin tuaj para se të arrijnë te nxënësit.</p>
-                    <p><strong>Banka e prompteve</strong> është e organizuar sipas nivelit dhe rolit administrativ për gjetje të shpejtë shabllonesh. Çdo shabllon është <strong>skicë fillestare</strong>: lokalizoni emra, ligje të cituara dhe ton sipas komunës dhe komunitetit.</p>
-                    <p>Për përditësime dhe kontribute, shihni <strong>AINOW Society</strong> (ainow.mk) dhe deposin e hapur — kurrikula rritet kur edukatorët ndajnë shembuj të verifikuar.</p>\n                `
+                title: "Materiale për orë mësimi pa internet",
+                content: `<p>AINOW punon edhe pa internet. Për një orë mësimi mund të përgatitni:</p>
+                    <ul>
+                        <li><strong>Teste, detyra shtëpie dhe plane mësimi:</strong> te “Burime”, sipas moshës. Printojini ose ruajini si skedar Word.</li>
+                        <li><strong>Prompte:</strong> te “Prompte”, sipas lëndës dhe sipas vendit të punës.</li>
+                        <li><strong>Shpjegimin e një termi:</strong> te “Glosar”.</li>
+                    </ul>
+                    <p>Çdo prompt është vetëm një fillim. Përshtateni për klasën dhe për shkollën tuaj.</p>`
             }
         ]
     },
     {
         id: "integrity-feedback",
-        title: "Integriteti, provimet dhe përdorimi i ndershëm i IA",
+        title: "Përdorimi i ndershëm dhe vlerësimi",
+        text: "Për çfarë të merreni vesh me nxënësit, çfarë detyrash të jepni dhe çfarë të bëni kur punimi nuk është i tyre.",
         items: [
             {
                 id: "student-disclosure",
-                title: "Kur nxënësit duhet të thonë se kanë përdorur IA",
-                content: `\n                    <h2>Transparencë pa turp</h2>
-                    <p>Shkollat përfitojnë kur pritjet janë <strong>të qarta para</strong> detyrës: cilat mjete lejohen, për cilat hapa (ide, plan, gramatikë) dhe si nxënësit <strong>deklarojnë</strong> përdorimin. Një rresht i shkurtër në fletëparaqitje ose dorëzim dixhital („Përdora IA për ___; verifikova ___“) shpesh mjafton.</p>
+                title: "Kur duhet nxënësi të thotë se ka përdorur IA-në?",
+                content: `<p>Tregojuni nxënësve <strong>para</strong> detyrës cilat aplikacione lejohen dhe për çfarë, për shembull për ide ose për drejtshkrim.</p>
+                    <p>Mjafton një fjali poshtë punimit: “IA-ja më propozoi planin, tekstin e shkrova vetë dhe i kontrollova datat.”</p>
                     <ul>
-                        <li>Ndani <strong>idetë dhe saktësinë</strong> ( përgjegjësia e nxënësit) nga <strong>ndihma me formulim</strong> (mund të lejohet me citim).</li>
-                        <li>Për punë me rrezik të lartë, parapëlqeni <strong>pika kontrolli në klasë</strong> (plan, burime, skica e parë) që produkti final të pasqyrojë kuptimin real.</li>
-                        <li>Zbatoni rregullat <strong>njëtrajtshëm</strong> nëpër lëndë; përfshini nxënësit në krijimin e normave të klasës.</li>
+                        <li><strong>Përgjegjësia:</strong> për saktësinë përgjigjet gjithmonë nxënësi.</li>
+                        <li><strong>Punim i rëndësishëm:</strong> planin, burimet dhe versionin e parë shikojini në klasë.</li>
+                        <li><strong>Rregulla të njëjta:</strong> merruni vesh me mësuesit e tjerë, që të mos jetë ndryshe në çdo orë.</li>
                     </ul>
-                    <div class="tip-box"><strong>Këshillë:</strong> Ndaloja e IA pa alternativë shpesh e shtyn përdorimin në fshehtësi. Bashkoni rregulla me shembuj të përdorimit <strong>të ndershëm</strong> dhe pasoja që synojnë fshehjen e informacionit, jo kërkimin e ndihmës.</div>\n                `
+                    <div class="ainow-note">
+                        <p><strong>Vetëm ndalimi nuk ndihmon</strong></p>
+                        <p>Atëherë nxënësit e përdorin IA-në fshehurazi. Tregojuni si duket përdorimi i ndershëm.</p>
+                    </div>`
             },
             {
                 id: "assessment-design",
-                title: "Detyra që tregojnë mendim të vërtetë",
-                content: `\n                    <h2>Përtej kopjo-ngjitjes</h2>
-                    <p>IA gjeneruese është e fortë me ese të përgjithshme dhe probleme standarde. Detyra që zakonisht funksionojnë më mirë përfshijnë: <strong>kontekst lokal ose të freskët</strong> që vetëm klasa juaj e njeh, <strong>artefakte procesi</strong> (shënime, regjistër burimesh, histori ndryshimesh), <strong>mbrojtje gojore</strong> ose viva e shkurtër dhe pyetje që kërkojnë të shpjegohet <em>pse</em> një përgjigje e gabuar është e gabuar.</p>
-                    <p>IA ende mund të ndihmojë në përgatitje; qëllimi është të matet <strong>çfarë kupton nxënësi</strong>, jo rrjedhshmëria e mjetit.</p>
+                title: "Detyra që tregojnë çfarë di nxënësi",
+                content: `<p>IA-ja e shkruan lehtë një hartim të përgjithshëm. Më vështirë e zëvendëson nxënësin kur detyra kërkon:</p>
                     <ul>
-                        <li>Në rubrika theksoni <strong>arsyetimin, burimet dhe reflektimin</strong>, jo vetëm stilin.</li>
-                        <li>Përdorni <strong>kohë të kufizuar</strong> në klasë për aftësitë kyçe që duhen besuar.</li>
-                    </ul>\n                `
+                        <li><strong>Diçka nga vendi juaj:</strong> “Krahaso dy fotografi të vjetra të rrugës sonë dhe shpjegoji në klasë.”</li>
+                        <li><strong>Gjurmë të punës:</strong> shënime, burime dhe versionin e parë.</li>
+                        <li><strong>Shpjegim me gojë:</strong> dy-tri pyetje në fund.</li>
+                        <li><strong>Të gjendet një gabim:</strong> pse nuk është e saktë kjo përgjigje?</li>
+                    </ul>
+                    <p>Jepni më shumë pikë për shpjegimin dhe për burimet, e më pak për stilin e bukur.</p>`
             },
             {
                 id: "feedback-human-loop",
-                title: "Feedback kur IA ka qenë në zinxhir",
-                content: `\n                    <h2>Të mësosh rishikimin, jo vetëm „ndreqjen e tekstit“</h2>
-                    <p>Nëse nxënësit sjellin tekst me IA, feedback-u mund të synojë: <strong>verifikimin e fakteve</strong>, <strong>strukturën e argumentit</strong>, <strong>zërin</strong> (a duket si ata?) dhe <strong>mbështetjen që mungon</strong>. Kërkoni të theksojnë një paragraf të shkruar plotësisht pa IA dhe ta krahasojnë.</p>
-                    <p>Modeloni si e përdorni ju IA: skicë → kritikë → verifikim → rishkrim. Ai cikël është aftësia e alfabetizimit që punëdhënësit dhe universitetet gjithnjë e më shumë presin.</p>\n                `
+                title: "Kur punimi nuk tingëllon si nxënësi",
+                content: `<p>Së pari bisedoni. Kërkojini t'jua shpjegojë tekstin dhe t'jua tregojë shënimet. Programet që thonë se e dallojnë IA-në shpesh gabojnë, prandaj nuk mund të jenë provë.</p>
+                    <p>Pastaj vlerësojeni tekstin si çdo tjetër:</p>
+                    <ul>
+                        <li><strong>A është i saktë?</strong> Cilat të dhëna i ka kontrolluar nxënësi dhe ku?</li>
+                        <li><strong>A është i qartë?</strong> A lidhen mendimet njëri me tjetrin?</li>
+                        <li><strong>I kujt është zëri?</strong> Cilën pjesë e ka shkruar vetë dhe nga se kuptohet?</li>
+                    </ul>`
             },
             {
                 id: "whole-school-alignment",
-                title: "Përputhja e mësuesve, drejtimit dhe familjeve",
-                content: `\n                    <h2>Një mesazh, shumë audience</h2>
-                    <p>Politikat e integritetit funksionojnë kur <strong>drejtuesit, pedagogët dhe ekipet e lëndës</strong> bien dakord për bazat: çfarë do të thotë „mashtrim me IA“, si hetohen drejt incidentet dhe si ofrohet <strong>mbështetje</strong>, jo vetëm ndëshkim. Prindëve u duhen <strong>përmbledhje</strong> të thjeshta dhe shembuj të ndihmës së lejuar në shtëpi.</p>
-                    <p>Rishikoni politikën çdo vit sepse mjetet ndryshojnë. Festoni klasa që tregojnë përdorim <strong>kreativ dhe të cituar</strong> të IA bashkë me zë të fortë nxënësi.</p>\n                `
+                title: "Të njëjtat rregulla për gjithë shkollën",
+                content: `<p>Më së miri është t'i keni rregullat në një faqe që e kuptojnë edhe prindërit:</p>
+                    <ul>
+                        <li><strong>Çfarë lejohet:</strong> me dy-tre shembuj.</li>
+                        <li><strong>Çfarë nuk lejohet:</strong> të dorëzohet një tekst nga IA-ja si i veti.</li>
+                        <li><strong>Çfarë pason:</strong> së pari bisedë dhe një mundësi e re, e vetëm pastaj masë pedagogjike.</li>
+                        <li><strong>Ndihma në shtëpi:</strong> çfarë mund të bëjnë prindërit me IA dhe çfarë t'ia lënë fëmijës.</li>
+                    </ul>
+                    <p>Rishikojini rregullat çdo vit, sepse aplikacionet ndryshojnë.</p>`
+            }
+        ]
+    },
+    {
+        id: "uni-study",
+        title: "Mësimi me IA",
+        text: "Si ta kuptoni më mirë lëndën dhe të kontrolloni çfarë dini, pa e lënë IA-në të mësojë në vendin tuaj.",
+        items: [
+            {
+                id: "study-understand",
+                title: "Kur diçka nuk ju është e qartë",
+                content: `<p>IA-ja ndihmon më shumë kur shpjegon atë që tashmë po lexoni. Bashkëngjitni faqen e librit ose ngjitni paragrafin dhe thoni saktë ku keni ngecur.</p>
+                    <div class="ainow-note">
+                        <p><strong>Provojeni këtë prompt</strong></p>
+                        <p>“Studioj ekonomi, viti i parë. Ma shpjego elasticitetin e kërkesës me një shembull nga një dyqan i vogël. Pastaj më bëj dy pyetje, një nga një, dhe prit përgjigjet e mia.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Thoni çfarë dini:</strong> me “E kuptoj formulën, por jo pse rezultati është negativ” merrni përgjigje më të mirë sesa me “ma shpjego”.</li>
+                        <li><strong>Kërkoni një shpjegim tjetër:</strong> me një shembull, një krahasim ose një detyrë të zgjidhur.</li>
+                        <li><strong>Krahasojeni me librin:</strong> nëse ndryshojnë, përmbajuni librit dhe pyetni në konsultime.</li>
+                    </ul>`
+            },
+            {
+                id: "study-notes",
+                title: "Shënime nga të cilat mësohet",
+                content: `<p>Përmbledhja që e shkruan IA-ja lexohet shpejt dhe harrohet shpejt. Shkruani së pari tuajën, edhe nëse është e shkurtër, pastaj IA-ja le të kërkojë çfarë mungon.</p>
+                    <ol>
+                        <li>Pas ligjëratës, shënoni mendimet kryesore me fjalët tuaja.</li>
+                        <li>Ngjitini bashkë me materialin dhe pyetni: “Çfarë kam lënë jashtë dhe çfarë kam kuptuar gabim?”</li>
+                        <li>Ndreqini vetë shënimet dhe krahasojini ndryshimet me materialin.</li>
+                    </ol>
+                    <div class="ainow-note">
+                        <p><strong>Regjistrime dhe sllajde</strong></p>
+                        <p>Ato i takojnë ligjëruesit. Pyetni para se të ngarkoni një regjistrim ose sllajdet e dikujt tjetër në një aplikacion me IA.</p>
+                    </div>`
+            },
+            {
+                id: "study-check",
+                title: "Kontrolloni çfarë dini",
+                content: `<p>Ushtrimi vlen më shumë se rileximi. IA-ja le të pyesë, kurse ju përgjigjuni pa i parë shënimet.</p>
+                    <div class="ainow-note">
+                        <p><strong>Provojeni këtë prompt</strong></p>
+                        <p>“Ja materiali për kolokuiumin. Më bëj dhjetë pyetje, nga më të lehtat te më të vështirat, një nga një. Pas çdo përgjigjeje më thuaj çfarë është e saktë dhe çfarë mungon. Në fund rendit temat që duhet t’i përsëris.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Përsëritni pas disa ditësh:</strong> kërkoni pyetje të reja për të njëjtat tema.</li>
+                        <li><strong>Llogaritni vetë:</strong> IA-ja gabon edhe në numra e formula, prandaj kontrolloni çdo hap.</li>
+                        <li><strong>Shpjegojeni me zë:</strong> nëse mund ta shpjegoni temën pa shënime, e dini.</li>
+                    </ul>`
+            }
+        ]
+    },
+    {
+        id: "uni-paper",
+        title: "Punimi seminarik dhe i diplomës",
+        text: "Nga ideja e parë deri te ndreqja e fundit: ku mund të ndihmojë IA-ja dhe çfarë duhet të mbetet e juaja.",
+        items: [
+            {
+                id: "paper-topic",
+                title: "Nga tema te pyetja",
+                content: `<p>“Turizmi në Ohër” është temë për një libër të tërë. Punimit i duhet një pyetje së cilës mund t’i përgjigjeni me burimet dhe me kohën që keni.</p>
+                    <div class="ainow-note">
+                        <p><strong>Provojeni këtë prompt</strong></p>
+                        <p>“Po shkruaj një punim seminarik prej 15 faqesh për turizmin në Ohër. Propozo pesë pyetje të ngushta kërkimore. Për secilën thuaj cilat të dhëna më duhen dhe çfarë mund të jetë problem.”</p>
+                    </div>
+                    <p>Pastaj vendosni vetë:</p>
+                    <ul>
+                        <li><strong>A ka burime?</strong> Kërkoni në bibliotekë para se të zgjidhni.</li>
+                        <li><strong>A do të arrini me kohë?</strong> Për një anketë duhet më shumë kohë sesa duket.</li>
+                        <li><strong>A pajtohet mentori?</strong> Tregojani pyetjen para se të filloni të shkruani.</li>
+                    </ul>`
+            },
+            {
+                id: "paper-outline",
+                title: "Plani dhe versioni i parë",
+                content: `<p>Kërkojini IA-së një plan, por mos e merrni të parin. Kërkoni dy të ndryshëm, krahasojini dhe bëni tuajin.</p>
+                    <p>Ndërsa shkruani, IA-ja mund të ndihmojë me:</p>
+                    <ul>
+                        <li><strong>Renditjen:</strong> “A lidhen logjikisht këta tre kapituj me njëri-tjetrin?”</li>
+                        <li><strong>Fillimin:</strong> “Më bëj pesë pyetje që do të më ndihmojnë ta shkruaj hyrjen.”</li>
+                        <li><strong>Metodën:</strong> “Cilat janë anët e dobëta të një ankete me 40 pjesëmarrës?”</li>
+                    </ul>
+                    <div class="ainow-note is-problem">
+                        <p><strong>Çfarë duhet të mbetet e juaja</strong></p>
+                        <p>Pohimet, analiza dhe përfundimi. Do t’ju duhet ta mbroni çdo fjali, prandaj mos lini asnjë që nuk do të mund ta shpjegonit vetë.</p>
+                    </div>
+                    <p>Ruajini versionet e mëparshme dhe shënimet. Prej tyre shihet si ka lindur punimi.</p>`
+            },
+            {
+                id: "paper-feedback",
+                title: "Mendim për tekstin tuaj",
+                content: `<p>Kur teksti është i juaji, IA-ja le ta lexojë si lexues i rreptë, jo ta shkruajë nga e para.</p>
+                    <div class="ainow-note">
+                        <p><strong>Provojeni këtë prompt</strong></p>
+                        <p>“Lexoje këtë kapitull si recensent. Rendit pesë vendet ku argumentet janë më të dobëta dhe shpjego pse. Mos e shkruaj tekstin nga e para dhe mos shto burime.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Gjuha:</strong> kërkoni një listë ndreqjesh me shpjegime. Për secilën vendosni ju.</li>
+                        <li><strong>Kuptimi:</strong> pas çdo ndreqjeje kontrolloni nëse fjalia ende thotë atë që keni dashur të thoni.</li>
+                        <li><strong>Të dhënat e të tjerëve:</strong> mos futni pa leje intervista, të dhëna mjekësore ose rezultate të pabotuara.</li>
+                    </ul>`
+            }
+        ]
+    },
+    {
+        id: "uni-sources",
+        title: "Burimet dhe citimi",
+        text: "Ku të gjeni literaturë të besueshme, si ta dalloni një burim të shpikur dhe si të tregoni që keni përdorur IA.",
+        items: [
+            {
+                id: "sources-find",
+                title: "Ku të kërkoni literaturë",
+                content: `<p>Një aplikacion me IA nuk është bibliotekë. Le t’ju ndihmojë të gjeni fjalët e duhura për kërkim, kurse burimet kërkojini këtu:</p>
+                    <ul>
+                        <li><strong>COBISS+:</strong> katalogu i përbashkët i bibliotekave në Maqedoninë e Veriut, me libra, artikuj dhe punime: <a href="https://mk.cobiss.net" target="_blank" rel="noopener noreferrer">mk.cobiss.net</a></li>
+                        <li><strong>Repozitori i UKIM-it:</strong> artikuj, punime të magjistraturës dhe disertacione, shumë prej tyre të hapura për të gjithë: <a href="https://repository.ukim.mk" target="_blank" rel="noopener noreferrer">repository.ukim.mk</a></li>
+                        <li><strong>Google Scholar:</strong> punime shkencore nga e gjithë bota: <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">scholar.google.com</a></li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Provojeni këtë prompt</strong></p>
+                        <p>“Kërkoj literaturë për motivimin e nxënësve për lexim. Më jep dhjetë terma kërkimi në shqip dhe në anglisht, nga më të gjerët te më të ngushtët. Mos përmend burime.”</p>
+                    </div>
+                    <p>Në bibliotekën e fakultetit tuaj pyetni cilat baza me punime shkencore mund t’i përdorni falas.</p>`
+            },
+            {
+                id: "sources-check",
+                title: "Kontrolloni çdo burim që e përmend IA-ja",
+                content: `<p>IA-ja mund të shpikë një autor, një titull, madje edhe një DOI, numrin e përhershëm të një punimi. Burimi i shpikur duket njësoj si i vërteti.</p>
+                    <ol>
+                        <li>Kërkojeni titullin, në thonjëza, në Google Scholar ose COBISS+.</li>
+                        <li>Nëse ka DOI, hapeni te <a href="https://doi.org" target="_blank" rel="noopener noreferrer">doi.org</a>. Duhet të çojë te i njëjti punim.</li>
+                        <li>Krahasoni autorin, vitin dhe revistën.</li>
+                        <li>Hapeni punimin dhe lexojeni pjesën që e citoni. Edhe një burim i vërtetë mund të mos e thotë atë.</li>
+                    </ol>
+                    <div class="ainow-note is-problem">
+                        <p><strong>Nëse nuk e gjeni, mos e citoni</strong></p>
+                        <p>Mjafton një burim i shpikur që komisioni ta humbë besimin në gjithë punimin.</p>
+                    </div>`
+            },
+            {
+                id: "sources-cite",
+                title: "Si të citoni dhe si ta përmendni IA-në",
+                content: `<p>Një aplikacion me IA nuk është burim faktesh. Për një fakt citoni librin ose punimin ku e keni kontrolluar. IA-në përmendeni kur ju ka ndihmuar në punë ose kur e citoni përgjigjen e saj.</p>
+                    <p>Në stilin APA, një bisedë shënohet kështu:</p>
+                    <div class="ainow-note">
+                        <p><strong>Shembull</strong></p>
+                        <p>OpenAI. (2026, 14 mars). <em>Pyetje interviste për zakonet e leximit</em> [Generative AI chat]. ChatGPT. https://chatgpt.com/share/...</p>
+                    </div>
+                    <ul>
+                        <li><strong>Stilet e tjera:</strong> Harvard, Chicago dhe MLA e kanë formën e vet. Ndiqni udhëzimet e fakultetit tuaj.</li>
+                        <li><strong>Ndihma me planin ose me gjuhën:</strong> përmendeni në hyrje, te pjesa për metodën, në një fusnotë ose në deklaratën në fund.</li>
+                        <li><strong>Shpjegimi zyrtar:</strong> <a href="https://apastyle.apa.org/blog/cite-generative-ai-references" target="_blank" rel="noopener noreferrer">apastyle.apa.org</a></li>
+                    </ul>`
+            }
+        ]
+    },
+    {
+        id: "uni-honest",
+        title: "Përdorimi i ndershëm në fakultet",
+        text: "Çfarë lejohet, si të thoni që keni përdorur IA dhe çfarë nuk duhet të ngarkoni.",
+        items: [
+            {
+                id: "honest-rules",
+                title: "Çfarë lejohet?",
+                content: `<p>Varet nga fakulteti, nga lënda dhe nga detyra. Atë që një profesor e lejon, një tjetër mund ta ndalojë. Pyetni para se të filloni, mundësisht me shkrim.</p>
+                    <p>Në vitin 2024 Universiteti “Shën Kirili dhe Metodi” në Shkup miratoi një deklaratë për këtë. Shkurt, ajo thotë:</p>
+                    <ul>
+                        <li>IA-ja mund ta mbështesë mësimin, por për përmbajtjen përgjigjet autori.</li>
+                        <li>Nuk lejohet të dorëzohet një punim i bërë me IA në një mënyrë që nuk e ka lejuar profesori ose asistenti.</li>
+                        <li>Nuk lejohet të kopjohet tekst nga IA-ja pa e thënë këtë.</li>
+                        <li>Në mjetet publike nuk futen të dhëna konfidenciale.</li>
+                    </ul>
+                    <p>Teksti i plotë, në maqedonisht: <a href="https://ukim.edu.mk/wp-content/uploads/2025/02/deklaracija-za-veshtachka-inteligencija-2024.pdf" target="_blank" rel="noopener noreferrer">Deklarata e UKIM-it, 2024</a></p>
+                    <div class="ainow-note">
+                        <p><strong>Studioni në një universitet tjetër?</strong></p>
+                        <p>Kërkoni rregullat në faqen e fakultetit tuaj ose pyetni në shërbimin studentor. Nëse nuk ka, merruni vesh me profesorin.</p>
+                    </div>`
+            },
+            {
+                id: "honest-statement",
+                title: "Deklaratë për përdorimin e IA-së",
+                content: `<p>Një deklaratë e shkurtër në fund të punimit, ose aty ku e kërkon fakulteti, largon çdo dyshim. Thoni cilin aplikacion keni përdorur, për çfarë dhe çfarë keni bërë vetë.</p>
+                    <div class="ainow-note">
+                        <p><strong>Shembull</strong></p>
+                        <p>“Në këtë punim përdora ChatGPT (mars 2026) për ta kontrolluar planin dhe për ta korrigjuar gjuhën. Të gjitha burimet i gjeta dhe i lexova vetë. Analiza dhe përfundimet janë të miat dhe për përmbajtjen përgjigjem unë.”</p>
+                    </div>
+                    <p>Shkruani vetëm atë që është e vërtetë. Nëse IA-ja ka përkthyer një pjesë të tekstit ose ka përpunuar të dhëna, thojeni edhe këtë.</p>
+                    <ul>
+                        <li><strong>Ruajini bisedat:</strong> do t’ju ndihmojnë nëse dikush pyet si keni punuar.</li>
+                        <li><strong>Punë në grup:</strong> merruni vesh në fillim dhe shkruani një deklaratë për të gjithë.</li>
+                    </ul>`
+            },
+            {
+                id: "honest-data",
+                title: "Çfarë nuk duhet të ngarkoni",
+                content: `<p>Ajo që e futni në një aplikacion publik me IA del nga kompjuteri juaj dhe mund të ruhet. Te punimet kjo ka më shumë rëndësi kur të dhënat janë për njerëz.</p>
+                    <ul>
+                        <li><strong>Intervista dhe anketa:</strong> fshini emrat, kontaktet dhe gjithçka tjetër me të cilën mund të njihet dikush.</li>
+                        <li><strong>Pacientë, nxënës dhe klientë:</strong> mos i futni të dhënat e tyre, as pa emra, derisa të keni leje.</li>
+                        <li><strong>Punimet e të tjerëve:</strong> mos ngarkoni punimin e një kolegu ose një tekst që e keni marrë për recensim.</li>
+                        <li><strong>Rezultate të pabotuara:</strong> pyetni mentorin dhe bashkautorët.</li>
+                    </ul>
+                    <div class="ainow-note">
+                        <p><strong>Për studiuesit</strong></p>
+                        <p>Të njëjtën gjë e thonë edhe udhëzimet e Komisionit Evropian: IA-ja nuk mund të jetë autore, përdorimi i saj tregohet hapur, kurse për rezultatet përgjigjet studiuesi. <a href="https://research-and-innovation.ec.europa.eu/document/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en" target="_blank" rel="noopener noreferrer">Udhëzimet e Komisionit Evropian</a></p>
+                    </div>`
+            }
+        ]
+    },
+    {
+        id: "uni-teaching",
+        title: "Për profesorë dhe asistentë",
+        text: "Rregulla të qarta, detyra ku shihet si mendon studenti dhe çfarë të bëni kur dyshoni.",
+        items: [
+            {
+                id: "teaching-rules",
+                title: "Thoni çfarë lejohet",
+                content: `<p>Shkruajeni rregullin në programin e lëndës dhe përsëriteni në çdo detyrë. Mjaftojnë disa fjali ku shihet çfarë lejohet, çfarë nuk lejohet dhe çfarë duhet përmendur.</p>
+                    <div class="ainow-note">
+                        <p><strong>Shembull për një punim seminarik</strong></p>
+                        <p>“Mund të përdorni IA për ide, për planin dhe për korrigjime gjuhësore. Teksti, analiza dhe zgjedhja e burimeve duhet të jenë tuajat. Në fund shënoni cilin aplikacion keni përdorur dhe për çfarë.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Rregulla të njëjta në katedër:</strong> merruni vesh me kolegët, që studentët të mos ngatërrohen.</li>
+                        <li><strong>Kushte të barabarta:</strong> mos kërkoni një aplikacion me pagesë.</li>
+                        <li><strong>Notimi:</strong> IA-ja mund të ndihmojë me vërejtjet, por notën e jep mësimdhënësi.</li>
+                    </ul>`
+            },
+            {
+                id: "teaching-tasks",
+                title: "Detyra ku shihet puna e studentit",
+                content: `<p>IA-ja shkruan shpejt një ese të përgjithshme. E ka më vështirë ta zëvendësojë studentin kur detyra kërkon:</p>
+                    <ul>
+                        <li><strong>Material të vetin:</strong> të dhëna, vëzhgime ose një shembull nga terreni.</li>
+                        <li><strong>Rrugën deri te rezultati:</strong> planin, versionin e parë dhe listën e burimeve të kontrolluara.</li>
+                        <li><strong>Vlerësim kritik:</strong> “Gjeni tri gabime në këtë përgjigje të IA-së dhe vërtetojini me literaturë.”</li>
+                        <li><strong>Një bisedë të shkurtër:</strong> pesë minuta pyetje për punimin.</li>
+                    </ul>
+                    <p>Nuk keni pse të filloni nga zeroja. Shihni <a href="#/prompts/lecturer">promptet për ligjërues</a>. Janë dhjetë, për shembull për programin e lëndës, detyra dhe vlerësim.</p>`
+            },
+            {
+                id: "teaching-doubt",
+                title: "Kur dyshoni se punimi nuk është i studentit",
+                content: `<p>Programet që pretendojnë se e dallojnë IA-në gabojnë shpesh. Në një studim të Universitetit Stanford të vitit 2023, programe të tilla shënuan si të shkruara nga IA-ja më shumë se gjysmën e eseve të njerëzve që nuk e kanë anglishten gjuhë amtare. Rezultati i tyre nuk është provë.</p>
+                    <ol>
+                        <li>Kontrolloni burimet. Më lehtë provohet që një burim është i shpikur.</li>
+                        <li>Ftojeni studentin në një bisedë dhe pyeteni për metodën, burimet dhe përfundimin.</li>
+                        <li>Kërkoni versionet e mëparshme dhe shënimet.</li>
+                        <li>Nëse dyshimi mbetet, ndiqni procedurën e fakultetit.</li>
+                    </ol>
+                    <p>Studimi: <a href="https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers" target="_blank" rel="noopener noreferrer">hai.stanford.edu</a></p>`
+            }
+        ]
+    },
+    {
+        id: "uni-defence",
+        title: "Provimi dhe mbrojtja",
+        text: "Si të ushtroheni për provim, ta përgatitni prezantimin dhe të jeni gati për pyetjet e komisionit.",
+        items: [
+            {
+                id: "defence-exam",
+                title: "Plan deri te provimi",
+                content: `<p>Nisuni nga lista e temave të provimit, jo nga libri më i trashë.</p>
+                    <ol>
+                        <li>Pranë çdo teme shënoni: e di, e di pjesërisht, nuk e di.</li>
+                        <li>Jepini IA-së listën, datën dhe numrin e orëve që keni çdo ditë.</li>
+                        <li>Kërkoni një plan me përsëritje çdo të tretën ditë dhe me një ditë të lirë.</li>
+                        <li>Ndryshojeni planin vetë. Ju e dini më mirë kur jeni të lodhur.</li>
+                    </ol>
+                    <div class="ainow-note">
+                        <p><strong>Pyetje nga provimet e mëparshme</strong></p>
+                        <p>Nëse profesori i ka botuar, ushtrohuni me to. Nga IA-ja kërkoni pyetje të ngjashme, jo përgjigje.</p>
+                    </div>`
+            },
+            {
+                id: "defence-slides",
+                title: "Nga punimi te dhjetë sllajde",
+                content: `<p>Komisioni e ka lexuar punimin. Në mbrojtje dëshiron të shohë që e kuptoni.</p>
+                    <div class="ainow-note">
+                        <p><strong>Provojeni këtë prompt</strong></p>
+                        <p>“Ja përmbledhja e punimit tim. Kam dhjetë minuta. Propozo dhjetë sllajde, secilin me një mendim kryesor dhe më së shumti 20 fjalë. Mos shto asgjë që nuk gjendet në përmbledhje.”</p>
+                    </div>
+                    <ul>
+                        <li><strong>Pyetja, metoda, rezultati:</strong> pjesën më të madhe të kohës lëreni për rezultatin.</li>
+                        <li><strong>Numrat:</strong> krahasojeni çdo numër në sllajde me punimin.</li>
+                        <li><strong>Me zë dhe duke matur kohën:</strong> ushtrohuni të paktën tri herë para dikujt.</li>
+                    </ul>`
+            },
+            {
+                id: "defence-questions",
+                title: "Ushtroni pyetjet e komisionit",
+                content: `<p>IA-ja le të jetë komisioni. Ushtrohuni në gjuhën në të cilën do ta mbroni punimin.</p>
+                    <div class="ainow-note">
+                        <p><strong>Provojeni këtë prompt</strong></p>
+                        <p>“Ti je anëtar i komisionit për punimin tim. Më bëj nga një pyetje për metodën, kufizimet dhe përfundimin. Pas çdo përgjigjeje më thuaj çfarë nuk ishte e qartë. Ji i rreptë, por i drejtë.”</p>
+                    </div>
+                    <p>Përgatitni përgjigje të shkurtra për pyetjet që bëhen pothuajse gjithmonë:</p>
+                    <ul>
+                        <li>Pse e zgjodhët këtë temë dhe këtë metodë?</li>
+                        <li>Çfarë do të bënit ndryshe?</li>
+                        <li>Çfarë ka të re në punimin tuaj?</li>
+                        <li>Ku përdorët IA dhe si e kontrolluat rezultatin?</li>
+                    </ul>
+                    <p>Nëse nuk e dini përgjigjen, thojeni dhe shpjegoni si do ta kërkonit.</p>`
             }
         ]
     }
 ];
-
-var getAllChapters = () => {
-    return DOCS_DATA.flatMap(section => section.items.map(chapter => ({
-        ...chapter,
-        sectionId: section.id,
-        sectionTitle: section.title
-    })));
-};

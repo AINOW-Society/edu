@@ -5,44 +5,50 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const languages=['en','mk','sq'];
 const nodes=value=>Array.isArray(value)?value.flatMap(nodes):value&&typeof value==='object'?[value,...nodes(value.children||[])]:[];
-function settings({failLanguage=false,failTheme=false}={}){
-  let current=new URL('https://example.test/settings.html?workspace=biz&keep=1#anchor'),lang='en',cursor=0;
-  const slots=[],store=new Map(),resets=[];
-  const s={URL,URLSearchParams,localStorage:{getItem:key=>store.get(key)||null,setItem:(key,value)=>{if(failTheme)throw Error('Quota');store.set(key,value);}},location:{get href(){return current.href;},get search(){return current.search;}},history:{replaceState:(_,__,url)=>current=new URL(url)},document:{getElementById:()=>({}),documentElement:{classList:{toggle(){}},dataset:{}}},confirm:()=>true,React:{createElement:(type,props,...children)=>({type,props:props||{},children}),useEffect(){},useState(value){const index=cursor++;if(!(index in slots))slots[index]=typeof value==='function'?value():value;return [slots[index],value=>slots[index]=value];}},ReactDOMClient:{createRoot:()=>({render:node=>s.component=node.type})},AINOWPlatform:{text:(_,key)=>key,href:value=>value,icon:()=>'<svg/>',languages:[{code:'en',name:'English'},{code:'mk',name:'Македонски'},{code:'sq',name:'Shqip'}]},AINOW:{'src/components/layout/Header':{Header:'header'},'src/components/layout/Sidebar':{SidebarWrapper:'sidebar'},'src/components/layout/Footer':{Footer:'footer'},'src/hooks':{useLanguage:()=>({lang,setLang:value=>{if(failLanguage)return false;lang=value;return true;}}),useStorageSync(){}},'src/utils':{}},AINOWBackupControls:'backup',AINOWSettingsData:{business:()=>({reset:()=>resets.push('biz')}),development:()=>({reset:()=>resets.push('dev')})},AINOWDevCore:{},AINOW_DEV_DATA:{}};
-  s.window=s;s.self=s;vm.createContext(s);vm.runInContext(read('biz/libs/htm.js'),s);vm.runInContext(read('assets/platform-settings.js'),s);
-  const render=()=>{cursor=0;return s.component();};
-  return {render,find:(tree,predicate)=>nodes(tree).find(predicate),store,resets,url:()=>current,language:()=>lang};
+const text=value=>Array.isArray(value)?value.map(text).join(''):value&&typeof value==='object'?text(value.children||[]):typeof value==='string'?value:'';
+
+function settings({lang='en',refuse=false}={}){
+  const values=new Map(),slots=[],shown={dataset:{},classList:{toggle:(name,on)=>{shown[name]=on;}}};let current=lang,cursor=0,mounted,follow;
+  const slot=initial=>{const index=cursor++;if(!(index in slots))slots[index]=typeof initial==='function'?initial():initial;return index;};
+  const s={URL,URLSearchParams,Intl,history:{},addEventListener(){},removeEventListener(){},
+    localStorage:{getItem:key=>values.get(key)??null,setItem:(key,value)=>{if(refuse)throw Error('Quota');values.set(key,value);}},
+    location:{protocol:'file:',pathname:'/D:/AINOW/settings.html',hash:'',search:''},
+    document:{currentScript:{src:'file:///D:/AINOW/assets/platform.js'},title:'',body:{dataset:{platformPage:'settings'}},documentElement:shown,getElementById:()=>null,querySelector:()=>null},
+    React:{Fragment:'fragment',createElement:(type,props,...children)=>({type,props:props||{},children}),useEffect:(run,deps)=>{const last=slots[slot(()=>({}))];if(last.deps&&deps.every((value,index)=>value===last.deps[index]))return;last.deps=deps;run();},
+      useRef:initial=>slots[slot(()=>({current:initial}))],useState:initial=>{const index=slot(initial);return [slots[index],next=>{slots[index]=typeof next==='function'?next(slots[index]):next;}];}},
+    ReactDOMClient:{createRoot:()=>({render:node=>{mounted=node;}})},
+    AINOW:{'src/components/layout/Header':{Header:'header'},'src/components/layout/Sidebar':{SidebarWrapper:'sidebar'},'src/components/layout/Footer':{Footer:'footer'},
+      'src/hooks':{useStorageSync:(_,run)=>{follow=run;},useLanguage:()=>({lang:current,t:key=>key,setLang:value=>{if(refuse)return false;current=value;return true;}})}},
+    AINOWBackupControls:'backup'};
+  s.window=s;s.self=s;vm.createContext(s);
+  for(const file of ['biz/libs/htm.js','assets/platform.js','assets/ui.js','assets/platform-settings.js','assets/platform-pages.js'])vm.runInContext(read(file),s,{filename:file});
+  const expand=node=>Array.isArray(node)?node.map(expand):!node||typeof node!=='object'?node:typeof node.type==='function'?expand(node.type({...node.props,children:node.children})):{...node,children:expand(node.children)};
+  const view=()=>{
+    cursor=0;const all=nodes(expand(mounted)),[language,appearance]=all.filter(node=>node.props.role==='group').map(group=>group.children),header=all.find(node=>node.type==='header'&&node.props.onThemeToggle).props;
+    const pressed=buttons=>buttons.findIndex(button=>button.props['aria-pressed']);
+    return {language,appearance,header,chosen:[languages[pressed(language)],['light','dark'][pressed(appearance)]],message:all.find(node=>node.props.role==='status'&&text(node))};
+  };
+  return {view,values,shown,follow:changes=>follow(changes)};
 }
-test('Settings reports preference saves and failures in the Preferences section',()=>{
-  for(const fault of [false,true]){
-    const h=settings({failTheme:fault}),tree=h.render();h.find(tree,n=>n.props.id==='appearance').props.onChange({target:{value:'dark'}});
-    const section=h.find(h.render(),n=>n.props['aria-labelledby']==='preferences-title'),status=h.find(section,n=>n.props.role==='status');
-    assert.ok(status);assert.equal(status.props.className.includes('is-error'),fault);
-    assert.ok(nodes(status).some(n=>n.type==='span'&&n.children.includes(fault?'backupStorageError':'Saved in this browser.')));
+
+test('Settings uses a choice at once and says whether the browser kept it',()=>{
+  for(const lang of languages)for(const refuse of [false,true]){
+    const h=settings({lang,refuse}),next=languages[(languages.indexOf(lang)+1)%3];assert.equal(h.view().message,undefined);
+    h.view().appearance[1].props.onClick({});assert.deepEqual(h.view().chosen,[lang,'dark']);assert.equal(h.shown.dark,true);
+    assert.equal(h.view().message.props.className.includes('is-error'),refuse);assert.deepEqual([...h.values.values()],refuse?[]:['dark','dark']);
+    h.view().language[languages.indexOf(next)].props.onClick({});assert.deepEqual(h.view().chosen,[refuse?lang:next,'dark']);assert.equal(h.view().message.props.className.includes('is-error'),refuse);
   }
-  const h=settings({failLanguage:true});h.find(h.render(),n=>n.props.id==='starting-language').props.onChange({target:{value:'sq'}});
-  assert.equal(h.language(),'en');assert.ok(h.find(h.render(),n=>n.props.className==='settings-status is-error'));
 });
-test('Settings workspace selection preserves the URL and isolates the reset adapter',()=>{
-  const h=settings();h.find(h.render(),n=>n.props.id==='data-workspace').props.onChange({target:{value:'dev'}});
-  assert.equal(h.url().searchParams.get('workspace'),'dev');assert.equal(h.url().searchParams.get('keep'),'1');assert.equal(h.url().hash,'#anchor');assert.deepEqual(h.resets,[]);
-  h.find(h.render(),n=>n.props.className==='ainow-button is-secondary is-danger').props.onClick();assert.deepEqual(h.resets,['dev']);
-  h.find(h.render(),n=>n.props.id==='data-workspace').props.onChange({target:{value:'edu'}});assert.ok(!h.find(h.render(),n=>n.type==='backup'));
+test('the header buttons and Settings always show the same language and appearance',()=>{
+  const h=settings();
+  h.view().header.onThemeToggle();assert.deepEqual(h.view().chosen,['en','dark']);assert.equal(h.view().header.currentTheme,'dark');
+  h.view().header.languageControl.setLang('sq');assert.deepEqual(h.view().chosen,['sq','dark']);assert.equal(h.shown.lang,'sq');
+  h.view().appearance[0].props.onClick({});assert.equal(h.view().header.currentTheme,'light');assert.equal(h.shown.dark,false);
 });
-test('restored settings refresh language and theme while keeping success beside the data controls',()=>{
-  const h=settings();h.store.set('ainow_lang','sq');h.store.set('ainow-theme','dark');h.find(h.render(),n=>n.type==='backup').props.onRestored();
-  const tree=h.render();assert.equal(h.language(),'sq');assert.equal(h.find(tree,n=>n.props.id==='appearance').props.value,'dark');
-  const section=h.find(tree,n=>n.props['aria-labelledby']==='settings-data-title'),status=h.find(section,n=>n.props.role==='status');
-  assert.ok(nodes(status).some(n=>n.type==='span'&&n.children.includes('backupRestored')));
-});
-test('Help shortcuts focus and scroll to their headings without changing the route in every language',()=>{
-  const s={window:{},calls:[],document:{getElementById:id=>({focus:options=>s.calls.push(['focus',id,options]),scrollIntoView:options=>s.calls.push(['scroll',id,options])})},icon:()=>null};s.self=s;vm.createContext(s);
-  vm.runInContext(read('biz/libs/htm.js'),s);s.html=s.htm.bind((type,props,...children)=>({type,props:props||{},children}));
-  vm.runInContext(read('assets/platform-help.js'),s);s.AINOW_HELP_CONTENT=s.window.AINOW_HELP_CONTENT;
-  const source=read('assets/platform-pages.js'),start=source.indexOf('  function HelpJumps('),end=source.indexOf('  function Overview(',start);vm.runInContext(source.slice(start,end)+';this.subject=HelpJumps;',s);
-  for(const lang of ['en','mk','sq'])for(const workspace of [false,true]){
-    const tree=s.subject({lang,workspace}),buttons=nodes(tree).filter(n=>n.type==='button');assert.equal(buttons.length,2);assert.ok(tree.props['aria-label']);assert.ok(buttons.every(button=>button.children.some(child=>typeof child==='string'&&child.trim().length>0)));
-    for(let i=0;i<buttons.length;i++){s.calls.length=0;buttons[i].props.onClick();assert.equal(s.calls[0][1],i===1?'help-faq-title':workspace?'help-steps-title':'help-guides-title');assert.equal(s.calls[0][0],'focus');assert.equal(s.calls[0][2].preventScroll,true);assert.equal(s.calls[1][0],'scroll');}
-  }
+test('Settings follows a choice made in another window',()=>{
+  const h=settings();h.view();
+  h.follow({'ainow-theme':'dark',theme:'light'});assert.deepEqual(h.view().chosen,['en','dark']);
+  h.follow({'ainow-theme':null,theme:null});assert.deepEqual(h.view().chosen,['en','light']);
 });

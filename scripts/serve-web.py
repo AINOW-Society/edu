@@ -39,7 +39,6 @@ class Handler(SimpleHTTPRequestHandler):
             pass
 
     def log_message(self, format, *args):
-        # A full offline cache contains 1,000 files. Avoid filling the tool pipe.
         if len(args) > 1 and str(args[1]).startswith(('4', '5')):
             super().log_message(format, *args)
 

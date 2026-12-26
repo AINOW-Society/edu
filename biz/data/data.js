@@ -2,6 +2,7 @@
 window.AINOW = window.AINOW || {};
 var __exports = AINOW['data/data'] = AINOW['data/data'] || {};
 const embeddedPromptsData = {
+    everyday: () => AINOW.loadScript('data/data-everyday.js'),
     agriculture: () => AINOW.loadScript('data/data-agriculture.js'),
     writing: () => AINOW.loadScript('data/data-writing.js'),
     business: () => AINOW.loadScript('data/data-business.js'),

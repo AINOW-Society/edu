@@ -1,58 +1,66 @@
 <!doctype html>
-<html lang="mk">
+<html lang="mk" data-accent="dev">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#554a9e">
-  <meta name="description" content="AINOW DEV: learn AI tools, skills, connectors and MCP through an ordered guide, 1,000 skills, 1,000 MCP records and 200 workflows. Offline, private and free.">
-  <title>AINOW DEV — Први чекори со ВИ</title>
+  <title>AINOW Development: учете и градете со ВИ</title>
+  <meta name="description" content="Водич во 13 поглавја, skills, connectors, работни процеси и калкулатор за токени. Работи офлајн, без регистрација.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://edu.ainow.mk/dev/">
-  <link rel="icon" href="../edu/assets/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="../edu/assets/logo.svg">
+  <link rel="icon" type="image/png" href="../edu/assets/logo.png">
+  <link rel="apple-touch-icon" href="../edu/assets/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AINOW Society">
+  <meta property="og:title" content="AINOW Development: учете и градете со ВИ">
+  <meta property="og:description" content="Водич во 13 поглавја, skills, connectors, работни процеси и калкулатор за токени. Работи офлајн, без регистрација.">
+  <meta property="og:url" content="https://edu.ainow.mk/dev/">
+  <meta property="og:locale" content="mk_MK">
+  <meta property="og:locale:alternate" content="sq_AL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://edu.ainow.mk/edu/assets/ainow.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.json">
-  <script src="../biz/libs/tailwindcss.js?v=95"></script>
-  <script>
-    tailwind.config={darkMode:'class',theme:{extend:{colors:{opal:{bg:'#FAF9F7',surface:'#FFFFFF',sidebar:'#F7F5F2','sidebar-hover':'#F0EDE9',DEFAULT:'#FAF9F7'},coral:{DEFAULT:'#554a9e',light:'rgba(85,74,158,.12)',hover:'#443b82'},charcoal:{DEFAULT:'#2D2D2D'},stone:{DEFAULT:'#6B6662',light:'#9B9791'},mist:{DEFAULT:'#EEEBE8'}},fontFamily:{sans:['Manrope','system-ui','sans-serif'],display:['Manrope','system-ui','sans-serif']},boxShadow:{'level-1':'0 1px 3px rgba(0,0,0,.03)','level-2':'0 4px 20px rgba(0,0,0,.08)','level-3':'0 12px 48px rgba(0,0,0,.12)'}}}};
-  </script>
-  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=95">
-  <link rel="stylesheet" href="../biz/assets/style.css?v=95">
-  <link rel="stylesheet" href="../assets/workspaces.css?v=95">
-  <link rel="stylesheet" href="styles.css?v=95">
-  <link rel="stylesheet" href="theme.css?v=95">
-  <link rel="stylesheet" href="guide-media.css?v=95">
-  <link rel="stylesheet" href="practice.css?v=95">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=96">
+  <link rel="stylesheet" href="../assets/builder.css?v=96">
+  <link rel="stylesheet" href="styles.css?v=96">
+  <link rel="stylesheet" href="guide-media.css?v=96">
+  <link rel="stylesheet" href="practice.css?v=96">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ainow-theme')||localStorage.getItem('theme')||'light';document.documentElement.classList.toggle('dark',document.documentElement.dataset.theme==='dark');}catch(e){}</script>
-<script src="../assets/platform.js?v=95"></script><script src="../assets/prompt-actions.js?v=95"></script><script src="../assets/platform-navigation.js?v=95"></script>
-    <script src="../assets/prompt-text.js?v=95"></script>
+<script src="../assets/platform.js?v=96"></script><script src="../assets/prompt-actions.js?v=96"></script><script src="../assets/platform-navigation.js?v=96"></script><script src="../assets/ui.js?v=96"></script><script src="../assets/quick-search.js?v=96"></script><script src="../assets/search.js?v=96"></script>
+    <script src="../assets/prompt-text.js?v=96"></script>
 
-<link rel="stylesheet" href="../assets/platform.css?v=95">
-<link rel="stylesheet" href="../assets/design-system.css?v=95">
+<link rel="stylesheet" href="../assets/platform.css?v=96">
+<link rel="stylesheet" href="../assets/design-system.css?v=96">
 </head>
 <body>
-  <noscript>AINOW DEV needs JavaScript to display the bundled learning library. / За AINOW DEV е потребен JavaScript. / AINOW DEV kërkon JavaScript.</noscript>
+  <noscript>За AINOW Development е потребен JavaScript. / AINOW Development kërkon JavaScript. / AINOW Development needs JavaScript.</noscript>
   <div id="root"></div>
-  <script src="../biz/libs/vendor.js?v=95"></script>
-  <script src="../biz/libs/htm.js?v=95"></script>
-  <script src="assets/icons.js?v=95"></script>
-  <script src="../biz/src/runtime.js?v=95"></script>
+  <script src="../biz/libs/vendor.js?v=96"></script>
+  <script src="../biz/libs/htm.js?v=96"></script>
+  <script src="../biz/src/runtime.js?v=96"></script>
 
-  <script src="../biz/locales/locales-en.js?v=95"></script>
-  <script src="../biz/locales/locales-mk.js?v=95"></script>
-  <script src="../biz/locales/locales-sq.js?v=95"></script>
-  <script src="../biz/locales/locales.js?v=95"></script>
-  <script src="../biz/src/config.js?v=95"></script>
-  <script src="../biz/src/hooks.js?v=95"></script>
+  <script src="../biz/locales/locales-en.js?v=96"></script>
+  <script src="../biz/locales/locales-mk.js?v=96"></script>
+  <script src="../biz/locales/locales-sq.js?v=96"></script>
+  <script src="../biz/locales/locales.js?v=96"></script>
+  <script src="../biz/src/config.js?v=96"></script>
+  <script src="../biz/src/hooks.js?v=96"></script>
 
-  <script src="../biz/src/components/layout/Header.js?v=95"></script>
-  <script src="../biz/src/components/layout/Sidebar.js?v=95"></script>
-  <script src="../biz/src/components/layout/Footer.js?v=95"></script>
-  <script src="../biz/src/utils.js?v=95"></script>
-  <script src="../biz/src/components.js?v=95"></script>
-  <script src="core.js?v=95"></script>
-  <script src="data/catalog.js?v=95"></script>
-  <script src="guide-media.js?v=95"></script>
-  <script src="learning-visuals.js?v=95"></script>
-  <script src="learning-explorers.js?v=95"></script>
-  <script src="shell.js?v=95"></script>
-  <script src="app.js?v=95"></script>
+  <script src="../biz/src/components/layout/Header.js?v=96"></script>
+  <script src="../biz/src/components/layout/Sidebar.js?v=96"></script>
+  <script src="../biz/src/components/layout/Footer.js?v=96"></script>
+  <script src="../biz/src/utils.js?v=96"></script>
+  <script src="../biz/src/components.js?v=96"></script>
+  <script src="core.js?v=96"></script>
+  <script src="data/catalog.js?v=96"></script>
+  <script src="guide-media.js?v=96"></script>
+  <script src="learning-visuals.js?v=96"></script>
+  <script src="learning-explorers.js?v=96"></script>
+  <script src="../assets/zip.js?v=96"></script>
+  <script src="skill-core.js?v=96"></script>
+  <script src="skill-builder.js?v=96"></script>
+  <script src="shell.js?v=96"></script>
+  <script src="app.js?v=96"></script>
 </body>
 </html>

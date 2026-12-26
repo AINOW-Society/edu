@@ -1,10 +1,8 @@
-"""Publish the existing offline DEV snapshot into standalone classic web scripts.
-Reads Android as a content reference only. Normal web use needs no build step.
-"""
 import copy
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,57 +15,49 @@ def read(path):
 def js(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
+def reword(value, wording, used, language=None):
+    if isinstance(value, dict):
+        return {key: reword(item, wording, used, key if key in wording else language) for key, item in value.items()}
+    if isinstance(value, list):
+        return [reword(item, wording, used, language) for item in value]
+    if not isinstance(value, str) or language is None:
+        return value
+    if value in wording[language]:
+        used.add((language, value))
+        return wording[language][value]
+    for old, new in sorted(wording[language].items(), key=lambda pair: len(pair[0]), reverse=True):
+        if old in value:
+            used.add((language, old))
+            value = value.replace(old, new)
+    return value
+
 def build(check=False):
     library = read(SOURCE / 'dev-library.json')
-    # Keep web walkthrough corrections separate from the read-only Android snapshot.
     for update in read(OUT / 'data/web-guide-updates.json')['entries']:
         entry = next(x for x in library['items'] if x['id'] == update['id'])
+        entry.update(copy.deepcopy(update.get('set', {})))
         for title, patch in update.get('replace', {}).items():
             section = next(s for s in entry['sections'] if s['title']['en'] == title)
             section.update(copy.deepcopy(patch))
         for title, addition in update.get('insertAfter', {}).items():
             index = next(i for i, s in enumerate(entry['sections']) if s['title']['en'] == title)
             entry['sections'].insert(index + 1, copy.deepcopy(addition))
-        entry['sections'].extend(copy.deepcopy(update.get('append', [])))
-        urls = {s['url'] for s in entry.get('sources', [])}
-        entry.setdefault('sources', []).extend(copy.deepcopy([s for s in update.get('sources', []) if s['url'] not in urls]))
+        if 'append' in update:
+            entry['sections'].extend(copy.deepcopy(update['append']))
+        for index, patch in update.get('rewrite', {}).items():
+            entry['sections'][int(index)].update(copy.deepcopy(patch))
+        if 'sources' in update:
+            urls = {s['url'] for s in entry.get('sources', [])}
+            entry.setdefault('sources', []).extend(copy.deepcopy([s for s in update['sources'] if s['url'] not in urls]))
     goals = [x for x in read(ROOT / 'android/content/learning-goals.json')['goals'] if x['workspace'] == 'dev']
     checks = [x for x in read(ROOT / 'android/content/goal-checks.json')['checks'] if x['goalId'] in {g['id'] for g in goals}]
-    help_data = copy.deepcopy(read(ROOT / 'android/content/dev-help.json'))
-    overrides = {
-        'saved-drafts': [
-            'The bookmark adds an entry to Saved in DEV. Save draft stores your edited instructions in this browser and bookmarks the source. Open it from Saved to restore your draft. Copy puts text on the clipboard. Your Education and Business collections remain separate. Notes and backups are in Data & backups.',
-            'Обележувачот додава запис во Зачувано во DEV. Зачувај нацрт ги чува уредените инструкции во прелистувачот и го обележува изворот. Отворете го од Зачувано за да го вратите нацртот. Копирај го става текстот во таблата со исечоци. Образование и Бизнис имаат одделни збирки. Белешки и резервни копии се во Податоци и копии.',
-            'Shënuesi shton përmbajtjen te Të ruajtura në DEV. Ruaj draftin mban udhëzimet në këtë shfletues dhe shënon burimin. Hapeni nga Të ruajtura për ta rikthyer. Kopjo vendos tekstin në kujtesë. Koleksionet e Arsimit dhe Biznesit janë të ndara. Shënimet dhe kopjet rezervë gjenden te Të dhëna dhe kopje.'
-        ],
-        'backup': [
-            'Open Data & backups to export a DEV backup containing saved items, drafts, notes, reading progress and goal results. Keep the file somewhere safe. Import accepts an AINOW DEV web backup and restores DEV only. Private browsing, clearing site data or moving to another browser can remove local work. A browser backup and an Android app backup are separate formats.',
-            'Во Податоци и копии извезете DEV резервна копија со зачувани ставки, нацрти, белешки, читање и резултати од целите. Чувајте ја датотеката безбедно. Увозот прифаќа AINOW DEV веб-копија и го обновува само DEV. Приватно прелистување, бришење податоци или друг прелистувач може да ја отстранат работата. Веб-копија и Android копија се одделни формати.',
-            'Te Të dhëna dhe kopje eksportoni kopje DEV me përmbajtjet e ruajtura, draftet, shënimet, leximin dhe rezultatet. Ruajeni skedarin. Importi pranon kopje AINOW DEV web dhe rikthen vetëm DEV. Shfletimi privat, fshirja e të dhënave ose ndërrimi i shfletuesit mund ta heqin punën lokale. Kopjet web dhe Android kanë formate të ndara.'
-        ],
-        'offline-updates': [
-            'DEV bundles a reviewed snapshot of the guide, tools, 1,000 skills, 1,000 MCP records and 200 workflows. The complete downloaded folder works from local files. When hosted, the offline cache downloads in the background; keep the complete downloaded folder for dependable local use. Catalogue updates arrive with a new website release, not a live feed. Review details and required attribution are inside References.',
-            'DEV содржи прегледана снимка на водичот, алатките, 1.000 вештини, 1.000 MCP записи и 200 текови. Целосната преземена папка работи локално. На хостирана страница офлајн-копијата се презема во заднина; чувајте ја целосната преземена папка за сигурна локална употреба. Збирките се обновуваат со нова веб-верзија, не преку жива објава. Податоците за преглед и авторство се во Референци.',
-            'DEV përfshin një version të rishikuar të udhëzuesit, mjeteve, 1.000 aftësive, 1.000 regjistrimeve MCP dhe 200 rrjedhave. Dosja e plotë e shkarkuar punon lokalisht. Në faqen e hostuar kopja offline shkarkohet në sfond; mbani dosjen e plotë të shkarkuar për përdorim lokal. Përditësimet vijnë me versione të reja të faqes. Data dhe autorësia gjenden te Referenca.'
-        ]
-    }
-    overrides.update({
-        'start': [
-            'DEV opens on an overview. Open Getting started to follow Understand, Connect and Build. Start with the basics or choose a chapter from the contents sidebar. The sidebar opens Tools, Skills, MCP and Workflows. The Overview link gives a summary of the workspace; Practice checks and the token calculator are in the sidebar.',
-            'DEV се отвора со преглед. Отворете Први чекори за Разбирање, Поврзување и Создавање. Почнете со основите или изберете поглавје од страничната содржина. Страничната навигација отвора Алатки, Вештини, MCP и Текови. Преглед дава краток преглед на просторот; практичните проверки и калкулаторот се во страничната лента.',
-            'DEV hapet me një përmbledhje. Hapni Hapat e parë për Kuptoni, Lidhni dhe Ndërtoni. Filloni me bazat ose zgjidhni kapitull nga përmbajtja anash. Navigimi anash hap Mjetet, Aftësitë, MCP dhe Rrjedhat. Përmbledhja paraqet hapësirën; kontrollet praktike dhe llogaritësi gjenden në shiritin anësor.'
-        ],
-        'learning-progress': [
-            'Mark as read records reading and can be reversed. Chapters are tracked separately in each language. Open Practice checks from the sidebar to see six learning topics, related reading and three questions per check. Missed answers point to material to review; retry freely. Scores stay local and are separate from reading progress. They do not certify mastery.',
-            'Означи како прочитано бележи читање и може да се поништи. Поглавјата се следат одделно по јазик. Отворете Практични проверки од страничната лента за шест теми, соодветни материјали и три прашања по проверка. Погрешните одговори упатуваат на повторување; обидете се повторно. Резултатите остануваат локални, одделни од читањето, и не потврдуваат совладано знаење.',
-            'Shëno si të lexuar regjistron leximin dhe mund të zhbëhet. Kapitujt ndiqen veçmas për çdo gjuhë. Hapni Kontrolle praktike nga shiriti anësor për gjashtë tema, materiale përkatëse dhe tri pyetje për kontroll. Përgjigjet e gabuara tregojnë materialin për rishikim; riprovoni lirisht. Rezultatet mbeten lokale, veç leximit, dhe nuk certifikojnë zotërimin.'
-        ]
-    })
-    for faq in help_data['faqs']:
-        if faq['id'] in overrides:
-            faq['answer'] = dict(zip(['en','mk','sq'], overrides[faq['id']]))
-    payload = {'library': library, 'goals': goals, 'checks': checks, 'help': help_data}
-    outputs = {OUT/'data/catalog.js': 'window.AINOW_DEV_DATA='+js(payload)+';\n', OUT/'data/help.js': 'window.AINOW_DEV_HELP='+js(help_data)+';\n'}
+    wording = read(OUT / 'data/web-wording.json')
+    used = set()
+    payload = reword({'library': library, 'goals': goals, 'checks': checks}, wording, used)
+    library, goals, checks = (payload[name] for name in ('library', 'goals', 'checks'))
+    unused = [old for language, words in wording.items() for old in words if (language, old) not in used]
+    assert not unused, unused
+    outputs = {OUT/'data/catalog.js': 'window.AINOW_DEV_DATA='+js(payload)+';\n'}
     media = read(OUT / 'data/guide-media.json')
     resolved = {}
     for entry_id, sections in media['placements'].items():
@@ -99,16 +89,11 @@ def build(check=False):
             else:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source,dest)
-    paths = ['./','./index.html','./styles.css','./theme.css','./practice.css','./guide-media.css','./app.js','./shell.js','./core.js','./guide-media.js','./learning-visuals.js','./learning-explorers.js','./manifest.json','./data/catalog.js','./data/help.js',
-             '../assets/workspaces.css','../assets/fonts/fonts.css','../edu/assets/logo.svg',
-             '../biz/libs/vendor.js','../biz/libs/htm.js']
-    paths += ['../biz/'+path for path in ['assets/style.css','libs/tailwindcss.js','src/runtime.js',
-              'locales/locales-en.js','locales/locales-mk.js','locales/locales-sq.js','locales/locales.js',
-              'src/config.js','src/hooks.js','src/components/layout/Header.js',
-              'src/components/layout/Sidebar.js','src/components/layout/Footer.js']]
+    page = (OUT/'index.html').read_text(encoding='utf-8')
+    loaded = [link for link in re.findall(r'<(?:script|link)[^>]*? (?:src|href)="([^"?]+)', page) if not link.startswith('https:')]
+    paths = ['./','./index.html']+[link if link.startswith('.') else './'+link for link in loaded]
     shared = json.loads((ROOT/'assets/platform-files.js').read_text(encoding='utf-8').split('=',1)[1].strip().rstrip(';'))
     paths += ['../'+path for path in shared]
-    paths += ['../assets/fonts/'+p.name for p in (ROOT/'assets/fonts').glob('*') if p.suffix in {'.woff2','.ttf','.txt','.json'} and not p.name.startswith('onest-')]
     paths += ['./'+str(p.relative_to(OUT)).replace('\\','/') for p in outputs if '/skills/' in p.as_posix()]
     paths += ['./'+str(p.relative_to(OUT)).replace('\\','/') for p in (OUT/'assets').rglob('*') if p.is_file()]
     manifest = 'self.AINOW_DEV_FILES='+js(sorted(set(paths)))+';\n'

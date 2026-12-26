@@ -1,20 +1,18 @@
-"""Create one reproducible downloadable AINOW app archive.
-
-No build, native files, repository metadata or deployment. Run from any directory.
-"""
 from pathlib import Path
 import hashlib
 import json
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'dist'
-NAME = 'AINOW-Literacy-v0.95'
+NAME = 'AINOW-Literacy-v0.96'
+START = ROOT / 'scripts/start.html'
+DATE = (2026, 12, 26)
 PUBLIC_ROOTS = ('assets', 'edu', 'biz', 'dev')
-PUBLIC_FILES = ('index.html', 'landing.css', 'help.html', 'about.html', 'settings.html', '404.html',
-                'manifest.json', 'service-worker.js', 'robots.txt', 'sitemap.xml',
-                'LICENSE', 'THIRD_PARTY_NOTICES.md')
+PUBLIC_FILES = ('index.html', 'landing.css', 'help.html', 'about.html', 'settings.html',
+                'manifest.json', 'service-worker.js', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
 SKIP = {'tools', 'tests', '__pycache__', 'node_modules'}
+PRIVATE = {'android', 'mobile-prototype', '.git', '.codex', '.agents'}
 
 
 def digest(data):
@@ -31,34 +29,54 @@ def public_files():
     return sorted(set(paths))
 
 
-def package(paths, filename):
+def layout():
+    files = {'app/' + p.relative_to(ROOT).as_posix(): p for p in public_files()}
+    files['index.html'] = START
+    return dict(sorted(files.items()))
+
+
+def write_entry(target, name, content):
+    entry = zipfile.ZipInfo(name, (*DATE, 0, 0, 0))
+    entry.create_system = 3
+    entry.compress_type = zipfile.ZIP_DEFLATED
+    entry.external_attr = 0o100644 << 16
+    target.writestr(entry, content)
+
+
+def package(files, archive):
     records = {}
-    archive = OUT / filename
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as target:
-        for path in sorted(set(paths)):
-            relative = path.relative_to(ROOT).as_posix()
+        for name, path in files.items():
             assert path.resolve().is_relative_to(ROOT)
-            assert not any(x in {'android', 'mobile-prototype', '.git', '.codex', '.agents'} for x in path.relative_to(ROOT).parts)
+            assert not PRIVATE.intersection(path.relative_to(ROOT).parts)
             content = path.read_bytes()
-            entry = zipfile.ZipInfo(relative, (2026, 10, 22, 0, 0, 0))
-            entry.create_system = 3
-            entry.compress_type = zipfile.ZIP_DEFLATED
-            entry.external_attr = 0o100644 << 16
-            target.writestr(entry, content)
-            records[relative] = digest(content)
-        target.writestr(zipfile.ZipInfo('SHA256SUMS.json', (2026, 10, 22, 0, 0, 0)),
-                        json.dumps(records, indent=2, sort_keys=True) + '\n')
+            write_entry(target, name, content)
+            records[name] = digest(content)
+        write_entry(target, 'app/SHA256SUMS.json', json.dumps(records, indent=2, sort_keys=True) + '\n')
     with zipfile.ZipFile(archive) as check:
         assert check.testzip() is None
         for name, sha in records.items():
-            assert digest(check.read(name)) == sha == digest((ROOT / name).read_bytes())
-    return {'file': filename, 'files': len(records), 'bytes': archive.stat().st_size,
+            assert digest(check.read(name)) == sha == digest(files[name].read_bytes())
+    return {'file': archive.name, 'files': len(records), 'bytes': archive.stat().st_size,
             'sha256': digest(archive.read_bytes()), 'sourceMatch': True, 'crcPassed': True}
 
 
+def build(out):
+    out.mkdir(parents=True, exist_ok=True)
+    report = {'version': '0.96', 'date': '%d-%d-%d' % DATE, 'deployed': False,
+              'archives': [package(layout(), out / (NAME + '.zip'))]}
+    text = json.dumps(report, indent=2) + '\n'
+    (out / (NAME + '-checksums.json')).write_text(text, encoding='utf-8')
+    return text
+
+
+def main(args):
+    if args == ['--list']:
+        return json.dumps({name: path.relative_to(ROOT).as_posix() for name, path in layout().items()})
+    if len(args) > 1 or any(arg.startswith('-') for arg in args):
+        raise SystemExit('Usage: python scripts/package-web.py [--list | output-folder]')
+    return build(Path(args[0]).resolve() if args else ROOT / 'dist')
+
+
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True)
-    report = {'version': '0.95', 'date': '2026-10-24', 'deployed': False,
-              'archives': [package(public_files(), NAME + '.zip')]}
-    (OUT / (NAME + '-checksums.json')).write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps(report, indent=2))
+    print(main(sys.argv[1:]), end='')

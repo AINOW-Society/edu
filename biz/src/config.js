@@ -1,11 +1,12 @@
 (function () {
 window.AINOW = window.AINOW || {};
 var __exports = AINOW['src/config'] = AINOW['src/config'] || {};
-const { BookOpen, Globe, Briefcase, PenTool, Megaphone, Code, GraduationCap, HeartPulse, Sparkles, Heart, Cpu, Search, List, Wand2, Building2, Settings, HeartHandshake, Stethoscope, Scale, Landmark, Shield, TrendingUp, Home, FlaskConical, Brain, Leaf, Layers, Users, Truck, BarChart3, Binary, UserCog, Library, Zap, Newspaper, Palette, Utensils, Wheat } = lucide;
+const { BookOpen, Calendar, Globe, Briefcase, PenTool, Megaphone, Code, GraduationCap, HeartPulse, Sparkles, Heart, Cpu, Search, List, Wand2, Building2, Settings, HeartHandshake, Stethoscope, Scale, Landmark, Shield, TrendingUp, Home, FlaskConical, Brain, Leaf, Layers, Users, Truck, BarChart3, Binary, UserCog, Library, Zap, Newspaper, Palette, Utensils, Wheat } = lucide;
 
 const CATEGORY_CONFIG = [
   { id: 'all', nameKey: 'categories.all', icon: BookOpen },
   { id: 'favorites', nameKey: 'categories.favorites', icon: Heart },
+  { id: 'everyday', nameKey: 'categories.everyday', icon: Calendar },
   { id: 'agriculture', nameKey: 'categories.agriculture', icon: Wheat },
   { id: 'aiengineering', nameKey: 'categories.aiengineering', icon: Binary },
   { id: 'business', nameKey: 'categories.business', icon: Briefcase },
@@ -41,8 +42,6 @@ const CATEGORY_CONFIG = [
   { id: 'albanian', nameKey: 'categories.albanian', icon: Globe },
 ];
 
-const CHATBOTS = AINOWPromptActions.tools.map(tool=>({name:tool.name,url:tool.promptUrl}));
-
 const AGENT_CATEGORIES = [
     { id: 'all', nameKey: 'agent_categories.all', icon: Cpu },
     { id: 'favorites', nameKey: 'agent_categories.favorites', icon: Heart },
@@ -72,8 +71,6 @@ const AGENT_CATEGORIES = [
     { id: 'creative', nameKey: 'agent_categories.creative', icon: Sparkles },
 ];
 
-
   __exports.CATEGORY_CONFIG = CATEGORY_CONFIG;
-  __exports.CHATBOTS = CHATBOTS;
   __exports.AGENT_CATEGORIES = AGENT_CATEGORIES;
 })();
