@@ -1,4 +1,4 @@
-importScripts('../assets/platform-files.js?v=961');
+importScripts('../assets/platform-files.js?v=962');
 const CACHE_NAME = 'ai-edu-v0.96';
 const urlsToCache = [
     './',

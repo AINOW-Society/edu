@@ -1,4 +1,4 @@
-importScripts('./offline-files.js?v=961');
+importScripts('./offline-files.js?v=962');
 const CACHE_NAME='ainow-dev-v0.96';
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

@@ -25,6 +25,7 @@ Download one ZIP, unpack it and open `index.html`. The folder holds one `index.h
 - New look: white and near-black surfaces, one typeface (Google Sans), and the colour of each part only on working elements.
 - One top bar with the same language button on every page, including the start page. The menu on a phone opens from the right.
 - Nothing is folded away: guide chapters, tools, glossary, Help and references are open.
+- Texts about today's state use its name, North Macedonia (Северна Македонија, Maqedonia e Veriut). History lessons keep the historical names. Albanian texts use one spelling, "digjital".
 - Plain words everywhere. The first 19 chapters of the Education guide (60 topics) are rewritten for a person who has never used AI, and they have new names. Every Development chapter, tool page and example file is written for a person who starts from zero.
 - School examples are neutral: no invented pupil has a personal name. A lesson plan is „план за час“.
 - Education prompts name the four parts of a prompt the way the guide teaches them: Situation, Role, Task, Rules (Ситуација, Улога, Задача, Правила; Situata, Roli, Detyra, Rregullat).

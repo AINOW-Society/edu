@@ -295,7 +295,7 @@ test('every shared page loads only what it uses, from files that also work offli
   for(const page of shells){
     const list=parts(page),names=list.map(part=>part.name),order=['platform.js','platform-navigation.js','ui.js','quick-search.js'].map(file=>names.indexOf('assets/'+file));
     const code=names.filter(name=>/\.(js|css)$/.test(name));assert.equal(new Set(code).size,code.length,page);assert.ok(order.every((place,index)=>place>=0&&(!index||place>order[index-1])),page+' '+order);
-    for(const {name,version}of list){assert.ok(fs.existsSync(path.join(root,name)),page+': '+name);assert.ok(files.includes(name),page+': '+name+' is missing offline');if(/\.(js|css)$/.test(name))assert.equal(version,'?v=961',page+': '+name);}
+    for(const {name,version}of list){assert.ok(fs.existsSync(path.join(root,name)),page+': '+name);assert.ok(files.includes(name),page+': '+name+' is missing offline');if(/\.(js|css)$/.test(name))assert.equal(version,'?v=962',page+': '+name);}
     assert.ok(!names.some(name=>/tailwind|workspaces\.css|biz\/assets|dev\/data|dev\/assets/.test(name)),page+' loads styles or lists of another page');
     assert.match(read(page),/<noscript>[^<]*contact@ainow\.mk<\/noscript>/);
   }

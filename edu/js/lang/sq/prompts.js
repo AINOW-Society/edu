@@ -2162,7 +2162,7 @@
       subcategory: "director",
       subject: "Planifikimi strategjik",
       title: "Plani zhvillimor i shkollës",
-      prompt: "Roli: Drejtor i një shkolle të mesme. Situata: Hartimi i planit strategjik 3-vjeçar të shkollës. Detyra: Shkruaj një draft të objektivave kryesorë për përmirësimin e infrastrukturës dixhitale dhe të trajnimit të stafit. Rregullat: Përdor pika të shkurtra (bullet points) dhe gjuhë formale institucionale.",
+      prompt: "Roli: Drejtor i një shkolle të mesme. Situata: Hartimi i planit strategjik 3-vjeçar të shkollës. Detyra: Shkruaj një draft të objektivave kryesorë për përmirësimin e infrastrukturës digjitale dhe të trajnimit të stafit. Rregullat: Përdor pika të shkurtra (bullet points) dhe gjuhë formale institucionale.",
       tags: ["drejtori", "planifikim", "strategjia"]
     },
     {
@@ -2225,7 +2225,7 @@
       subcategory: "department_head",
       subject: "Trajnim mësuesish",
       title: "Ftesë për trajnim të brendshëm",
-      prompt: "Roli: Kryetar i Këshillit të Arsimtarëve. Situata: Planifikimi i një trajnimi të brendshëm për përdorimin e platformave dixhitale në mësim. Detyra: Krijo ftesën që do t'u dërgohet mësuesve, duke përfshirë agjendën dhe përfitimet. Rregullat: Formuloje mesazhin ashtu që mësuesit me përvojë të gjatë të mos ndihen të frikësuar nga teknologjia.",
+      prompt: "Roli: Kryetar i Këshillit të Arsimtarëve. Situata: Planifikimi i një trajnimi të brendshëm për përdorimin e platformave digjitale në mësim. Detyra: Krijo ftesën që do t'u dërgohet mësuesve, duke përfshirë agjendën dhe përfitimet. Rregullat: Formuloje mesazhin ashtu që mësuesit me përvojë të gjatë të mos ndihen të frikësuar nga teknologjia.",
       tags: ["departamenti", "trajnim", "ftesë"]
     },
     {

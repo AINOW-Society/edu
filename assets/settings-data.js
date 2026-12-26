@@ -48,7 +48,7 @@
     if(window.AINOW_DEV_DATA)return Promise.resolve(window.AINOW_DEV_DATA);
     if(!pending)pending=new Promise((resolve,reject)=>{
       const script=document.createElement('script'),failed=()=>{pending=null;script.remove();reject(fail('library'));};
-      script.src='dev/data/catalog.js?v=961';
+      script.src='dev/data/catalog.js?v=962';
       script.onload=()=>window.AINOW_DEV_DATA?resolve(window.AINOW_DEV_DATA):failed();
       script.onerror=failed;
       document.head.append(script);

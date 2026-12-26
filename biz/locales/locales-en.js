@@ -306,7 +306,7 @@ AINOW['locales/locales-en'] = { data: {
       "story_title": "Our story",
       "story_text": "Every transformation begins with an idea. Ours started in a small space but with a big vision—to bring innovation and responsibility to AI. Through passion and dedication, it’s become a movement that inspires.",
       "mission_title": "Our mission",
-      "mission_text": "Our mission is to drive research, development, and education in artificial intelligence (AI) in Macedonia. We aim to foster ethical AI applications and support young talents and startups in this field.",
+      "mission_text": "Our mission is to drive research, development, and education in artificial intelligence (AI) in North Macedonia. We aim to foster ethical AI applications and support young talents and startups in this field.",
       "values_title": "Our values",
       "values_text": "Our values are built on collaboration, innovation, ethics, and social responsibility. We believe in empowering people, fostering a culture of learning, and advancing AI for the greater good of society.",
       "creator_name": "Suad Seferi",

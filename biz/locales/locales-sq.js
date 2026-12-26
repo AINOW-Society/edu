@@ -221,7 +221,7 @@ AINOW['locales/locales-sq'] = { data: {
       "hr_company_ph": "p.sh. Startup SaaS në Series B, 80 persona, remote-first, ritëm i shpejtë",
       "hr_priority_l": "Cila është cilësia më e rëndësishme që kërkoni te kandidati?",
       "gp_issue_l": "Cilën çështje publike ose politike po trajtoni?",
-      "gp_issue_ph": "p.sh. Bllokimi i trafikut urban, papunësia e të rinjve, privatësia dixhitale",
+      "gp_issue_ph": "p.sh. Bllokimi i trafikut urban, papunësia e të rinjve, privatësia digjitale",
       "gp_jurisdiction_l": "Cili është juridiksioni ose shtrirja?",
       "gp_constraint_l": "Cilat janë kufizimet kryesore ose konsideratat politike?",
       "gp_constraint_ph": "p.sh. Buxhet i kufizuar, vit zgjedhor, kundërshtim i fortë nga industria",
@@ -306,14 +306,14 @@ AINOW['locales/locales-sq'] = { data: {
       "story_title": "Historia jonë",
       "story_text": "Çdo transformim fillon me një ide. Historia jonë filloi në një hapësirë të vogël, por me një vizion të madh: të sjellim inovacion dhe përgjegjësi në fushën e IA-së. Përmes pasionit dhe përkushtimit, ajo është bërë një lëvizje që frymëzon.",
       "mission_title": "Misioni ynë",
-      "mission_text": "Misioni ynë është të nxisim kërkimin, zhvillimin dhe edukimin në fushën e inteligjencës artificiale (IA) në Maqedoni. Synojmë të nxisim përdorimin etik të IA-së dhe të mbështesim talentet e reja dhe startup-et në këtë fushë.",
+      "mission_text": "Misioni ynë është të nxisim kërkimin, zhvillimin dhe edukimin në fushën e inteligjencës artificiale (IA) në Maqedoninë e Veriut. Synojmë të nxisim përdorimin etik të IA-së dhe të mbështesim talentet e reja dhe startup-et në këtë fushë.",
       "values_title": "Vlerat tona",
       "values_text": "Vlerat tona ndërtohen mbi bashkëpunimin, inovacionin, etikën dhe përgjegjësinë sociale. Ne besojmë në fuqizimin e njerëzve, nxitjen e një kulture të mësimit dhe përparimin e IA-së për të mirën e përgjithshme të shoqërisë.",
       "creator_name": "Suad Seferi",
       "creator_role": "Themelues dhe president",
       "creator_bio": "Me mbi 20 vjet përvojë në TI, siguri kibernetike dhe IA, Suad Seferi sjell një ekspertizë të thellë në botën e teknologjisë që ndryshon me shpejtësi. Ai është autori i librave “Udhëtimi i IA-së” dhe “Magjia e IA-së - Një botë pa pushim”, kushtuar shpjegimit të thjeshtë të koncepteve të ndërlikuara dhe teknologjisë së arritshme për të gjithë.",
       "creator_quote": "“Magjia e vërtetë e IA-së është ta vëmë në shërbim të njerëzve.”",
-      "creator_quote_2": "“E krijova këtë projekt si një nismë për mirëqenien dixhitale dhe për të rritur ndërgjegjësimin për etikën e IA-së. Është menduar të jetë plotësisht falas, me kod të hapur dhe i arritshëm për të gjithë, qoftë në kompjuterin tuaj, qoftë në internet.”",
+      "creator_quote_2": "“E krijova këtë projekt si një nismë për mirëqenien digjitale dhe për të rritur ndërgjegjësimin për etikën e IA-së. Është menduar të jetë plotësisht falas, me kod të hapur dhe i arritshëm për të gjithë, qoftë në kompjuterin tuaj, qoftë në internet.”",
       "bio_link": "Lexoni biografinë e plotë",
       "team": {
         "title": "Ekipi ynë",
@@ -330,7 +330,7 @@ AINOW['locales/locales-sq'] = { data: {
         "biljana": {
           "name": "Biljana Dimovska",
           "role": "Themeluese dhe anëtare e bordit",
-          "bio": "Me 17 vjet përvojë në SEO dhe marketing dixhital, Biljana është e përkushtuar për të ndihmuar bizneset të rriten përmes strategjive të personalizuara. Si eksperte e certifikuar e Google Ads, ajo specializohet në hartimin e planeve efektive për SEO dhe në drejtimin e fushatave të suksesshme online. Puna e saj pasurohet nga integrimi i IA-së, duke optimizuar vendimmarrjen dhe automatizimin."
+          "bio": "Me 17 vjet përvojë në SEO dhe marketing digjital, Biljana është e përkushtuar për të ndihmuar bizneset të rriten përmes strategjive të personalizuara. Si eksperte e certifikuar e Google Ads, ajo specializohet në hartimin e planeve efektive për SEO dhe në drejtimin e fushatave të suksesshme online. Puna e saj pasurohet nga integrimi i IA-së, duke optimizuar vendimmarrjen dhe automatizimin."
         },
         "aleksandra": {
           "name": "Aleksandra Todorovikj",
@@ -340,7 +340,7 @@ AINOW['locales/locales-sq'] = { data: {
         "maja": {
           "name": "Maja Mirković",
           "role": "Eksperte rajonale dhe partnere",
-          "bio": "Maja Mirković është juriste shumëgjuhëshe dhe e organizuar mirë, me përvojë të gjerë në sektorin gjyqësor të Bosnjës dhe Hercegovinës. Ajo ka tri diploma master në drejtësi nga Fakulteti Juridik i Universitetit të Sarajevës. Aktualisht po ndjek studimet master në E Drejtë Dixhitale, IA dhe Blockchain në EBIS Business TechSchool."
+          "bio": "Maja Mirković është juriste shumëgjuhëshe dhe e organizuar mirë, me përvojë të gjerë në sektorin gjyqësor të Bosnjës dhe Hercegovinës. Ajo ka tri diploma master në drejtësi nga Fakulteti Juridik i Universitetit të Sarajevës. Aktualisht po ndjek studimet master në E Drejtë Digjitale, IA dhe Blockchain në EBIS Business TechSchool."
         }
       },
       "contact_title": "Na kontaktoni",

@@ -160,7 +160,7 @@
       subcategory: "primary_lower",
       subject: "Mathematics",
       title: "Word problems: third grade",
-      prompt: "Write 10 text problems in Mathematics for the third grade on the topic of addition, subtraction and multiplication. The tasks should be related to the daily life of children in Macedonia: market, play, nature, sports. For each task, indicate: the number of steps to solve and the verbal mathematical expression. Make tasks 1–5 simple (one step) and 6–10 require two steps. Avoid abstract situations.",
+      prompt: "Write 10 text problems in Mathematics for the third grade on the topic of addition, subtraction and multiplication. The tasks should be related to the daily life of children in North Macedonia: market, play, nature, sports. For each task, indicate: the number of steps to solve and the verbal mathematical expression. Make tasks 1–5 simple (one step) and 6–10 require two steps. Avoid abstract situations.",
       tags: ["Mathematics", "Text tasks", "Solving problems", "3rd grade"]
     },
     {
@@ -230,7 +230,7 @@
       subcategory: "primary_lower",
       subject: "Nature and society",
       title: "Seasons: First and Second Grade",
-      prompt: "Prepare a themed activity about the seasons for first or second grade. For each season: 3 characteristics of nature in Macedonia (plants, animals, weather conditions), 1 traditional Macedonian custom or holiday, activity, children draw or describe with a sentence. Final activity: students write and draw \"My favorite part of the year is... because...\". Also include a suggestion for a walk/observation outside if possible.",
+      prompt: "Prepare a themed activity about the seasons for first or second grade. For each season: 3 characteristics of nature in North Macedonia (plants, animals, weather conditions), 1 traditional Macedonian custom or holiday, activity, children draw or describe with a sentence. Final activity: students write and draw \"My favorite part of the year is... because...\". Also include a suggestion for a walk/observation outside if possible.",
       tags: ["Nature and society", "Seasons", "Macedonia", "1–2 grade"]
     },
     {
@@ -250,9 +250,10 @@
     },
     {
       subcategory: "primary_lower",
+      id: "aydcyo",
       subject: "Nature and municipalities",
-      title: "The physical geography of Macedonia: fourth grade",
-      prompt: "Prepare an activity for the fourth grade on the topic \"Physical-geographic characteristics of Macedonia\". Cover: main mountains (Shara, Pelister, Korab, Jakupica), main rivers (Vardar, Bregalnica, Treska) and lakes (Ohrid, Prespa, Dojran). For each geographical element: brief information, map location and interesting fact. Activity: Students locate the elements on dumb maps. Include a question related to life (why are these natural treasures important?).",
+      title: "The physical geography of North Macedonia: fourth grade",
+      prompt: "Prepare an activity for the fourth grade on the topic \"Physical-geographic characteristics of North Macedonia\". Cover: main mountains (Shara, Pelister, Korab, Jakupica), main rivers (Vardar, Bregalnica, Treska) and lakes (Ohrid, Prespa, Dojran). For each geographical element: brief information, map location and interesting fact. Activity: Students locate the elements on dumb maps. Include a question related to life (why are these natural treasures important?).",
       tags: ["Nature", "Geography", "Macedonia", "4th grade"]
     },
     {
@@ -492,7 +493,7 @@
       subcategory: "primary_upper",
       subject: "Biology",
       title: "Ecosystems and food chains: ninth grade",
-      prompt: "Prepare a Biology project activity for ninth grade on the topic \"Ecosystems of Macedonia, food chains and balance\". Students (in groups of 3–4) choose one Macedonian ecosystem (Lake Ohrid, the Shar Mountains, Pelagonia), research it and prepare: a diagram of the food chain, a description of 3 environmental problems and a proposal for protection. Include assessment criteria, a time frame and a presentation format.",
+      prompt: "Prepare a Biology project activity for ninth grade on the topic \"Ecosystems of North Macedonia, food chains and balance\". Students (in groups of 3–4) choose one Macedonian ecosystem (Lake Ohrid, the Shar Mountains, Pelagonia), research it and prepare: a diagram of the food chain, a description of 3 environmental problems and a proposal for protection. Include assessment criteria, a time frame and a presentation format.",
       tags: ["Biology", "Ecosystems", "Macedonia", "9th grade"]
     },
     {
@@ -576,20 +577,21 @@
       subcategory: "primary_upper",
       subject: "Geography",
       title: "Climate change: eighth grade",
-      prompt: "Prepare a Geography discussion lesson for eighth grade on the topic \"Climate change and its effect on Macedonia\". Include: basic facts about global warming (temperature, glaciers, sea level), visible effects in Macedonia (droughts, floods, a changing growing season), an activity in which students compare climate data for Skopje from 1980 to today (prepare an empty table; I will add the figures from the national weather service), and a debate: \"Can every individual contribute?\" To finish: a school action plan.",
+      prompt: "Prepare a Geography discussion lesson for eighth grade on the topic \"Climate change and its effect on North Macedonia\". Include: basic facts about global warming (temperature, glaciers, sea level), visible effects in North Macedonia (droughts, floods, a changing growing season), an activity in which students compare climate data for Skopje from 1980 to today (prepare an empty table; I will add the figures from the national weather service), and a debate: \"Can every individual contribute?\" To finish: a school action plan.",
       tags: ["geography", "Climate change", "Macedonia", "8th grade"]
     },
     {
       subcategory: "primary_upper",
       subject: "Geography",
       title: "Demographics: ninth grade",
-      prompt: "Prepare a Geography lesson plan for the ninth grade on the topic \"Demographic processes - births, deaths, migrations\". Include: definitions and measurement of demographic indicators, the demographic transition model (4 phases), the situation in Macedonia (demographic challenges, emigration) and comparison with the region. Activity: students work with age pyramids for different countries and interpret them. Final question for discussion: \"What consequences does emigration have for Macedonia?\"",
+      prompt: "Prepare a Geography lesson plan for the ninth grade on the topic \"Demographic processes - births, deaths, migrations\". Include: definitions and measurement of demographic indicators, the demographic transition model (4 phases), the situation in North Macedonia (demographic challenges, emigration) and comparison with the region. Activity: students work with age pyramids for different countries and interpret them. Final question for discussion: \"What consequences does emigration have for North Macedonia?\"",
       tags: ["geography", "Demographics", "Migrations", "9th grade"]
     },
     {
       subcategory: "primary_upper",
+      id: "1xc7blt",
       subject: "Geography",
-      title: "Economy of Macedonia: eighth grade",
+      title: "Economy of North Macedonia: eighth grade",
       prompt: "Prepare a Geography lesson plan for eighth grade on the topic \"Economy of the Republic of North Macedonia\". Cover: agriculture (regions, main crops), industry (textiles, metallurgy, food), tourism (Ohrid, mountains, wine routes) and foreign trade. Activity: students work with a map and mark the main economic centres. Final task: a short analysis, \"What are the strengths and weaknesses of the Macedonian economy?\"",
       tags: ["geography", "Economy", "Macedonia", "8th grade"]
     },
@@ -779,14 +781,14 @@
       subcategory: "secondary",
       subject: "Geography",
       title: "Climate crisis: analytical lesson",
-      prompt: "Prepare an analytical Geography lesson for the third year of high school on the topic \"Climate crisis, scientific consensus and global response\". Include: the difference between weather and climate, the evidence for climate change (temperature, CO₂, ice), the Paris Agreement (2015) and its significance, the role of Macedonia (NDC, the national plan) and a debate: \"Can young people make the authorities take action?\" Also prepare a list of verified resources (sources).",
+      prompt: "Prepare an analytical Geography lesson for the third year of high school on the topic \"Climate crisis, scientific consensus and global response\". Include: the difference between weather and climate, the evidence for climate change (temperature, CO₂, ice), the Paris Agreement (2015) and its significance, the role of North Macedonia (NDC, the national plan) and a debate: \"Can young people make the authorities take action?\" Also prepare a list of verified resources (sources).",
       tags: ["geography", "Climate crisis", "Sustainability", "3rd year of high school"]
     },
     {
       subcategory: "secondary",
       subject: "Geography",
       title: "Globalization: advantages and risks",
-      prompt: "Prepare a plan for a discussion lesson in Geography for the fourth year of high school on the topic \"Globalization - who wins and who loses?\" Include: definition and measures of globalization, examples of advantages (growth, technology, communications) and risks (inequality, loss of identity, environmental consequences), the example of Macedonia in the process of globalization and a final role-play debate: \"Would we ban globalization?\", arguments for and against.",
+      prompt: "Prepare a plan for a discussion lesson in Geography for the fourth year of high school on the topic \"Globalization - who wins and who loses?\" Include: definition and measures of globalization, examples of advantages (growth, technology, communications) and risks (inequality, loss of identity, environmental consequences), the example of North Macedonia in the process of globalization and a final role-play debate: \"Would we ban globalization?\", arguments for and against.",
       tags: ["geography", "Globalization", "Development", "4th year of high school"]
     },
     {
@@ -807,7 +809,7 @@
       subcategory: "secondary",
       subject: "Civic education",
       title: "European integration: first and second year of high school",
-      prompt: "Prepare a Civic Education lesson plan for the first year of high school on the topic \"The European Union and Macedonia on the road to the EU\". Include: the structure of the EU (institutions, members), the history of Macedonia's path to the EU (Stabilisation and Association Agreement, candidate status, negotiations), the benefits of membership and the challenges (reforms, rule of law) and a discussion: \"Is Macedonia ready for the EU?\" Students vote and give their arguments.",
+      prompt: "Prepare a Civic Education lesson plan for the first year of high school on the topic \"The European Union and North Macedonia on the road to the EU\". Include: the structure of the EU (institutions, members), the history of North Macedonia's path to the EU (Stabilisation and Association Agreement, candidate status, negotiations), the benefits of membership and the challenges (reforms, rule of law) and a discussion: \"Is North Macedonia ready for the EU?\" Students vote and give their arguments.",
       tags: ["Civic education", "EU", "European integrations", "1st year of high school"]
     },
     {
