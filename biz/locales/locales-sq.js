@@ -318,9 +318,9 @@ AINOW['locales/locales-sq'] = { data: {
       "team": {
         "title": "Ekipi ynë",
         "sead": {
-          "name": "Sead Dzigal",
+          "name": "Sead Xhigall",
           "role": "Themelues dhe anëtar i bordit",
-          "bio": "Sead Dzigal është doktor i shkencave politike dhe profesor universitar. Ai e mori doktoratën në Fakultetin Juridik “Justiniani I” në Shkup, me një disertacion në fushën e komunikimeve politike me titull “Sfera publike politike në epokën e mediave online”."
+          "bio": "Sead Xhigall është doktor i shkencave politike dhe profesor universitar. Ai e mori doktoratën në Fakultetin Juridik “Justiniani I” në Shkup, me një disertacion në fushën e komunikimeve politike me titull “Sfera publike politike në epokën e mediave online”."
         },
         "bojan": {
           "name": "Bojan Stojkovski",
@@ -333,7 +333,7 @@ AINOW['locales/locales-sq'] = { data: {
           "bio": "Me 17 vjet përvojë në SEO dhe marketing digjital, Biljana është e përkushtuar për të ndihmuar bizneset të rriten përmes strategjive të personalizuara. Si eksperte e certifikuar e Google Ads, ajo specializohet në hartimin e planeve efektive për SEO dhe në drejtimin e fushatave të suksesshme online. Puna e saj pasurohet nga integrimi i IA-së, duke optimizuar vendimmarrjen dhe automatizimin."
         },
         "aleksandra": {
-          "name": "Aleksandra Todorovikj",
+          "name": "Aleksandra Todoroviq",
           "role": "Themeluese dhe anëtare e bordit",
           "bio": "Me mbi 20 vjet përvojë në shitje, komunikim, gazetari dhe organizim eventesh, Aleksandra shquhet në punën me njerëz dhe krijimin e lidhjeve kuptimplota. Jashtë punës profesionale, Aleksandra është e apasionuar pas shkrimit të librave për fëmijë, duke besuar se librat dhe fëmijët janë dy gjërat më të bukura që i kanë ndodhur."
         },
