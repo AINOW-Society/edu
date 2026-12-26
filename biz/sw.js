@@ -1,4 +1,4 @@
-importScripts('../assets/platform-files.js?v=963');
+importScripts('../assets/platform-files.js?v=964');
 const CACHE_NAME = 'ainow-biz-v0.96';
 
 const ASSETS = [

@@ -1,4 +1,4 @@
-importScripts('./assets/platform-files.js?v=963');
+importScripts('./assets/platform-files.js?v=964');
 const CACHE_NAME='ainow-platform-v0.96';
 const FILES=['./',...self.AINOW_PLATFORM_FILES];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await Promise.allSettled(FILES.map(path=>cache.add(new Request(path,{cache:'reload'}))));})());self.skipWaiting();});
